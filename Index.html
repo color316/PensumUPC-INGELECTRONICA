@@ -16,7 +16,11 @@
       --green: #4ade80;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       min-height: 100vh;
@@ -114,4 +118,85 @@
     }
 
     .card.old .tag {
-      background: rgba(251,
+      background: rgba(251, 191, 36, 0.15);
+      color: var(--accent-old);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    .card.new .tag {
+      background: rgba(34, 211, 238, 0.15);
+      color: var(--accent-new);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .cta {
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card.old .cta {
+      color: var(--accent-old);
+    }
+
+    .card.new .cta {
+      color: var(--accent-new);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Universidad Popular del Cesar</span>
+      <h1>Mallas Curriculares — Ingeniería Electrónica</h1>
+      <p class="subtitle">Selecciona el plan de estudios interactivo que deseas consultar para revisar asignaturas, créditos y cadenas de prerrequisitos.</p>
+    </header>
+
+    <main class="grid">
+      <a class="card old" href="plan_antiguo.html">
+        <div>
+          <span class="tag">Vigencia hasta 2026</span>
+          <h2>Pensum Antiguo</h2>
+          <p>Malla curricular anterior utilizada como referencia para seguimiento académico y proceso de homologación de materias.</p>
+        </div>
+        <div class="cta">Abrir Pensum Antiguo →</div>
+      </a>
+
+      <a class="card new" href="plan_estudios_2027.html">
+        <div>
+          <span class="tag">Acuerdo 011/2026 · 2027+</span>
+          <h2>Pensum Nuevo (151 Créditos)</h2>
+          <p>Plan de estudios actualizado a 9 semestres con equivalencias, seguimiento interactivo de estado y red de prerrequisitos.</p>
+        </div>
+        <div class="cta">Abrir Pensum Nuevo →</div>
+      </a>
+    </main>
+
+    <footer>
+      Repositorio interactivo para estudiantes de Ingeniería Electrónica · UPC
+    </footer>
+  </div>
+</body>
+</html>
