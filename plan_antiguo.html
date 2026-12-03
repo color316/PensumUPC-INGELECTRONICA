@@ -108,6 +108,69 @@ svg#svglines{position:absolute;top:0;left:0;pointer-events:none;overflow:visible
 .mbtn-save{flex:2;background:#1f3d23;border:1px solid var(--aprobada);border-radius:6px;
   padding:7px 0;cursor:pointer;color:var(--aprobada);font-weight:700;font-size:.82rem;}
 .mbtn-save:hover{background:#2a5230;}
+
+/* ── CALCULADORA ── */
+#calc-bar{padding:10px 24px 0;}
+#calc-open{background:#1c2b3a;border:1px solid var(--disponible);color:var(--disponible);
+  border-radius:8px;padding:8px 16px;cursor:pointer;font-size:.85rem;font-weight:700;}
+#calc-open:hover{background:#24394d;}
+#calc-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:200;align-items:center;justify-content:center;padding:12px;}
+#calc-bg.open{display:flex;}
+#calc-box{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:22px;
+  width:100%;max-width:520px;max-height:92vh;overflow-y:auto;}
+#calc-box h2{font-size:1.05rem;margin-bottom:4px;}
+#calc-box .calc-sub{font-size:.78rem;color:var(--muted);margin-bottom:14px;}
+.calc-label{font-size:.75rem;color:var(--muted);display:block;margin:10px 0 4px;}
+#calc-box select,#calc-box input{background:#0d1117;border:1px solid var(--border);color:var(--text);
+  border-radius:6px;padding:7px 9px;font-size:.85rem;width:100%;}
+#calc-box input:focus,#calc-box select:focus{outline:2px solid var(--disponible);border-color:transparent;}
+.calc-row{display:grid;grid-template-columns:1.6fr 1fr 1fr 30px;gap:6px;margin-bottom:6px;align-items:center;}
+.calc-head{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:12px;}
+.calc-del{background:#21262d;border:1px solid var(--border);color:var(--muted);border-radius:6px;cursor:pointer;height:32px;}
+.calc-del:hover{color:#f87171;border-color:#f87171;}
+.calc-small-btn{background:#21262d;border:1px solid var(--border);color:var(--text);border-radius:6px;
+  padding:6px 12px;cursor:pointer;font-size:.78rem;margin-top:4px;}
+.calc-small-btn:hover{background:#30363d;}
+.calc-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+#calc-result{margin-top:16px;border-radius:8px;padding:14px;font-size:.88rem;line-height:1.5;background:#0d1117;border:1px solid var(--border);}
+#calc-result .big{font-size:1.9rem;font-weight:800;margin:2px 0 4px;}
+#calc-result.ok{border-color:var(--aprobada);} #calc-result.ok .big{color:var(--aprobada);}
+#calc-result.need{border-color:var(--cursando);} #calc-result.need .big{color:var(--cursando);}
+#calc-result.bad{border-color:#f87171;} #calc-result.bad .big{color:#f87171;}
+#calc-result .detail{color:var(--muted);font-size:.78rem;margin-top:6px;}
+#calc-close{width:100%;margin-top:14px;background:#21262d;border:1px solid var(--border);color:var(--muted);
+  border-radius:6px;padding:8px;cursor:pointer;font-size:.82rem;}
+#calc-close:hover{background:#30363d;}
+
+
+/* ── PROMEDIO DE SEMESTRE ── */
+#avg-open{background:#1c3a24;border:1px solid var(--aprobada);color:var(--aprobada);margin-left:8px;
+  border-radius:8px;padding:8px 16px;cursor:pointer;font-size:.85rem;font-weight:700;}
+#avg-open:hover{background:#25492f;}
+#avg-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:200;align-items:center;justify-content:center;padding:12px;}
+#avg-bg.open{display:flex;}
+#avg-box{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:22px;
+  width:100%;max-width:520px;max-height:92vh;overflow-y:auto;}
+#avg-box h2{font-size:1.05rem;margin-bottom:4px;}
+#avg-box .calc-sub{font-size:.78rem;color:var(--muted);margin-bottom:14px;}
+#avg-box select,#avg-box input{background:#0d1117;border:1px solid var(--border);color:var(--text);
+  border-radius:6px;padding:7px 9px;font-size:.85rem;width:100%;}
+#avg-box input:focus,#avg-box select:focus{outline:2px solid var(--aprobada);border-color:transparent;}
+.avg-row{display:grid;grid-template-columns:1fr 60px 80px 30px;gap:6px;margin-bottom:6px;align-items:center;font-size:.83rem;}
+.avg-row .avg-cr{color:var(--muted);text-align:center;font-size:.78rem;}
+.avg-head{display:grid;grid-template-columns:1fr 60px 80px 30px;gap:6px;font-size:.68rem;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.05em;margin:12px 0 6px;}
+.avg-head span:nth-child(2){text-align:center;}
+#avg-result{margin-top:16px;border-radius:8px;padding:14px;font-size:.88rem;line-height:1.5;background:#0d1117;border:1px solid var(--border);}
+#avg-result .big{font-size:2.1rem;font-weight:800;margin:2px 0 4px;}
+#avg-result.ok{border-color:var(--aprobada);} #avg-result.ok .big{color:var(--aprobada);}
+#avg-result.mid{border-color:var(--cursando);} #avg-result.mid .big{color:var(--cursando);}
+#avg-result.bad{border-color:#f87171;} #avg-result.bad .big{color:#f87171;}
+#avg-result .detail{color:var(--muted);font-size:.78rem;margin-top:6px;}
+#avg-close{width:100%;margin-top:14px;background:#21262d;border:1px solid var(--border);color:var(--muted);
+  border-radius:6px;padding:8px;cursor:pointer;font-size:.82rem;}
+#avg-close:hover{background:#30363d;}
+
 </style>
 </head>
 <body>
@@ -135,6 +198,7 @@ svg#svglines{position:absolute;top:0;left:0;pointer-events:none;overflow:visible
   </div>
 </div>
 
+<div id="calc-bar"><button id="calc-open" onclick="openCalc()">🧮 Calculadora: ¿cuánto necesito en el final?</button><button id="avg-open" onclick="openAvg()">📊 Promedio de semestre</button></div>
 <div id="stats"></div>
 
 <div id="outer">
@@ -154,6 +218,57 @@ svg#svglines{position:absolute;top:0;left:0;pointer-events:none;overflow:visible
       <button class="mbtn-cancel" onclick="closeModal()">Cancelar</button>
       <button class="mbtn-save" onclick="saveModal()">Guardar</button>
     </div>
+  </div>
+</div>
+
+
+<div id="calc-bg">
+  <div id="calc-box">
+    <h2>🧮 ¿Cuánto necesito en el final?</h2>
+    <div class="calc-sub">Escribe las notas que ya tienes y su porcentaje. Lo que falta por evaluar es el final.</div>
+
+    <label class="calc-label">Materia</label>
+    <select id="calc-subject"></select>
+
+    <div class="calc-head">Notas que ya tengo</div>
+    <div class="calc-row" style="margin-top:6px">
+      <span class="calc-label" style="margin:0">Evaluación</span>
+      <span class="calc-label" style="margin:0">Nota</span>
+      <span class="calc-label" style="margin:0">Peso (%)</span><span></span>
+    </div>
+    <div id="calc-rows"></div>
+    <button class="calc-small-btn" onclick="addCalcRow()">+ Agregar nota</button>
+
+    <div class="calc-opts">
+      <div><label class="calc-label">Nota mínima para aprobar</label><input id="calc-min" type="text" inputmode="decimal" value="3.0"></div>
+      <div><label class="calc-label">Nota máxima posible</label><input id="calc-max" type="text" inputmode="decimal" value="5.0"></div>
+    </div>
+
+    <div id="calc-result"></div>
+    <button id="calc-close" onclick="closeCalc()">Cerrar</button>
+  </div>
+</div>
+
+
+<div id="avg-bg">
+  <div id="avg-box">
+    <h2>📊 Promedio de semestre</h2>
+    <div class="calc-sub">Escribe la nota definitiva de cada materia. El promedio se pondera por créditos.</div>
+
+    <label class="calc-label">¿Qué quieres calcular?</label>
+    <select id="avg-mode" onchange="renderAvgRows()">
+      <option value="sem">Semestre actual (materias que estoy cursando)</option>
+      <option value="acum">Promedio acumulado (aprobadas + cursando)</option>
+    </select>
+
+    <div class="avg-head"><span>Materia</span><span>Créd.</span><span>Nota</span><span></span></div>
+    <div id="avg-rows"></div>
+
+    <label class="calc-label">Agregar otra materia</label>
+    <select id="avg-add" onchange="addAvgExtra(this.value);this.value=''"></select>
+
+    <div id="avg-result"></div>
+    <button id="avg-close" onclick="closeAvg()">Cerrar</button>
   </div>
 </div>
 
@@ -425,6 +540,188 @@ document.getElementById('modal-bg').addEventListener('click',e=>{
 // ── INIT ──────────────────────────────────────────────────────────────────
 renderStats(); renderDiagram();
 window.addEventListener('resize',()=>{if(selectedId)highlightCard(selectedId);});
+
+// ── CALCULADORA DE NOTA FINAL ─────────────────────────────────────────────
+function calcSubjects(){ return (typeof subjects!=='undefined') ? subjects : S; }
+function calcNum(v){ const n=parseFloat(String(v).replace(',','.')); return isNaN(n)?null:n; }
+
+function openCalc(preId){
+  const list = calcSubjects();
+  const sel = document.getElementById('calc-subject');
+  const cur = list.filter(s=>getStatus(s.id)==='cursando');
+  const rest = list.filter(s=>getStatus(s.id)!=='cursando');
+  const opt = s=>`<option value="${s.id}">${s.name}</option>`;
+  sel.innerHTML = (cur.length?`<optgroup label="Cursando ahora">${cur.map(opt).join('')}</optgroup>`:'')
+                + `<optgroup label="Otras materias">${rest.map(opt).join('')}</optgroup>`;
+  if(preId) sel.value = preId;
+  if(!document.getElementById('calc-rows').children.length){
+    addCalcRow('Primer corte','','30'); addCalcRow('Segundo corte','','30');
+  }
+  document.getElementById('calc-bg').classList.add('open');
+  runCalc();
+}
+function closeCalc(){ document.getElementById('calc-bg').classList.remove('open'); }
+
+function addCalcRow(name='',grade='',weight=''){
+  const row = document.createElement('div');
+  row.className='calc-row';
+  row.innerHTML = `
+    <input type="text" class="c-name" placeholder="Ej: Parcial 1" value="${name}">
+    <input type="text" inputmode="decimal" class="c-grade" placeholder="0.0" value="${grade}">
+    <input type="text" inputmode="decimal" class="c-weight" placeholder="30" value="${weight}">
+    <button class="calc-del" title="Quitar">✕</button>`;
+  row.querySelectorAll('input').forEach(i=>i.addEventListener('input',runCalc));
+  row.querySelector('.calc-del').onclick=()=>{row.remove();runCalc();};
+  document.getElementById('calc-rows').appendChild(row);
+}
+
+function runCalc(){
+  const res = document.getElementById('calc-result');
+  const min = calcNum(document.getElementById('calc-min').value);
+  const max = calcNum(document.getElementById('calc-max').value);
+  if(min===null||max===null||max<=0){ res.className=''; res.innerHTML='Revisa la nota mínima y la máxima.'; return; }
+
+  let acum=0, evaluado=0, problema=null;
+  document.querySelectorAll('#calc-rows .calc-row').forEach(r=>{
+    const g = calcNum(r.querySelector('.c-grade').value);
+    const w = calcNum(r.querySelector('.c-weight').value);
+    if(g===null || w===null) return;            // fila incompleta: se ignora
+    if(g<0||g>max){ problema=`La nota ${g} está fuera de la escala (0 a ${max}).`; return; }
+    if(w<=0){ return; }
+    acum += g*w/100;
+    evaluado += w;
+  });
+
+  if(problema){ res.className='bad'; res.innerHTML=problema; return; }
+  if(evaluado>100){ res.className='bad'; res.innerHTML=`Los porcentajes suman ${evaluado}%. No pueden pasar de 100%.`; return; }
+  if(evaluado===0){ res.className=''; res.innerHTML='Agrega al menos una nota con su porcentaje para calcular.'; return; }
+
+  const resto = 100 - evaluado;
+  const f = x=>x.toFixed(2);
+
+  if(resto===0){
+    const aprobo = acum>=min;
+    res.className = aprobo?'ok':'bad';
+    res.innerHTML = `<div>Ya no queda nada por evaluar</div><div class="big">${f(acum)}</div>
+      <div>${aprobo?'✅ Aprobaste la materia.':'❌ No alcanzaste la nota mínima ('+min+').'}</div>`;
+    return;
+  }
+
+  const necesaria = (min - acum) / (resto/100);
+  const conMax = acum + max*resto/100;
+  const conCero = acum;
+  let cls, titulo, big, msg;
+
+  if(necesaria<=0){
+    cls='ok'; titulo='¡Ya aprobaste!'; big='0.00';
+    msg=`Aunque saques 0 en el final te quedas con ${f(conCero)}, que supera el mínimo de ${min}.`;
+  }else if(necesaria>max){
+    cls='bad'; titulo='Con el final solo no alcanzas'; big=f(necesaria);
+    msg=`Necesitarías más de la nota máxima (${max}). Aun con ${max} en el final terminarías con ${f(conMax)}.`;
+  }else{
+    cls='need'; titulo=`Necesitas sacar en el ${resto}% que falta`; big=f(necesaria);
+    msg = necesaria>=max*0.9 ? '⚠️ Está difícil, pero se puede. ¡A estudiar duro!'
+        : necesaria>=max*0.7 ? 'Es alcanzable con buena preparación.'
+        : '👍 Es una nota bastante cómoda.';
+  }
+
+  res.className=cls;
+  res.innerHTML = `<div>${titulo}</div><div class="big">${big}</div><div>${msg}</div>
+    <div class="detail">Llevas ${f(acum)} acumulado de ${evaluado}% evaluado. Falta ${resto}%.<br>
+    Fórmula: (${min} − ${f(acum)}) ÷ ${resto/100} = ${f(necesaria)}</div>`;
+}
+
+['calc-min','calc-max'].forEach(id=>document.getElementById(id).addEventListener('input',runCalc));
+document.getElementById('calc-bg').addEventListener('click',e=>{ if(e.target.id==='calc-bg') closeCalc(); });
+
+
+// ── PROMEDIO DE SEMESTRE ──────────────────────────────────────────────────
+const AVG_KEY = 'upc_grades_' + (typeof subjects!=='undefined' ? 'new' : 'old');
+let avgData = {grades:{}, extra:[]};
+try{ const sv=localStorage.getItem(AVG_KEY); if(sv) avgData=Object.assign(avgData,JSON.parse(sv)); }catch(e){}
+function saveAvg(){ try{ localStorage.setItem(AVG_KEY, JSON.stringify(avgData)); }catch(e){} }
+
+function avgList(){
+  const mode = document.getElementById('avg-mode').value;
+  return calcSubjects().filter(s=>{
+    const st = getStatus(s.id);
+    if(avgData.extra.includes(s.id)) return true;
+    return mode==='acum' ? (st==='aprobada'||st==='cursando') : st==='cursando';
+  });
+}
+
+function openAvg(){
+  document.getElementById('avg-bg').classList.add('open');
+  renderAvgRows();
+}
+function closeAvg(){ document.getElementById('avg-bg').classList.remove('open'); }
+
+function renderAvgRows(){
+  const list = avgList();
+  const box = document.getElementById('avg-rows');
+  box.innerHTML = '';
+  if(!list.length){
+    box.innerHTML = '<div style="color:var(--muted);font-size:.82rem;padding:6px 0">No tienes materias en este grupo. Marca materias como "Cursando" o agrégalas abajo.</div>';
+  }
+  list.forEach(s=>{
+    const row = document.createElement('div');
+    row.className='avg-row';
+    const g = avgData.grades[s.id];
+    row.innerHTML = `<span>${s.name}</span><span class="avg-cr">${s.credits}</span>
+      <input type="text" inputmode="decimal" placeholder="0.0" value="${g!==undefined?g:''}">
+      <button class="calc-del" title="Quitar de la lista">✕</button>`;
+    row.querySelector('input').addEventListener('input',e=>{
+      const v = e.target.value.trim();
+      if(v==='') delete avgData.grades[s.id]; else avgData.grades[s.id]=v;
+      saveAvg(); runAvg();
+    });
+    row.querySelector('.calc-del').onclick=()=>{
+      delete avgData.grades[s.id];
+      avgData.extra = avgData.extra.filter(x=>x!==s.id);
+      saveAvg(); renderAvgRows();
+    };
+    box.appendChild(row);
+  });
+  // selector para agregar
+  const inList = new Set(list.map(s=>s.id));
+  const sel = document.getElementById('avg-add');
+  sel.innerHTML = '<option value="">— Elegir materia —</option>' +
+    calcSubjects().filter(s=>!inList.has(s.id)).map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
+  runAvg();
+}
+
+function addAvgExtra(id){
+  if(!id) return;
+  if(!avgData.extra.includes(id)) avgData.extra.push(id);
+  saveAvg(); renderAvgRows();
+}
+
+function runAvg(){
+  const res = document.getElementById('avg-result');
+  const list = avgList();
+  let sumPond=0, sumCr=0, sumSimple=0, n=0, perdidas=0, sinNota=0, totalCr=0, bad=null;
+  list.forEach(s=>{
+    totalCr += s.credits;
+    const raw = avgData.grades[s.id];
+    const g = raw===undefined ? null : calcNum(raw);
+    if(g===null){ sinNota++; return; }
+    if(g<0||g>5){ bad=`La nota ${g} de "${s.name}" está fuera de la escala (0 a 5).`; return; }
+    sumPond += g*s.credits; sumCr += s.credits; sumSimple += g; n++;
+    if(g<3) perdidas++;
+  });
+  if(bad){ res.className='bad'; res.innerHTML=bad; return; }
+  if(n===0){ res.className=''; res.innerHTML='Escribe al menos una nota para ver el promedio.'; return; }
+  const prom = sumPond/sumCr;
+  const cls = prom>=4 ? 'ok' : prom>=3 ? 'mid' : 'bad';
+  const msg = prom>=4 ? '🌟 Muy buen promedio.' : prom>=3 ? 'Vas aprobando.' : '⚠️ Está por debajo de 3.0.';
+  res.className = cls;
+  res.innerHTML = `<div>Promedio ponderado</div><div class="big">${prom.toFixed(2)}</div><div>${msg}</div>
+    <div class="detail">Materias con nota: ${n} de ${list.length} · Créditos contados: ${sumCr} de ${totalCr}<br>
+    Promedio simple (sin créditos): ${(sumSimple/n).toFixed(2)}${perdidas?` · Materias bajo 3.0: ${perdidas}`:''}${sinNota?`<br>Faltan ${sinNota} materia(s) sin nota; no cuentan todavía.`:''}<br>
+    Fórmula: suma(nota × créditos) ÷ suma(créditos)</div>`;
+}
+document.getElementById('avg-bg').addEventListener('click',e=>{ if(e.target.id==='avg-bg') closeAvg(); });
+
 </script>
 </body>
 </html>
