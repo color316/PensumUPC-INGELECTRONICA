@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi Plan de Estudios — Ing. Electrónica UPC · Acuerdo 011/2026</title>
+<style>
+:root{
+  --bg:#0d1117; --panel:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e;
+  --basicas:#1d3a5f; --profesional:#1f3d23; --extension:#3d2817; --profundizacion:#2a1f4a;
+  --aprobada:#4ade80; --cursando:#fbbf24; --disponible:#22d3ee; --verificar:#f59e0b; --pendiente:#6e7681;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{background:var(--bg); color:var(--text); font-family:'Segoe UI',system-ui,sans-serif; font-size:14px;}
+
+/* ── HEADER ── */
+header{padding:18px 24px 10px; border-bottom:1px solid var(--border);}
+header h1{font-size:1.3rem; font-weight:700; margin-bottom:2px;}
+header p{color:var(--muted); font-size:.8rem;}
+
+/* ── TOOLBAR ── */
+#toolbar{
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+  padding:10px 24px; border-bottom:1px solid var(--border); background:var(--panel);
+}
+#toolbar .legend{display:flex; flex-wrap:wrap; gap:12px; flex:1;}
+.legend-item{display:flex; align-items:center; gap:5px; font-size:.75rem; color:var(--muted);}
+.swatch{width:12px; height:12px; border-radius:3px; flex-shrink:0;}
+.swatch.basicas{background:var(--basicas);}
+.swatch.profesional{background:var(--profesional);}
+.swatch.extension{background:var(--extension);}
+.swatch.profundizacion{background:var(--profundizacion);}
+.pill-sw{width:14px; height:14px; border-radius:3px; background:#21262d; flex-shrink:0;}
+.pill-sw.aprobada{border-left:4px solid var(--aprobada);}
+.pill-sw.cursando{border-left:4px solid var(--cursando);}
+.pill-sw.disponible{box-shadow:0 0 0 2px var(--disponible);}
+.pill-sw.verificar{border:2px dashed var(--verificar);}
+.pill-sw.pendiente{opacity:.4;}
+
+/* ── STATS ── */
+#stats{display:flex; flex-wrap:wrap; gap:10px; padding:12px 24px;}
+.stat{background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:8px 14px; min-width:110px;}
+.stat .num{font-size:1.3rem; font-weight:700;}
+.stat .lbl{font-size:.7rem; color:var(--muted);}
+.stat.a .num{color:var(--aprobada);}
+.stat.c .num{color:var(--cursando);}
+.stat.d .num{color:var(--disponible);}
+
+/* ── DIAGRAMA ── */
+#outer{overflow-x:auto; padding:16px 24px; position:relative;}
+#diagram{display:flex; gap:14px; min-width:max-content; position:relative;}
+.column{display:flex; flex-direction:column; gap:8px; width:190px; flex-shrink:0;}
+.col-title{text-align:center; font-weight:700; color:var(--muted); font-size:.75rem;
+  padding-bottom:6px; border-bottom:1px solid var(--border); text-transform:uppercase; letter-spacing:.06em; margin-bottom:2px;}
+svg#svglines{position:absolute; top:0; left:0; pointer-events:none; overflow:visible; z-index:0;}
+
+/* ── CARD ── */
+.card{
+  border-radius:6px; padding:9px 10px; cursor:pointer; border:2px solid transparent;
+  position:relative; transition:transform .12s, box-shadow .12s; z-index:1;
+  user-select:none;
+}
+.card:hover{transform:translateY(-2px);}
+.card.basicas{background:var(--basicas);}
+.card.profesional{background:var(--profesional);}
+.card.extension{background:var(--extension);}
+.card.profundizacion{background:var(--profundizacion);}
+
+.card-new-name{font-weight:700; font-size:.82rem; line-height:1.25; margin-bottom:2px;}
+.card-old-name{font-size:.68rem; color:rgba(255,255,255,.45); font-style:italic; margin-bottom:4px; min-height:12px;}
+.card-credits{font-size:.7rem; color:rgba(255,255,255,.5);}
+
+/* estados */
+.card.aprobada{border-left:5px solid var(--aprobada);}
+.card.cursando{border-left:5px solid var(--cursando);}
+.card.disponible{border-left:5px solid var(--disponible);
+  box-shadow:0 0 0 2px var(--disponible),0 0 14px rgba(34,211,238,.5);
+  animation:pulse 2.4s infinite;}
+.card.verificar{border:2px dashed var(--verificar);}
+.card.pendiente{opacity:.45;}
+.card.selected{outline:3px solid #fff;}
+.card.hl-pre{outline:2px solid var(--aprobada);}
+.card.hl-dep{outline:2px solid #f87171;}
+
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 0 2px var(--disponible),0 0 8px rgba(34,211,238,.35);}
+  50%{box-shadow:0 0 0 2px var(--disponible),0 0 22px rgba(34,211,238,.9);}
+}
+
+/* tag */
+.card-tag{
+  display:inline-block; margin-top:5px; font-size:.6rem; padding:2px 6px;
+  border-radius:4px; font-weight:700; letter-spacing:.02em;
+}
+.tag-aprobada{background:rgba(74,222,128,.15); color:var(--aprobada); border:1px solid var(--aprobada);}
+.tag-cursando{background:rgba(251,191,36,.15); color:var(--cursando); border:1px solid var(--cursando);}
+.tag-disponible{background:rgba(34,211,238,.15); color:var(--disponible); border:1px solid var(--disponible);}
+.tag-verificar{background:rgba(245,158,11,.15); color:var(--verificar); border:1px dashed var(--verificar);}
+
+/* ── INFO PANEL ── */
+#info-panel{
+  background:var(--panel); border-top:1px solid var(--border);
+  padding:14px 24px; font-size:.85rem; min-height:90px;
+}
+#info-panel h3{margin-bottom:8px; font-size:1rem;}
+.info-row{margin:4px 0; color:var(--muted);}
+.info-row span{color:var(--text);}
+.info-links{margin-top:6px; display:flex; flex-wrap:wrap; gap:8px;}
+.info-link{
+  background:#21262d; border:1px solid var(--border); border-radius:5px;
+  padding:3px 10px; font-size:.75rem; cursor:pointer;
+  transition:background .1s;
+}
+.info-link:hover{background:#30363d;}
+.placeholder{color:var(--muted);}
+
+/* ── MODAL ── */
+#modal-bg{
+  display:none; position:fixed; inset:0; background:rgba(0,0,0,.7);
+  z-index:100; align-items:center; justify-content:center;
+}
+#modal-bg.open{display:flex;}
+#modal{
+  background:var(--panel); border:1px solid var(--border); border-radius:12px;
+  padding:24px; min-width:320px; max-width:420px; width:90%;
+}
+#modal h2{font-size:1rem; margin-bottom:4px;}
+#modal .modal-sub{font-size:.8rem; color:var(--muted); margin-bottom:16px; font-style:italic;}
+.modal-label{font-size:.8rem; color:var(--muted); margin-bottom:5px; display:block;}
+.modal-options{display:flex; flex-direction:column; gap:8px;}
+.modal-btn{
+  background:#21262d; border:2px solid var(--border); border-radius:7px;
+  padding:9px 14px; cursor:pointer; text-align:left; font-size:.85rem; color:var(--text);
+  transition:border-color .12s, background .12s; display:flex; align-items:center; gap:10px;
+}
+.modal-btn:hover{background:#30363d;}
+.modal-btn.active{background:#1c2b1c; border-color:var(--aprobada);}
+.modal-btn .dot{width:12px; height:12px; border-radius:50%; flex-shrink:0;}
+.dot-aprobada{background:var(--aprobada);}
+.dot-cursando{background:var(--cursando);}
+.dot-disponible{background:var(--disponible);}
+.dot-verificar{background:var(--verificar);}
+.dot-pendiente{background:var(--pendiente);}
+.modal-actions{display:flex; gap:8px; margin-top:16px;}
+.btn-cancel{
+  flex:1; background:#21262d; border:1px solid var(--border); border-radius:6px;
+  padding:7px 0; cursor:pointer; color:var(--muted); font-size:.82rem;
+}
+.btn-cancel:hover{background:#30363d;}
+.btn-save{
+  flex:2; background:#1f3d23; border:1px solid var(--aprobada); border-radius:6px;
+  padding:7px 0; cursor:pointer; color:var(--aprobada); font-weight:700; font-size:.82rem;
+}
+.btn-save:hover{background:#2a5230;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Mi Plan de Estudios — Ingeniería Electrónica</h1>
+  <p>Universidad Popular del Cesar · Acuerdo N°011 del 7 de abril de 2026 · 151 créditos · 9 semestres · Haz clic en cualquier materia para ver detalles o cambiar su estado</p>
+</header>
+
+<div id="toolbar">
+  <div class="legend">
+    <span style="font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-right:4px">Área:</span>
+    <div class="legend-item"><span class="swatch basicas"></span>Ciencias básicas</div>
+    <div class="legend-item"><span class="swatch profesional"></span>Formación profesional</div>
+    <div class="legend-item"><span class="swatch extension"></span>Extensión / electivas / inv.</div>
+    <div class="legend-item"><span class="swatch profundizacion"></span>Profundización / optativas</div>
+    <span style="font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin:0 4px">Estado:</span>
+    <div class="legend-item"><span class="pill-sw aprobada"></span>Aprobada</div>
+    <div class="legend-item"><span class="pill-sw cursando"></span>En curso</div>
+    <div class="legend-item"><span class="pill-sw disponible"></span>¡Disponible ya!</div>
+    <div class="legend-item"><span class="pill-sw verificar"></span>Verificar</div>
+    <div class="legend-item"><span class="pill-sw pendiente"></span>Pendiente</div>
+  </div>
+</div>
+
+<div id="stats"></div>
+
+<div id="outer">
+  <svg id="svglines"></svg>
+  <div id="diagram"></div>
+</div>
+
+<div id="info-panel"><p class="placeholder">👆 Haz clic en una materia para ver sus conexiones y cambiar su estado.</p></div>
+
+<!-- Modal -->
+<div id="modal-bg">
+  <div id="modal">
+    <h2 id="modal-title"></h2>
+    <div class="modal-sub" id="modal-sub"></div>
+    <span class="modal-label">Cambiar estado a:</span>
+    <div class="modal-options" id="modal-options"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-save" onclick="saveModal()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────
+const subjects = [
+  // SEM 1
+  {id:'calc_dif',    name:'Cálculo Diferencial',         oldName:'MT302B',                     credits:4, sem:1, cat:'basicas',       status:'aprobada',  prereq:[]},
+  {id:'algebra',     name:'Álgebra Lineal',              oldName:'MT301B',                     credits:3, sem:1, cat:'basicas',       status:'aprobada',  prereq:[]},
+  {id:'prog_se1',    name:'Prog. Sistemas Elec. I',      oldName:'Algoritmos y Fund. Prog. · SS407', credits:3, sem:1, cat:'profesional',   status:'aprobada',  prereq:[]},
+  {id:'intro_ing',   name:'Intro Ingeniería Elec.',      oldName:'Introducción a la Ing. · EL100', credits:2, sem:1, cat:'profesional',   status:'aprobada',  prereq:[]},
+  {id:'lecto',       name:'Lecto-Escritura',             oldName:'Posible equiv.: Técnicas de Autoaprendizaje · PG312', credits:4, sem:1, cat:'extension',    status:'verificar', prereq:[]},
+  {id:'tech_eng1',   name:'Tech English I',              oldName:'Posible equiv.: Lengua Extranjera · UPC04/05', credits:2, sem:1, cat:'extension',    status:'verificar', prereq:[]},
+  {id:'catedra',     name:'Cátedra Upecista',            oldName:'UPC01',                      credits:1, sem:1, cat:'extension',    status:'aprobada',  prereq:[]},
+
+  // SEM 2
+  {id:'calc_int',    name:'Cálculo Integral',            oldName:'MT303B',                     credits:4, sem:2, cat:'basicas',       status:'cursando',  prereq:['calc_dif']},
+  {id:'mecanica',    name:'Mecánica',                    oldName:'FS314',                      credits:4, sem:2, cat:'basicas',       status:'cursando',  prereq:['calc_dif']},
+  {id:'prog_se2',    name:'Prog. Sistemas Elec. II',     oldName:'Programación de Computadoras · SS401', credits:4, sem:2, cat:'profesional',   status:'aprobada',  prereq:['prog_se1']},
+  {id:'circ_dc',     name:'Circuitos en DC',             oldName:'EL300 (reubicado sem II)',   credits:4, sem:2, cat:'profesional',   status:'aprobada',  prereq:['algebra']},
+  {id:'lab_sw',      name:'Lab. Software y Protot.',     oldName:'Equiv.: Herramientas de Software · EL436', credits:2, sem:2, cat:'profesional',   status:'aprobada',  prereq:['intro_ing']},
+  {id:'tech_eng2',   name:'Tech English II',             oldName:'Posible equiv.: Lengua Extranjera · UPC07', credits:2, sem:2, cat:'extension',    status:'verificar', prereq:['tech_eng1']},
+  {id:'act_dep',     name:'Actividad Deportiva',         oldName:'Institucional (nueva)',      credits:1, sem:2, cat:'extension',    status:'verificar', prereq:[]},
+
+  // SEM 3
+  {id:'calc_multi',  name:'Cálculo Multivariable',       oldName:'MT304B',                     credits:3, sem:3, cat:'basicas',       status:'cursando',  prereq:['calc_int']},
+  {id:'electromag',  name:'Electromagnetismo',           oldName:'FS311',                      credits:3, sem:3, cat:'basicas',       status:'cursando',  prereq:['mecanica']},
+  {id:'logica_dig',  name:'Lógica Digital',              oldName:'EL502 (reubicada al sem III)', credits:4, sem:3, cat:'profesional',   status:'disponible',prereq:['prog_se2']},
+  {id:'circ_ac',     name:'Circuitos en AC',             oldName:'EL463 (reubicada al sem III)', credits:4, sem:3, cat:'profesional',   status:'cursando',  prereq:['circ_dc']},
+  {id:'fund_elec',   name:'Fundamentos de Electrónica',  oldName:'EL464 (reubicada al sem III)', credits:4, sem:3, cat:'profesional',   status:'aprobada',  prereq:['circ_dc']},
+  {id:'act_cult',    name:'Actividad Cultural',          oldName:'Institucional (nueva)',       credits:1, sem:3, cat:'extension',    status:'verificar', prereq:[]},
+
+  // SEM 4
+  {id:'ec_dif',      name:'Ecuaciones Diferenciales',    oldName:'Ec. Diferenciales Ordinarias · MT305B', credits:3, sem:4, cat:'basicas',       status:'cursando',  prereq:['calc_multi']},
+  {id:'ondas',       name:'Ondas Electromagnéticas',     oldName:'FS315E',                     credits:3, sem:4, cat:'basicas',       status:'cursando',  prereq:['electromag']},
+  {id:'microctrl',   name:'Microcontroladores',          oldName:'EL602 (reubicado sem IV)',   credits:4, sem:4, cat:'profesional',   status:'pendiente', prereq:['logica_dig']},
+  {id:'circ_frec',   name:'Circ. Dominio Frecuencia',    oldName:'EL500 (reubicada sem IV)',   credits:4, sem:4, cat:'profesional',   status:'pendiente', prereq:['circ_ac']},
+  {id:'sist_elec',   name:'Sistemas Electrónicos',       oldName:'Análisis+Diseño Sist. Elec. + Diseño Microelectrónico · EL601+EL601', credits:4, sem:4, cat:'profesional',   status:'disponible',prereq:['fund_elec']},
+  {id:'semillero',   name:'Semillero Investigación',     oldName:'EL439 (reubicado sem IV)',   credits:2, sem:4, cat:'extension',    status:'aprobada',  prereq:[]},
+
+  // SEM 5
+  {id:'func_esp',    name:'Funciones Especiales',        oldName:'Parte de Ec. Dif. Ordinarias + Física Moderna', credits:3, sem:5, cat:'basicas',       status:'pendiente', prereq:['ec_dif']},
+  {id:'anal_num',    name:'Análisis Numérico',           oldName:'MT309B',                     credits:2, sem:5, cat:'basicas',       status:'cursando',  prereq:['ec_dif']},
+  {id:'anal_sen',    name:'Análisis de Señales',         oldName:'Análisis de Señales · EL431 (reubicada sem V)', credits:4, sem:5, cat:'profesional',   status:'pendiente', prereq:['circ_frec']},
+  {id:'lab_diseno',  name:'Lab. Diseño Integral',        oldName:'Lab. de Diseño Integral · EL441', credits:4, sem:5, cat:'profesional',   status:'pendiente', prereq:['sist_elec']},
+  {id:'met_inv',     name:'Metodología Investigación',   oldName:'EL438 (reubicada sem V)',    credits:2, sem:5, cat:'extension',    status:'aprobada',  prereq:['semillero']},
+  {id:'hum1',        name:'Humanidades I',               oldName:'HM301 (reubicada sem V)',    credits:2, sem:5, cat:'extension',    status:'aprobada',  prereq:[]},
+  {id:'ing_eco',     name:'Ingeniería Económica',        oldName:'AI420 (reubicada sem V)',    credits:2, sem:5, cat:'extension',    status:'cursando',  prereq:[]},
+
+  // SEM 6
+  {id:'maquinas',    name:'Máquinas Eléctricas',         oldName:'EL440',                      credits:2, sem:6, cat:'profesional',   status:'pendiente', prereq:['circ_frec']},
+  {id:'sist_com',    name:'Sistemas de Comunicaciones',  oldName:'EL802',                      credits:4, sem:6, cat:'profesional',   status:'pendiente', prereq:['anal_sen']},
+  {id:'sist_din',    name:'Sistemas Dinámicos',          oldName:'Análisis Sist. Dinámicos · EL600', credits:4, sem:6, cat:'profesional',   status:'pendiente', prereq:['func_esp']},
+  {id:'trat_dig',    name:'Tratamiento Digital Señales', oldName:'EL442',                      credits:4, sem:6, cat:'profesional',   status:'pendiente', prereq:['anal_sen']},
+  {id:'emprend',     name:'Emprendimiento',              oldName:'Gerencia · AE118 (nombre nuevo)', credits:2, sem:6, cat:'extension',    status:'pendiente', prereq:['ing_eco']},
+  {id:'estadistica', name:'Estadística Desc. e Inf.',    oldName:'EST307B (reubicada sem VI)', credits:2, sem:6, cat:'extension',    status:'pendiente', prereq:['met_inv']},
+  {id:'hum2',        name:'Humanidades II',              oldName:'HM302 (reubicada sem VI)',   credits:2, sem:6, cat:'extension',    status:'aprobada',  prereq:[]},
+
+  // SEM 7
+  {id:'elec_pot',    name:'Electrónica de Potencia',     oldName:'EL419',                      credits:3, sem:7, cat:'profesional',   status:'pendiente', prereq:['maquinas']},
+  {id:'sist_trans',  name:'Sist. Avanzados Transm. I',   oldName:'Redes Acceso+Medios Transm. fusionados', credits:4, sem:7, cat:'profesional',   status:'pendiente', prereq:['sist_com']},
+  {id:'control',     name:'Control',                     oldName:'Control Continuo+Control Discreto fusionados · EL700', credits:4, sem:7, cat:'profesional',   status:'pendiente', prereq:['sist_din']},
+  {id:'optativa1',   name:'Optativa 1',                  oldName:'Pre-profundización (nueva)',  credits:3, sem:7, cat:'profundizacion',status:'pendiente', prereq:[]},
+  {id:'form_proy',   name:'Formulación Proyectos',       oldName:'Formulación Proy. Ingeniería · FC407 (reubicada sem VII)', credits:2, sem:7, cat:'extension',    status:'pendiente', prereq:['emprend']},
+  {id:'dis_exp',     name:'Diseño Experimental',         oldName:'FC403 (reubicada sem VII)',  credits:2, sem:7, cat:'extension',    status:'pendiente', prereq:['estadistica']},
+
+  // SEM 8
+  {id:'prof1',       name:'Profundización I',            oldName:'EL444',                      credits:3, sem:8, cat:'profundizacion',status:'pendiente', prereq:[]},
+  {id:'automatiz',   name:'Automatización de Procesos',  oldName:'Instrumentación Electrónica · EL805 (nombre nuevo)', credits:3, sem:8, cat:'profesional',   status:'pendiente', prereq:['control']},
+  {id:'optativa2',   name:'Optativa 2',                  oldName:'Comunicaciones y Telecomunicaciones', credits:2, sem:8, cat:'profundizacion',status:'pendiente', prereq:[]},
+  {id:'optativa3',   name:'Optativa 3',                  oldName:'Administración y Dirección de Empresas', credits:2, sem:8, cat:'profundizacion',status:'pendiente', prereq:[]},
+
+  // SEM 9
+  {id:'prof2',       name:'Profundización II',           oldName:'EL445',                      credits:2, sem:9, cat:'profundizacion',status:'pendiente', prereq:['prof1']},
+  {id:'optativa4',   name:'Optativa 4',                  oldName:'Ciencias de la Electrónica / Micro', credits:3, sem:9, cat:'profundizacion',status:'pendiente', prereq:[]},
+  {id:'optativa5',   name:'Optativa 5',                  oldName:'Complementarias',            credits:2, sem:9, cat:'profundizacion',status:'pendiente', prereq:[]},
+  {id:'trabajo_grado',name:'Trabajo de Grado',          oldName:'EL008',                      credits:2, sem:9, cat:'extension',    status:'pendiente', prereq:[]},
+];
+
+const CAT_LABEL = {
+  basicas:'Ciencias básicas', profesional:'Formación profesional',
+  extension:'Extensión / electivas / investigación', profundizacion:'Profundización / optativas'
+};
+const STATUS_OPTIONS = [
+  {val:'aprobada',  label:'Aprobada (ya la pasé)',           dot:'dot-aprobada'},
+  {val:'cursando',  label:'Cursando actualmente',            dot:'dot-cursando'},
+  {val:'disponible',label:'Disponible para matricular ya',   dot:'dot-disponible'},
+  {val:'verificar', label:'Verificar con Secretaría',        dot:'dot-verificar'},
+  {val:'pendiente', label:'Pendiente (no cumple prerrequisito)', dot:'dot-pendiente'},
+];
+const TAG_DATA = {
+  aprobada:  {text:'✓ Aprobada',       cls:'tag-aprobada'},
+  cursando:  {text:'◉ En curso',       cls:'tag-cursando'},
+  disponible:{text:'★ ¡Disponible ya!',cls:'tag-disponible'},
+  verificar: {text:'? Verificar',      cls:'tag-verificar'},
+  pendiente: {text:'',                 cls:''},
+};
+
+// ── STATE ─────────────────────────────────────────────────────────────────
+let state = {};
+subjects.forEach(s=>{ state[s.id] = s.status; });
+
+// Try to load from localStorage
+try{
+  const saved = localStorage.getItem('upc_plan_state');
+  if(saved){ const parsed = JSON.parse(saved); Object.assign(state, parsed); }
+}catch(e){}
+
+function saveState(){ try{ localStorage.setItem('upc_plan_state', JSON.stringify(state)); }catch(e){} }
+
+function getStatus(id){ return state[id] || 'pendiente'; }
+
+// ── BUILD STATS ───────────────────────────────────────────────────────────
+function renderStats(){
+  const el = document.getElementById('stats');
+  el.innerHTML = '';
+  let apr=0,cur=0,disp=0,pendC=0,totalCr=0,aprCr=0;
+  subjects.forEach(s=>{
+    totalCr += s.credits;
+    const st = getStatus(s.id);
+    if(st==='aprobada'){apr++;aprCr+=s.credits;}
+    else if(st==='cursando')cur++;
+    else if(st==='disponible')disp++;
+    else pendC++;
+  });
+  const items=[
+    {cls:'a',num:apr,  lbl:'Materias aprobadas'},
+    {cls:'c',num:cur,  lbl:'Cursando actualmente'},
+    {cls:'d',num:disp, lbl:'Disponibles ya'},
+    {cls:'',  num:aprCr+' / '+totalCr, lbl:'Créditos aprobados / total'},
+  ];
+  items.forEach(it=>{
+    el.innerHTML+=`<div class="stat ${it.cls}"><div class="num">${it.num}</div><div class="lbl">${it.lbl}</div></div>`;
+  });
+}
+
+// ── BUILD DIAGRAM ─────────────────────────────────────────────────────────
+let selectedId = null;
+
+function renderDiagram(){
+  const diag = document.getElementById('diagram');
+  diag.innerHTML = '';
+  document.getElementById('svglines').innerHTML = '';
+
+  for(let sem=1;sem<=9;sem++){
+    const col = document.createElement('div');
+    col.className = 'column';
+    col.innerHTML = `<div class="col-title">Semestre ${sem}</div>`;
+    subjects.filter(s=>s.sem===sem).forEach(s=>{
+      const st = getStatus(s.id);
+      const tag = TAG_DATA[st];
+      const card = document.createElement('div');
+      card.className = `card ${s.cat} ${st}`;
+      card.id = 'card-'+s.id;
+      card.dataset.id = s.id;
+      card.innerHTML = `
+        <div class="card-new-name">${s.name}</div>
+        <div class="card-old-name">${s.oldName}</div>
+        <div class="card-credits">${s.credits} crédito${s.credits!==1?'s':''}</div>
+        ${tag.text?`<span class="card-tag ${tag.cls}">${tag.text}</span>`:''}
+      `;
+      card.addEventListener('click', ()=>onCardClick(s.id));
+      col.appendChild(card);
+    });
+    diag.appendChild(col);
+  }
+  if(selectedId) highlightCard(selectedId);
+}
+
+// ── INTERACTIONS ──────────────────────────────────────────────────────────
+function onCardClick(id){
+  if(selectedId===id){clearSel();return;}
+  selectedId = id;
+  highlightCard(id);
+  renderInfo(id);
+  openModal(id);
+}
+
+function clearSel(){
+  selectedId = null;
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('selected','hl-pre','hl-dep'));
+  document.getElementById('svglines').innerHTML='';
+  document.getElementById('info-panel').innerHTML='<p class="placeholder">👆 Haz clic en una materia para ver sus conexiones y cambiar su estado.</p>';
+}
+
+function getDependents(id){ return subjects.filter(s=>s.prereq.includes(id)).map(s=>s.id); }
+
+function highlightCard(id){
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('selected','hl-pre','hl-dep'));
+  const subj = subjects.find(s=>s.id===id);
+  document.getElementById('card-'+id)?.classList.add('selected');
+  subj.prereq.forEach(pid=>document.getElementById('card-'+pid)?.classList.add('hl-pre'));
+  getDependents(id).forEach(did=>document.getElementById('card-'+did)?.classList.add('hl-dep'));
+  drawLines(subj);
+}
+
+function drawLines(subj){
+  const svg = document.getElementById('svglines');
+  const diag = document.getElementById('diagram');
+  svg.innerHTML='';
+  const dRect = diag.getBoundingClientRect();
+  svg.setAttribute('width', diag.scrollWidth);
+  svg.setAttribute('height', diag.scrollHeight);
+
+  function midOf(id){
+    const el = document.getElementById('card-'+id);
+    if(!el) return null;
+    const r = el.getBoundingClientRect();
+    return{
+      rx: r.right - dRect.left,
+      lx: r.left - dRect.left,
+      cy:(r.top+r.bottom)/2 - dRect.top
+    };
+  }
+  function drawPath(x1,y1,x2,y2,color){
+    const mx=(x1+x2)/2;
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',`M${x1} ${y1} C${mx} ${y1},${mx} ${y2},${x2} ${y2}`);
+    path.setAttribute('stroke',color); path.setAttribute('stroke-width','2');
+    path.setAttribute('fill','none'); path.setAttribute('opacity','.75');
+    svg.appendChild(path);
+  }
+  const t = midOf(subj.id); if(!t) return;
+  subj.prereq.forEach(pid=>{ const f=midOf(pid); if(f) drawPath(f.rx,f.cy,t.lx,t.cy,'#4ade80'); });
+  getDependents(subj.id).forEach(did=>{ const f=midOf(did); if(f) drawPath(t.rx,t.cy,f.lx,f.cy,'#f87171'); });
+}
+
+function renderInfo(id){
+  const subj = subjects.find(s=>s.id===id);
+  const st = getStatus(id);
+  const prereqHTML = subj.prereq.map(pid=>{
+    const p=subjects.find(s=>s.id===pid);
+    return `<span class="info-link" onclick="onCardClick('${pid}')">${p.name}</span>`;
+  }).join('')||'<span style="color:var(--muted)">Ninguno</span>';
+  const depHTML = getDependents(id).map(did=>{
+    const d=subjects.find(s=>s.id===did);
+    return `<span class="info-link" onclick="onCardClick('${did}')">${d.name}</span>`;
+  }).join('')||'<span style="color:var(--muted)">Ninguna</span>';
+
+  document.getElementById('info-panel').innerHTML=`
+    <h3>${subj.name} &nbsp;<span style="font-size:.8rem;color:var(--muted);font-weight:400">${subj.oldName}</span></h3>
+    <div class="info-row">Semestre: <span>${subj.sem}</span> &nbsp;|&nbsp; Créditos: <span>${subj.credits}</span> &nbsp;|&nbsp; Área: <span>${CAT_LABEL[subj.cat]}</span> &nbsp;|&nbsp; Estado: <span style="color:var(--${st})">${STATUS_OPTIONS.find(o=>o.val===st)?.label}</span></div>
+    <div class="info-links" style="margin-top:8px">
+      <span style="color:var(--muted);font-size:.75rem">Prerrequisito(s):</span> ${prereqHTML}
+    </div>
+    <div class="info-links">
+      <span style="color:var(--muted);font-size:.75rem">Habilita:</span> ${depHTML}
+    </div>
+  `;
+}
+
+// ── MODAL ─────────────────────────────────────────────────────────────────
+let modalId = null;
+let pendingStatus = null;
+
+function openModal(id){
+  const subj = subjects.find(s=>s.id===id);
+  modalId = id;
+  pendingStatus = getStatus(id);
+  document.getElementById('modal-title').textContent = subj.name;
+  document.getElementById('modal-sub').textContent = subj.oldName;
+  renderModalOptions();
+  document.getElementById('modal-bg').classList.add('open');
+}
+
+function renderModalOptions(){
+  const container = document.getElementById('modal-options');
+  container.innerHTML = '';
+  STATUS_OPTIONS.forEach(opt=>{
+    const btn = document.createElement('button');
+    btn.className = 'modal-btn' + (opt.val===pendingStatus?' active':'');
+    btn.innerHTML = `<span class="dot ${opt.dot}"></span>${opt.label}`;
+    btn.onclick = ()=>{
+      pendingStatus = opt.val;
+      renderModalOptions();
+    };
+    container.appendChild(btn);
+  });
+}
+
+function closeModal(){
+  document.getElementById('modal-bg').classList.remove('open');
+  pendingStatus = null;
+}
+
+function saveModal(){
+  if(modalId && pendingStatus){
+    state[modalId] = pendingStatus;
+    saveState();
+  }
+  closeModal();
+  renderDiagram();
+  renderStats();
+  if(selectedId){
+    highlightCard(selectedId);
+    renderInfo(selectedId);
+  }
+}
+
+document.getElementById('modal-bg').addEventListener('click', e=>{
+  if(e.target===document.getElementById('modal-bg')) closeModal();
+});
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+renderStats();
+renderDiagram();
+window.addEventListener('resize', ()=>{ if(selectedId) highlightCard(selectedId); });
+</script>
+</body>
+</html>
