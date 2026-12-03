@@ -1,5 +1,5 @@
 Pensum interactivo de ingeneria electronica en la universidad popular del cesar 
-
+*USAR SEGUN EL PENSUM QUE ESTEN CURSANDO*
 *HAY DOS*:
 
 ----------------------------------------------------------------
