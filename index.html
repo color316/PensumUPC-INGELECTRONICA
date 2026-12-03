@@ -6,1175 +6,1065 @@
 <title>Pensum Interactivo — Ingeniería Electrónica UPC</title>
 <style>
   :root{
-    --bg:#0d1117;
-    --panel:#161b22;
-    --border:#30363d;
-    --text:#e6edf3;
-    --muted:#8b949e;
-
-    --basicas:#1d3a5f;
-    --profesional:#1f3d23;
-    --extension:#3d2817;
-    --profundizacion:#2a1f4a;
-
-    --aprobada:#4ade80;
-    --cursando:#fbbf24;
-    --disponible:#22d3ee;
-    --verificar:#f59e0b;
-    --pendiente:#6e7681;
+    --bg:#0d1117; --panel:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e;
+    --fb:#1d3a5f; --fp:#1f3d23; --pr:#2a1f4a; --ex:#4a3000; --fh:#3d1a2a; --fi:#1a3030;
+    --basicas:#1d3a5f; --profesional:#1f3d23; --extension:#3d2817; --profundizacion:#2a1f4a;
+    --aprobada:#4ade80; --cursando:#fbbf24; --disponible:#22d3ee; --verificar:#f59e0b; --pendiente:#6e7681;
   }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;font-size:14px;min-height:100vh;}
 
-  *{box-sizing:border-box; margin:0; padding:0;}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Segoe UI', system-ui, -apple-system, sans-serif;
-    min-height:100vh;
-  }
-
-  /* ── SELECTOR / PORTADA ── */
+  /* ── PORTADA SELECTORA ── */
   #home-view{
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    padding:24px;
+    min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;
   }
-  .home-container{max-width:880px; width:100%;}
-  .home-header{text-align:center; margin-bottom:32px;}
+  .home-box{max-width:860px;width:100%;}
+  .home-head{text-align:center;margin-bottom:30px;}
   .home-badge{
-    display:inline-block;
-    font-size:.75rem;
-    font-weight:700;
-    letter-spacing:.08em;
-    text-transform:uppercase;
-    color:var(--aprobada);
-    background:rgba(74,222,128,.12);
-    border:1px solid rgba(74,222,128,.35);
-    padding:4px 12px;
-    border-radius:999px;
-    margin-bottom:12px;
+    display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--aprobada);background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.35);
+    padding:4px 12px;border-radius:999px;margin-bottom:10px;
   }
-  .home-header h1{font-size:1.9rem; line-height:1.25; margin-bottom:8px;}
-  .home-header p{color:var(--muted); font-size:.98rem; max-width:640px; margin:0 auto;}
+  .home-head h1{font-size:1.85rem;margin-bottom:8px;}
+  .home-head p{color:var(--muted);font-size:.95rem;}
+  .home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;}
+  .home-card{
+    background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:24px;
+    cursor:pointer;text-align:left;color:inherit;display:flex;flex-direction:column;justify-content:space-between;
+    transition:transform .15s,border-color .15s,box-shadow .15s;
+  }
+  .home-card:hover{transform:translateY(-4px);}
+  .home-card.old:hover{border-color:var(--cursando);box-shadow:0 8px 24px rgba(251,191,36,.15);}
+  .home-card.new:hover{border-color:var(--disponible);box-shadow:0 8px 24px rgba(34,211,238,.18);}
+  .home-tag{
+    display:inline-block;width:fit-content;font-size:.7rem;font-weight:700;padding:3px 8px;
+    border-radius:5px;margin-bottom:12px;text-transform:uppercase;
+  }
+  .home-card.old .home-tag{background:rgba(251,191,36,.15);color:var(--cursando);border:1px solid rgba(251,191,36,.4);}
+  .home-card.new .home-tag{background:rgba(34,211,238,.15);color:var(--disponible);border:1px solid rgba(34,211,238,.4);}
+  .home-card h2{font-size:1.2rem;margin-bottom:8px;}
+  .home-card p{color:var(--muted);font-size:.88rem;line-height:1.5;margin-bottom:18px;}
+  .home-go{font-weight:700;font-size:.86rem;}
+  .home-card.old .home-go{color:var(--cursando);}
+  .home-card.new .home-go{color:var(--disponible);}
 
-  .home-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
-    gap:20px;
-    margin-bottom:28px;
+  /* ── BARRA SUPERIOR DE NAVEGACIÓN ── */
+  #top-bar{
+    display:none;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 24px;background:#090c10;border-bottom:1px solid var(--border);
   }
-  .plan-card{
-    background:var(--panel);
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:24px;
-    cursor:pointer;
-    text-align:left;
-    color:inherit;
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
-    transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+  .nav-btn{
+    background:#21262d;border:1px solid var(--border);color:var(--text);
+    padding:6px 13px;border-radius:6px;font-size:.8rem;font-weight:600;cursor:pointer;
   }
-  .plan-card:hover{transform:translateY(-4px);}
-  .plan-card.old:hover{border-color:var(--cursando); box-shadow:0 8px 24px rgba(251,191,36,.15);}
-  .plan-card.new:hover{border-color:var(--disponible); box-shadow:0 8px 24px rgba(34,211,238,.18);}
+  .nav-btn:hover{background:#30363d;border-color:#8b949e;}
+  .nav-tabs{display:flex;gap:8px;flex-wrap:wrap;}
+  .nav-tab{
+    background:var(--panel);border:1px solid var(--border);color:var(--muted);
+    padding:6px 12px;border-radius:6px;font-size:.78rem;font-weight:600;cursor:pointer;
+  }
+  .nav-tab:hover{color:var(--text);}
+  .nav-tab.active-old{background:rgba(251,191,36,.15);color:var(--cursando);border-color:var(--cursando);}
+  .nav-tab.active-new{background:rgba(34,211,238,.15);color:var(--disponible);border-color:var(--disponible);}
 
-  .plan-tag{
-    display:inline-block;
-    width:fit-content;
-    font-size:.72rem;
-    font-weight:700;
-    padding:3px 8px;
-    border-radius:5px;
-    margin-bottom:12px;
-    text-transform:uppercase;
-    letter-spacing:.04em;
-  }
-  .plan-card.old .plan-tag{background:rgba(251,191,36,.15); color:var(--cursando); border:1px solid rgba(251,191,36,.4);}
-  .plan-card.new .plan-tag{background:rgba(34,211,238,.15); color:var(--disponible); border:1px solid rgba(34,211,238,.4);}
-  .plan-card h2{font-size:1.25rem; margin-bottom:8px;}
-  .plan-card p{color:var(--muted); font-size:.9rem; line-height:1.5; margin-bottom:20px;}
-  .plan-cta{font-weight:700; font-size:.88rem; display:flex; align-items:center; gap:6px;}
-  .plan-card.old .plan-cta{color:var(--cursando);}
-  .plan-card.new .plan-cta{color:var(--disponible);}
+  .plan-view{display:none;}
+  .plan-view.active{display:block;}
 
-  .home-footer{
-    text-align:center;
-    color:var(--muted);
-    font-size:.8rem;
-    border-top:1px solid var(--border);
-    padding-top:16px;
-  }
+  /* ── ESTILOS COMPARTIDOS DEL PENSUM Y CALCULADORAS ── */
+  .plan-view header{padding:18px 24px 10px;border-bottom:1px solid var(--border);}
+  .plan-view header h1{font-size:1.3rem;font-weight:700;margin-bottom:2px;}
+  .plan-view header p{color:var(--muted);font-size:.8rem;}
 
-  /* ── APP VIEW (DIAGRAMA) ── */
-  #app-view{display:none;}
-  .top-nav{
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    padding:12px 24px;
-    background:#090c10;
-    border-bottom:1px solid var(--border);
-  }
-  .btn-back{
-    background:#21262d;
-    border:1px solid var(--border);
-    color:var(--text);
-    padding:7px 14px;
-    border-radius:7px;
-    font-size:.82rem;
-    font-weight:600;
-    cursor:pointer;
-    transition:background .12s, border-color .12s;
-  }
-  .btn-back:hover{background:#30363d; border-color:#8b949e;}
+  .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 24px;border-bottom:1px solid var(--border);background:var(--panel);}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;flex:1;}
+  .li{display:flex;align-items:center;gap:5px;font-size:.74rem;color:var(--muted);}
+  .sw{width:12px;height:12px;border-radius:3px;flex-shrink:0;}
+  .sw.fb{background:var(--fb);} .sw.fp{background:var(--fp);} .sw.pr{background:var(--pr);}
+  .sw.ex{background:var(--ex);} .sw.fh{background:var(--fh);} .sw.fi{background:var(--fi);}
+  .sw.basicas{background:var(--basicas);} .sw.profesional{background:var(--profesional);}
+  .sw.extension{background:var(--extension);} .sw.profundizacion{background:var(--profundizacion);}
+  .ps{width:14px;height:14px;border-radius:3px;background:#21262d;flex-shrink:0;}
+  .ps.aprobada{border-left:4px solid var(--aprobada);}
+  .ps.cursando{border-left:4px solid var(--cursando);}
+  .ps.disponible{box-shadow:0 0 0 2px var(--disponible);}
+  .ps.verificar{border:2px dashed var(--verificar);}
+  .ps.pendiente{opacity:.4;}
 
-  .switcher{display:flex; gap:8px; flex-wrap:wrap;}
-  .switch-btn{
-    background:var(--panel);
-    border:1px solid var(--border);
-    color:var(--muted);
-    padding:6px 12px;
-    border-radius:7px;
-    font-size:.8rem;
-    font-weight:600;
-    cursor:pointer;
-    transition:all .12s;
-  }
-  .switch-btn:hover{color:var(--text); border-color:#8b949e;}
-  .switch-btn.active-old{background:rgba(251,191,36,.15); color:var(--cursando); border-color:var(--cursando);}
-  .switch-btn.active-new{background:rgba(34,211,238,.15); color:var(--disponible); border-color:var(--disponible);}
+  .calc-bar{padding:10px 24px 0;display:flex;flex-wrap:wrap;gap:8px;}
+  .calc-open{background:#1c2b3a;border:1px solid var(--disponible);color:var(--disponible);
+    border-radius:8px;padding:8px 16px;cursor:pointer;font-size:.85rem;font-weight:700;}
+  .calc-open:hover{background:#24394d;}
+  .avg-open{background:#1c3a24;border:1px solid var(--aprobada);color:var(--aprobada);
+    border-radius:8px;padding:8px 16px;cursor:pointer;font-size:.85rem;font-weight:700;}
+  .avg-open:hover{background:#25492f;}
 
-  header.app-header{padding:18px 24px 12px; border-bottom:1px solid var(--border);}
-  header.app-header h1{font-size:1.35rem; font-weight:700; margin-bottom:4px;}
-  header.app-header p{color:var(--muted); font-size:.84rem;}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;padding:12px 24px;}
+  .stat{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:8px 14px;min-width:110px;}
+  .stat .num{font-size:1.3rem;font-weight:700;}
+  .stat .lbl{font-size:.7rem;color:var(--muted);}
+  .stat.a .num{color:var(--aprobada);} .stat.c .num{color:var(--cursando);} .stat.d .num{color:var(--disponible);}
 
-  #toolbar{
-    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
-    padding:10px 24px; border-bottom:1px solid var(--border); background:var(--panel);
-  }
-  #toolbar .legend{display:flex; flex-wrap:wrap; gap:12px; flex:1; align-items:center;}
-  .legend-item{display:flex; align-items:center; gap:5px; font-size:.75rem; color:var(--muted);}
-  .swatch{width:12px; height:12px; border-radius:3px; flex-shrink:0;}
-  .swatch.basicas{background:var(--basicas);}
-  .swatch.profesional{background:var(--profesional);}
-  .swatch.extension{background:var(--extension);}
-  .swatch.profundizacion{background:var(--profundizacion);}
-  .pill-sw{width:14px; height:14px; border-radius:3px; background:#21262d; flex-shrink:0;}
-  .pill-sw.aprobada{border-left:4px solid var(--aprobada);}
-  .pill-sw.cursando{border-left:4px solid var(--cursando);}
-  .pill-sw.disponible{box-shadow:0 0 0 2px var(--disponible);}
-  .pill-sw.verificar{border:2px dashed var(--verificar);}
-  .pill-sw.pendiente{opacity:.45;}
+  .outer{overflow-x:auto;padding:16px 24px;position:relative;}
+  .diagram{display:flex;gap:14px;min-width:max-content;position:relative;}
+  .svglines{position:absolute;top:0;left:0;pointer-events:none;overflow:visible;z-index:0;}
+  .column{display:flex;flex-direction:column;gap:8px;width:190px;flex-shrink:0;}
+  .col-title{text-align:center;font-weight:700;color:var(--muted);font-size:.75rem;
+    padding-bottom:6px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px;}
 
-  .tool-actions{display:flex; flex-wrap:wrap; gap:8px;}
-  .btn-tool{
-    background:#21262d; border:1px solid var(--border); color:var(--text);
-    padding:6px 12px; border-radius:6px; font-size:.76rem; font-weight:600; cursor:pointer;
-    transition:background .12s, border-color .12s;
-  }
-  .btn-tool:hover{background:#30363d; border-color:#8b949e;}
-  .btn-tool.accent{background:rgba(34,211,238,.12); border-color:rgba(34,211,238,.45); color:var(--disponible);}
-  .btn-tool.accent:hover{background:rgba(34,211,238,.22);}
-  .btn-tool.warn{background:rgba(74,222,128,.12); border-color:rgba(74,222,128,.45); color:var(--aprobada);}
-  .btn-tool.warn:hover{background:rgba(74,222,128,.22);}
-
-  #stats{display:flex; flex-wrap:wrap; gap:10px; padding:14px 24px;}
-  .stat{background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:8px 14px; min-width:130px;}
-  .stat .num{font-size:1.3rem; font-weight:700;}
-  .stat .lbl{font-size:.72rem; color:var(--muted);}
-  .stat.a .num{color:var(--aprobada);}
-  .stat.c .num{color:var(--cursando);}
-  .stat.d .num{color:var(--disponible);}
-  .stat.p .num{color:#c084fc;}
-
-  /* ── CALCULADORAS PANEL ── */
-  #calc-panel{
-    display:none;
-    margin:0 24px 16px;
-    background:var(--panel);
-    border:1px solid var(--border);
-    border-radius:10px;
-    padding:18px 20px;
-  }
-  #calc-panel.open{display:block;}
-  .calc-header{
-    display:flex; align-items:center; justify-content:space-between; gap:12px;
-    margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--border);
-  }
-  .calc-header h2{font-size:1.05rem;}
-  .btn-close-calc{
-    background:#21262d; border:1px solid var(--border); color:var(--muted);
-    padding:4px 10px; border-radius:6px; font-size:.76rem; cursor:pointer;
-  }
-  .btn-close-calc:hover{color:var(--text);}
-
-  .calc-summary-grid{
-    display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));
-    gap:12px; margin-bottom:16px;
-  }
-  .calc-box{
-    background:#0d1117; border:1px solid var(--border); border-radius:8px; padding:12px;
-  }
-  .calc-box .k{font-size:.72rem; color:var(--muted); margin-bottom:4px;}
-  .calc-box .v{font-size:1.25rem; font-weight:700;}
-
-  .grade-table-wrap{overflow-x:auto;}
-  table.grade-table{width:100%; border-collapse:collapse; font-size:.84rem;}
-  table.grade-table th, table.grade-table td{
-    padding:8px 10px; border-bottom:1px solid var(--border); text-align:left;
-  }
-  table.grade-table th{color:var(--muted); font-size:.74rem; text-transform:uppercase; letter-spacing:.04em;}
-  .badge-st{
-    font-size:.7rem; font-weight:700; padding:2px 7px; border-radius:4px; display:inline-block;
-  }
-  .badge-st.aprobada{background:rgba(74,222,128,.15); color:var(--aprobada);}
-  .badge-st.cursando{background:rgba(251,191,36,.15); color:var(--cursando);}
-
-  input.grade-input{
-    width:78px; background:#0d1117; border:1px solid var(--border); border-radius:6px;
-    color:var(--text); padding:5px 8px; font-size:.84rem;
-  }
-  input.grade-input:focus{outline:none; border-color:var(--disponible);}
-  .calc-note{margin-top:10px; font-size:.78rem; color:var(--muted);}
-
-  #outer{overflow-x:auto; padding:16px 24px; position:relative;}
-  #diagram{display:flex; gap:14px; min-width:max-content; position:relative;}
-  .column{display:flex; flex-direction:column; gap:8px; width:190px; flex-shrink:0;}
-  .col-title{
-    text-align:center; font-weight:700; color:var(--muted); font-size:.75rem;
-    padding-bottom:6px; border-bottom:1px solid var(--border); text-transform:uppercase;
-    letter-spacing:.06em; margin-bottom:2px;
-  }
-  svg#svglines{position:absolute; top:0; left:0; pointer-events:none; overflow:visible; z-index:0;}
-
-  .card{
-    border-radius:6px; padding:9px 10px; cursor:pointer; border:2px solid transparent;
-    position:relative; transition:transform .12s, box-shadow .12s; z-index:1; user-select:none;
-  }
+  .card{border-radius:6px;padding:9px 10px;cursor:pointer;border:2px solid transparent;
+    position:relative;transition:transform .12s,box-shadow .12s;z-index:1;user-select:none;}
   .card:hover{transform:translateY(-2px);}
-  .card.basicas{background:var(--basicas);}
-  .card.profesional{background:var(--profesional);}
-  .card.extension{background:var(--extension);}
-  .card.profundizacion{background:var(--profundizacion);}
+  .card.fb{background:var(--fb);} .card.fp{background:var(--fp);} .card.pr{background:var(--pr);}
+  .card.ex{background:var(--ex);} .card.fh{background:var(--fh);} .card.fi{background:var(--fi);}
+  .card.basicas{background:var(--basicas);} .card.profesional{background:var(--profesional);}
+  .card.extension{background:var(--extension);} .card.profundizacion{background:var(--profundizacion);}
 
-  .card-new-name{font-weight:700; font-size:.82rem; line-height:1.25; margin-bottom:2px;}
-  .card-old-name{font-size:.68rem; color:rgba(255,255,255,.55); font-style:italic; margin-bottom:4px; min-height:12px;}
-  .card-credits{font-size:.7rem; color:rgba(255,255,255,.6);}
+  .card-name,.card-new-name{font-weight:700;font-size:.82rem;line-height:1.25;margin-bottom:3px;}
+  .card-code{font-size:.68rem;color:rgba(255,255,255,.45);margin-bottom:3px;}
+  .card-old-name{font-size:.68rem;color:rgba(255,255,255,.45);font-style:italic;margin-bottom:4px;min-height:12px;}
+  .card-credits{font-size:.7rem;color:rgba(255,255,255,.5);}
 
   .card.aprobada{border-left:5px solid var(--aprobada);}
   .card.cursando{border-left:5px solid var(--cursando);}
-  .card.disponible{
-    border-left:5px solid var(--disponible);
-    box-shadow:0 0 0 2px var(--disponible), 0 0 14px rgba(34,211,238,.45);
-    animation:pulse 2.4s infinite;
-  }
+  .card.disponible{border-left:5px solid var(--disponible);
+    box-shadow:0 0 0 2px var(--disponible),0 0 14px rgba(34,211,238,.5);animation:pulse 2.4s infinite;}
   .card.verificar{border:2px dashed var(--verificar);}
-  .card.pendiente{opacity:.48;}
+  .card.pendiente{opacity:.45;}
   .card.selected{outline:3px solid #fff;}
   .card.hl-pre{outline:2px solid var(--aprobada);}
   .card.hl-dep{outline:2px solid #f87171;}
 
   @keyframes pulse{
-    0%,100%{box-shadow:0 0 0 2px var(--disponible), 0 0 8px rgba(34,211,238,.35);}
-    50%{box-shadow:0 0 0 2px var(--disponible), 0 0 20px rgba(34,211,238,.9);}
+    0%,100%{box-shadow:0 0 0 2px var(--disponible),0 0 8px rgba(34,211,238,.35);}
+    50%{box-shadow:0 0 0 2px var(--disponible),0 0 22px rgba(34,211,238,.9);}
   }
+  .card-tag{display:inline-block;margin-top:5px;font-size:.6rem;padding:2px 6px;
+    border-radius:4px;font-weight:700;letter-spacing:.02em;}
+  .tag-a,.tag-aprobada{background:rgba(74,222,128,.15);color:var(--aprobada);border:1px solid var(--aprobada);}
+  .tag-c,.tag-cursando{background:rgba(251,191,36,.15);color:var(--cursando);border:1px solid var(--cursando);}
+  .tag-d,.tag-disponible{background:rgba(34,211,238,.15);color:var(--disponible);border:1px solid var(--disponible);}
+  .tag-v,.tag-verificar{background:rgba(245,158,11,.15);color:var(--verificar);border:1px dashed var(--verificar);}
 
-  .card-tag{
-    display:inline-block; margin-top:5px; font-size:.62rem; padding:2px 6px;
-    border-radius:4px; font-weight:700; letter-spacing:.02em;
-  }
-  .tag-aprobada{background:rgba(74,222,128,.15); color:var(--aprobada); border:1px solid var(--aprobada);}
-  .tag-cursando{background:rgba(251,191,36,.15); color:var(--cursando); border:1px solid var(--cursando);}
-  .tag-disponible{background:rgba(34,211,238,.15); color:var(--disponible); border:1px solid var(--disponible);}
-  .tag-verificar{background:rgba(245,158,11,.15); color:var(--verificar); border:1px dashed var(--verificar);}
-
-  #info-panel{
-    background:var(--panel); border-top:1px solid var(--border);
-    padding:16px 24px; font-size:.86rem; min-height:115px;
-  }
-  #info-panel h3{margin-bottom:6px; font-size:1rem;}
-  .info-row{margin:4px 0; color:var(--muted);}
-  .info-row span{color:var(--text);}
-  .info-note{margin-top:6px; color:#c9d1d9; font-size:.82rem;}
-  .info-links{margin-top:8px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
-  .info-link{
-    background:#21262d; border:1px solid var(--border); border-radius:5px;
-    padding:3px 10px; font-size:.75rem; cursor:pointer; transition:background .1s;
-  }
-  .info-link:hover{background:#30363d; color:var(--disponible);}
-  .info-actions{margin-top:12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;}
-  .btn-edit-status{
-    background:#1f3d23; border:1px solid var(--aprobada); color:var(--aprobada);
-    padding:6px 12px; border-radius:6px; font-size:.78rem; font-weight:700; cursor:pointer;
-  }
-  .btn-edit-status:hover{background:#2a5230;}
-  .inline-grade{
-    background:#0d1117; border:1px solid var(--border); color:var(--text);
-    padding:5px 8px; border-radius:6px; width:76px; font-size:.78rem;
-  }
+  .info-panel{background:var(--panel);border-top:1px solid var(--border);
+    padding:14px 24px;font-size:.85rem;min-height:85px;}
+  .info-panel h3{margin-bottom:8px;font-size:1rem;}
+  .irow,.info-row{margin:4px 0;color:var(--muted);}
+  .irow span,.info-row span{color:var(--text);}
+  .ilinks,.info-links{margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;}
+  .ilink,.info-link{background:#21262d;border:1px solid var(--border);border-radius:5px;
+    padding:3px 10px;font-size:.75rem;cursor:pointer;transition:background .1s;}
+  .ilink:hover,.info-link:hover{background:#30363d;}
   .placeholder{color:var(--muted);}
 
-  /* ── MODAL ── */
-  #modal-bg{
-    display:none; position:fixed; inset:0; background:rgba(0,0,0,.72);
-    z-index:100; align-items:center; justify-content:center;
-  }
-  #modal-bg.open{display:flex;}
-  #modal{
-    background:var(--panel); border:1px solid var(--border); border-radius:12px;
-    padding:24px; min-width:320px; max-width:420px; width:90%;
-  }
-  #modal h2{font-size:1.05rem; margin-bottom:4px;}
-  #modal .modal-sub{font-size:.8rem; color:var(--muted); margin-bottom:16px; font-style:italic;}
-  .modal-label{font-size:.8rem; color:var(--muted); margin-bottom:6px; display:block;}
-  .modal-options{display:flex; flex-direction:column; gap:8px;}
-  .modal-btn{
-    background:#21262d; border:2px solid var(--border); border-radius:7px;
-    padding:9px 14px; cursor:pointer; text-align:left; font-size:.85rem; color:var(--text);
-    transition:border-color .12s, background .12s; display:flex; align-items:center; gap:10px;
-  }
-  .modal-btn:hover{background:#30363d;}
-  .modal-btn.active{background:#1c2b1c; border-color:var(--aprobada);}
-  .modal-btn .dot{width:12px; height:12px; border-radius:50%; flex-shrink:0;}
-  .dot-aprobada{background:var(--aprobada);}
-  .dot-cursando{background:var(--cursando);}
-  .dot-disponible{background:var(--disponible);}
-  .dot-verificar{background:var(--verificar);}
-  .dot-pendiente{background:var(--pendiente);}
-  .modal-actions{display:flex; gap:8px; margin-top:16px;}
-  .btn-cancel{
-    flex:1; background:#21262d; border:1px solid var(--border); border-radius:6px;
-    padding:8px 0; cursor:pointer; color:var(--muted); font-size:.82rem;
-  }
-  .btn-cancel:hover{background:#30363d;}
-  .btn-save{
-    flex:2; background:#1f3d23; border:1px solid var(--aprobada); border-radius:6px;
-    padding:8px 0; cursor:pointer; color:var(--aprobada); font-weight:700; font-size:.82rem;
-  }
-  .btn-save:hover{background:#2a5230;}
+  .modal-bg,.calc-bg,.avg-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:200;align-items:center;justify-content:center;padding:12px;}
+  .modal-bg.open,.calc-bg.open,.avg-bg.open{display:flex;}
+  .modal-box{background:var(--panel);border:1px solid var(--border);border-radius:12px;
+    padding:24px;min-width:300px;max-width:420px;width:92%;}
+  .modal-box h2{font-size:1rem;margin-bottom:3px;}
+  .modal-sub{font-size:.78rem;color:var(--muted);margin-bottom:14px;font-style:italic;}
+  .mlabel{font-size:.78rem;color:var(--muted);margin-bottom:5px;display:block;}
+  .moptions{display:flex;flex-direction:column;gap:7px;}
+  .mbtn{background:#21262d;border:2px solid var(--border);border-radius:7px;
+    padding:8px 12px;cursor:pointer;text-align:left;font-size:.83rem;color:var(--text);
+    transition:border-color .12s,background .12s;display:flex;align-items:center;gap:10px;}
+  .mbtn:hover{background:#30363d;}
+  .mbtn.active{background:#1c2b1c;border-color:var(--aprobada);}
+  .mdot{width:12px;height:12px;border-radius:50%;flex-shrink:0;}
+  .d-a,.dot-aprobada{background:var(--aprobada);}
+  .d-c,.dot-cursando{background:var(--cursando);}
+  .d-d,.dot-disponible{background:var(--disponible);}
+  .d-v,.dot-verificar{background:var(--verificar);}
+  .d-p,.dot-pendiente{background:var(--pendiente);}
+  .mactions{display:flex;gap:8px;margin-top:14px;}
+  .mbtn-cancel{flex:1;background:#21262d;border:1px solid var(--border);border-radius:6px;
+    padding:7px 0;cursor:pointer;color:var(--muted);font-size:.82rem;}
+  .mbtn-cancel:hover{background:#30363d;}
+  .mbtn-save{flex:2;background:#1f3d23;border:1px solid var(--aprobada);border-radius:6px;
+    padding:7px 0;cursor:pointer;color:var(--aprobada);font-weight:700;font-size:.82rem;}
+  .mbtn-save:hover{background:#2a5230;}
+
+  .calc-box,.avg-box{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:22px;
+    width:100%;max-width:520px;max-height:92vh;overflow-y:auto;}
+  .calc-box h2,.avg-box h2{font-size:1.05rem;margin-bottom:4px;}
+  .calc-sub{font-size:.78rem;color:var(--muted);margin-bottom:14px;}
+  .calc-label{font-size:.75rem;color:var(--muted);display:block;margin:10px 0 4px;}
+  .calc-box select,.calc-box input,.avg-box select,.avg-box input{background:#0d1117;border:1px solid var(--border);color:var(--text);
+    border-radius:6px;padding:7px 9px;font-size:.85rem;width:100%;}
+  .calc-box input:focus,.calc-box select:focus{outline:2px solid var(--disponible);border-color:transparent;}
+  .avg-box input:focus,.avg-box select:focus{outline:2px solid var(--aprobada);border-color:transparent;}
+  .calc-row{display:grid;grid-template-columns:1.6fr 1fr 1fr 30px;gap:6px;margin-bottom:6px;align-items:center;}
+  .calc-head{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:12px;}
+  .calc-del{background:#21262d;border:1px solid var(--border);color:var(--muted);border-radius:6px;cursor:pointer;height:32px;}
+  .calc-del:hover{color:#f87171;border-color:#f87171;}
+  .calc-small-btn{background:#21262d;border:1px solid var(--border);color:var(--text);border-radius:6px;
+    padding:6px 12px;cursor:pointer;font-size:.78rem;margin-top:4px;}
+  .calc-small-btn:hover{background:#30363d;}
+  .calc-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .calc-result,.avg-result{margin-top:16px;border-radius:8px;padding:14px;font-size:.88rem;line-height:1.5;background:#0d1117;border:1px solid var(--border);}
+  .calc-result .big,.avg-result .big{font-size:1.95rem;font-weight:800;margin:2px 0 4px;}
+  .calc-result.ok,.avg-result.ok{border-color:var(--aprobada);} .calc-result.ok .big,.avg-result.ok .big{color:var(--aprobada);}
+  .calc-result.need,.avg-result.mid{border-color:var(--cursando);} .calc-result.need .big,.avg-result.mid .big{color:var(--cursando);}
+  .calc-result.bad,.avg-result.bad{border-color:#f87171;} .calc-result.bad .big,.avg-result.bad .big{color:#f87171;}
+  .calc-result .detail,.avg-result .detail{color:var(--muted);font-size:.78rem;margin-top:6px;}
+  .calc-close,.avg-close{width:100%;margin-top:14px;background:#21262d;border:1px solid var(--border);color:var(--muted);
+    border-radius:6px;padding:8px;cursor:pointer;font-size:.82rem;}
+  .calc-close:hover,.avg-close:hover{background:#30363d;}
+  .avg-row{display:grid;grid-template-columns:1fr 60px 80px 30px;gap:6px;margin-bottom:6px;align-items:center;font-size:.83rem;}
+  .avg-row .avg-cr{color:var(--muted);text-align:center;font-size:.78rem;}
+  .avg-head{display:grid;grid-template-columns:1fr 60px 80px 30px;gap:6px;font-size:.68rem;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.05em;margin:12px 0 6px;}
+  .avg-head span:nth-child(2){text-align:center;}
 </style>
 </head>
 <body>
 
-<!-- ═══════════════ PORTADA DE SELECCIÓN ═══════════════ -->
+<!-- ═══════════════ PORTADA ═══════════════ -->
 <section id="home-view">
-  <div class="home-container">
-    <div class="home-header">
+  <div class="home-box">
+    <div class="home-head">
       <span class="home-badge">Universidad Popular del Cesar</span>
       <h1>Pensum Interactivo — Ingeniería Electrónica</h1>
-      <p>Selecciona el plan de estudios que estás cursando para visualizar sus semestres, créditos, cadenas de prerrequisitos, cálculo de semestre y promedio.</p>
+      <p>Elige el pensum que deseas consultar. Cada uno conserva su calculadora de nota final y promedio de semestre.</p>
     </div>
-
     <div class="home-grid">
-      <button type="button" class="plan-card old" onclick="openPlan('antiguo')">
+      <button type="button" class="home-card old" onclick="switchPlan('old')">
         <div>
-          <span class="plan-tag">Vigencia hasta 2026</span>
+          <span class="home-tag">Plan Anterior · 186 Créditos</span>
           <h2>Pensum Antiguo</h2>
-          <p>Malla curricular anterior (10 semestres). Incluye cálculo estimado de semestre, promedio ponderado por créditos y seguimiento de materias.</p>
+          <p>10 semestres · Calculadora de cuánto necesitas en el final y promedio de semestre.</p>
         </div>
-        <div class="plan-cta">Seleccionar Pensum Antiguo →</div>
+        <div class="home-go">Abrir Pensum Antiguo →</div>
       </button>
-
-      <button type="button" class="plan-card new" onclick="openPlan('nuevo')">
+      <button type="button" class="home-card new" onclick="switchPlan('new')">
         <div>
-          <span class="plan-tag">Acuerdo 011/2026 · 2027+</span>
-          <h2>Pensum Nuevo (151 Créditos)</h2>
-          <p>Plan actualizado a 9 semestres con equivalencias, cálculo de semestre y promedio ponderado, notas de homologación y red de prerrequisitos.</p>
+          <span class="home-tag">Acuerdo 011/2026 · 151 Créditos</span>
+          <h2>Pensum Nuevo (Plan de Estudios)</h2>
+          <p>9 semestres · Calculadora de cuánto necesitas en el final y promedio de semestre.</p>
         </div>
-        <div class="plan-cta">Seleccionar Pensum Nuevo →</div>
+        <div class="home-go">Abrir Pensum Nuevo →</div>
       </button>
-    </div>
-
-    <div class="home-footer">
-      Tu progreso y notas se guardan automáticamente en el navegador · Ingeniería Electrónica UPC
     </div>
   </div>
 </section>
 
-<!-- ═══════════════ VISTA INTERACTIVA DEL PENSUM ═══════════════ -->
-<section id="app-view">
-  <nav class="top-nav">
-    <button type="button" class="btn-back" onclick="goHome()">← Cambiar pensum</button>
-    <div class="switcher">
-      <button type="button" id="sw-antiguo" class="switch-btn" onclick="openPlan('antiguo')">Pensum Antiguo (hasta 2026)</button>
-      <button type="button" id="sw-nuevo" class="switch-btn" onclick="openPlan('nuevo')">Pensum Nuevo (Acuerdo 011/2026)</button>
-    </div>
-  </nav>
+<!-- ═══════════════ BARRA SUPERIOR ═══════════════ -->
+<nav id="top-bar">
+  <button type="button" class="nav-btn" onclick="goHome()">← Inicio</button>
+  <div class="nav-tabs">
+    <button type="button" id="tab-old" class="nav-tab" onclick="switchPlan('old')">Pensum Antiguo</button>
+    <button type="button" id="tab-new" class="nav-tab" onclick="switchPlan('new')">Pensum Nuevo (Acuerdo 011/2026)</button>
+  </div>
+</nav>
 
-  <header class="app-header">
-    <h1 id="plan-title"></h1>
-    <p id="plan-subtitle"></p>
+<!-- ═══════════════ VISTA PENSUM ANTIGUO ═══════════════ -->
+<section id="view-old" class="plan-view">
+  <header>
+    <h1>Pensum Antiguo — Ingeniería Electrónica</h1>
+    <p>Universidad Popular del Cesar · Plan anterior al Acuerdo N°011 · 186 créditos · 10 semestres · Haz clic en cualquier materia para cambiar su estado</p>
   </header>
 
-  <div id="toolbar">
+  <div class="toolbar">
     <div class="legend">
-      <span style="font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em">Área:</span>
-      <div class="legend-item"><span class="swatch basicas"></span>Ciencias básicas</div>
-      <div class="legend-item"><span class="swatch profesional"></span>Formación profesional</div>
-      <div class="legend-item"><span class="swatch extension"></span>Extensión / electivas / inv.</div>
-      <div class="legend-item"><span class="swatch profundizacion"></span>Profundización / optativas</div>
-      <span style="font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-left:6px">Estado:</span>
-      <div class="legend-item"><span class="pill-sw aprobada"></span>Aprobada</div>
-      <div class="legend-item"><span class="pill-sw cursando"></span>En curso</div>
-      <div class="legend-item"><span class="pill-sw disponible"></span>¡Disponible ya!</div>
-      <div class="legend-item"><span class="pill-sw verificar"></span>Verificar</div>
-      <div class="legend-item"><span class="pill-sw pendiente"></span>Pendiente</div>
-    </div>
-
-    <div class="tool-actions">
-      <button type="button" id="btn-calc-semestre" class="btn-tool accent" onclick="toggleCalc('semestre')">Cálculo de semestre</button>
-      <button type="button" id="btn-calc-promedio" class="btn-tool warn" onclick="toggleCalc('promedio')">Cálculo de promedio</button>
-      <button type="button" class="btn-tool" onclick="resetCurrentPlan()">Restablecer estados</button>
+      <span style="font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-right:4px">Ciclo:</span>
+      <div class="li"><span class="sw fb"></span>Ciclo Básico (FB)</div>
+      <div class="li"><span class="sw fp"></span>Ciclo Profesionalización (FP)</div>
+      <div class="li"><span class="sw pr"></span>Ciclo Profundización (PR)</div>
+      <div class="li"><span class="sw ex"></span>Extraplan (EX)</div>
+      <div class="li"><span class="sw fh"></span>Formación Humanística (FH)</div>
+      <div class="li"><span class="sw fi"></span>Formación Investigativa (FI)</div>
+      <span style="font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin:0 4px">Estado:</span>
+      <div class="li"><span class="ps aprobada"></span>Aprobada</div>
+      <div class="li"><span class="ps cursando"></span>En curso</div>
+      <div class="li"><span class="ps disponible"></span>Disponible ya</div>
+      <div class="li"><span class="ps verificar"></span>Verificar</div>
+      <div class="li"><span class="ps pendiente"></span>Pendiente</div>
     </div>
   </div>
 
-  <div id="stats"></div>
+  <div class="calc-bar">
+    <button type="button" class="calc-open" onclick="oldApp.openCalc()">🧮 Calculadora: ¿cuánto necesito en el final?</button>
+    <button type="button" class="avg-open" onclick="oldApp.openAvg()">📊 Promedio de semestre</button>
+  </div>
+  <div id="old-stats" class="stats"></div>
 
-  <!-- ═══════════════ PANEL DE CÁLCULO (SEMESTRE / PROMEDIO) ═══════════════ -->
-  <section id="calc-panel">
-    <div class="calc-header">
-      <h2 id="calc-title">Cálculo académico</h2>
-      <button type="button" class="btn-close-calc" onclick="closeCalc()">Cerrar ×</button>
-    </div>
-    <div id="calc-body"></div>
-  </section>
-
-  <div id="outer">
-    <svg id="svglines"></svg>
-    <div id="diagram"></div>
+  <div class="outer">
+    <svg id="old-svglines" class="svglines"></svg>
+    <div id="old-diagram" class="diagram"></div>
   </div>
 
-  <div id="info-panel">
-    <p class="placeholder">Haz clic en una materia para ver sus prerrequisitos (verde), materias que habilita (rojo), registrar su nota o cambiar su estado.</p>
+  <div id="old-info" class="info-panel"><p class="placeholder">👆 Haz clic en una materia para ver sus conexiones y cambiar su estado.</p></div>
+
+  <div id="old-modal-bg" class="modal-bg">
+    <div class="modal-box">
+      <h2 id="old-modal-title"></h2>
+      <div id="old-modal-sub" class="modal-sub"></div>
+      <span class="mlabel">Cambiar estado a:</span>
+      <div id="old-modal-options" class="moptions"></div>
+      <div class="mactions">
+        <button type="button" class="mbtn-cancel" onclick="oldApp.closeModal()">Cancelar</button>
+        <button type="button" class="mbtn-save" onclick="oldApp.saveModal()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="old-calc-bg" class="calc-bg">
+    <div class="calc-box">
+      <h2>🧮 ¿Cuánto necesito en el final?</h2>
+      <div class="calc-sub">Escribe las notas que ya tienes y su porcentaje. Lo que falta por evaluar es el final.</div>
+      <label class="calc-label">Materia</label>
+      <select id="old-calc-subject"></select>
+      <div class="calc-head">Notas que ya tengo</div>
+      <div class="calc-row" style="margin-top:6px">
+        <span class="calc-label" style="margin:0">Evaluación</span>
+        <span class="calc-label" style="margin:0">Nota</span>
+        <span class="calc-label" style="margin:0">Peso (%)</span><span></span>
+      </div>
+      <div id="old-calc-rows"></div>
+      <button type="button" class="calc-small-btn" onclick="oldApp.addCalcRow()">+ Agregar nota</button>
+      <div class="calc-opts">
+        <div><label class="calc-label">Nota mínima para aprobar</label><input id="old-calc-min" type="text" inputmode="decimal" value="3.0"></div>
+        <div><label class="calc-label">Nota máxima posible</label><input id="old-calc-max" type="text" inputmode="decimal" value="5.0"></div>
+      </div>
+      <div id="old-calc-result" class="calc-result"></div>
+      <button type="button" class="calc-close" onclick="oldApp.closeCalc()">Cerrar</button>
+    </div>
+  </div>
+
+  <div id="old-avg-bg" class="avg-bg">
+    <div class="avg-box">
+      <h2>📊 Promedio de semestre</h2>
+      <div class="calc-sub">Escribe la nota definitiva de cada materia. El promedio se pondera por créditos.</div>
+      <label class="calc-label">¿Qué quieres calcular?</label>
+      <select id="old-avg-mode" onchange="oldApp.renderAvgRows()">
+        <option value="sem">Semestre actual (materias que estoy cursando)</option>
+        <option value="acum">Promedio acumulado (aprobadas + cursando)</option>
+      </select>
+      <div class="avg-head"><span>Materia</span><span>Créd.</span><span>Nota</span><span></span></div>
+      <div id="old-avg-rows"></div>
+      <label class="calc-label">Agregar otra materia</label>
+      <select id="old-avg-add" onchange="oldApp.addAvgExtra(this.value);this.value=''"></select>
+      <div id="old-avg-result" class="avg-result"></div>
+      <button type="button" class="avg-close" onclick="oldApp.closeAvg()">Cerrar</button>
+    </div>
   </div>
 </section>
 
-<!-- ═══════════════ MODAL CAMBIAR ESTADO ═══════════════ -->
-<div id="modal-bg">
-  <div id="modal">
-    <h2 id="modal-title"></h2>
-    <div class="modal-sub" id="modal-sub"></div>
-    <span class="modal-label">Cambiar estado a:</span>
-    <div class="modal-options" id="modal-options"></div>
-    <div class="modal-actions">
-      <button type="button" class="btn-cancel" onclick="closeModal()">Cancelar</button>
-      <button type="button" class="btn-save" onclick="saveModal()">Guardar</button>
+<!-- ═══════════════ VISTA PENSUM NUEVO ═══════════════ -->
+<section id="view-new" class="plan-view">
+  <header>
+    <h1>Mi Plan de Estudios — Ingeniería Electrónica</h1>
+    <p>Universidad Popular del Cesar · Acuerdo N°011 del 7 de abril de 2026 · 151 créditos · 9 semestres · Haz clic en cualquier materia para ver detalles o cambiar su estado</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="legend">
+      <span style="font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-right:4px">Área:</span>
+      <div class="li"><span class="sw basicas"></span>Ciencias básicas</div>
+      <div class="li"><span class="sw profesional"></span>Formación profesional</div>
+      <div class="li"><span class="sw extension"></span>Extensión / electivas / inv.</div>
+      <div class="li"><span class="sw profundizacion"></span>Profundización / optativas</div>
+      <span style="font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin:0 4px">Estado:</span>
+      <div class="li"><span class="ps aprobada"></span>Aprobada</div>
+      <div class="li"><span class="ps cursando"></span>En curso</div>
+      <div class="li"><span class="ps disponible"></span>¡Disponible ya!</div>
+      <div class="li"><span class="ps verificar"></span>Verificar</div>
+      <div class="li"><span class="ps pendiente"></span>Pendiente</div>
     </div>
   </div>
-</div>
+
+  <div class="calc-bar">
+    <button type="button" class="calc-open" onclick="newApp.openCalc()">🧮 Calculadora: ¿cuánto necesito en el final?</button>
+    <button type="button" class="avg-open" onclick="newApp.openAvg()">📊 Promedio de semestre</button>
+  </div>
+  <div id="new-stats" class="stats"></div>
+
+  <div class="outer">
+    <svg id="new-svglines" class="svglines"></svg>
+    <div id="new-diagram" class="diagram"></div>
+  </div>
+
+  <div id="new-info" class="info-panel"><p class="placeholder">👆 Haz clic en una materia para ver sus conexiones y cambiar su estado.</p></div>
+
+  <div id="new-modal-bg" class="modal-bg">
+    <div class="modal-box">
+      <h2 id="new-modal-title"></h2>
+      <div id="new-modal-sub" class="modal-sub"></div>
+      <span class="mlabel">Cambiar estado a:</span>
+      <div id="new-modal-options" class="moptions"></div>
+      <div class="mactions">
+        <button type="button" class="mbtn-cancel" onclick="newApp.closeModal()">Cancelar</button>
+        <button type="button" class="mbtn-save" onclick="newApp.saveModal()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="new-calc-bg" class="calc-bg">
+    <div class="calc-box">
+      <h2>🧮 ¿Cuánto necesito en el final?</h2>
+      <div class="calc-sub">Escribe las notas que ya tienes y su porcentaje. Lo que falta por evaluar es el final.</div>
+      <label class="calc-label">Materia</label>
+      <select id="new-calc-subject"></select>
+      <div class="calc-head">Notas que ya tengo</div>
+      <div class="calc-row" style="margin-top:6px">
+        <span class="calc-label" style="margin:0">Evaluación</span>
+        <span class="calc-label" style="margin:0">Nota</span>
+        <span class="calc-label" style="margin:0">Peso (%)</span><span></span>
+      </div>
+      <div id="new-calc-rows"></div>
+      <button type="button" class="calc-small-btn" onclick="newApp.addCalcRow()">+ Agregar nota</button>
+      <div class="calc-opts">
+        <div><label class="calc-label">Nota mínima para aprobar</label><input id="new-calc-min" type="text" inputmode="decimal" value="3.0"></div>
+        <div><label class="calc-label">Nota máxima posible</label><input id="new-calc-max" type="text" inputmode="decimal" value="5.0"></div>
+      </div>
+      <div id="new-calc-result" class="calc-result"></div>
+      <button type="button" class="calc-close" onclick="newApp.closeCalc()">Cerrar</button>
+    </div>
+  </div>
+
+  <div id="new-avg-bg" class="avg-bg">
+    <div class="avg-box">
+      <h2>📊 Promedio de semestre</h2>
+      <div class="calc-sub">Escribe la nota definitiva de cada materia. El promedio se pondera por créditos.</div>
+      <label class="calc-label">¿Qué quieres calcular?</label>
+      <select id="new-avg-mode" onchange="newApp.renderAvgRows()">
+        <option value="sem">Semestre actual (materias que estoy cursando)</option>
+        <option value="acum">Promedio acumulado (aprobadas + cursando)</option>
+      </select>
+      <div class="avg-head"><span>Materia</span><span>Créd.</span><span>Nota</span><span></span></div>
+      <div id="new-avg-rows"></div>
+      <label class="calc-label">Agregar otra materia</label>
+      <select id="new-avg-add" onchange="newApp.addAvgExtra(this.value);this.value=''"></select>
+      <div id="new-avg-result" class="avg-result"></div>
+      <button type="button" class="avg-close" onclick="newApp.closeAvg()">Cerrar</button>
+    </div>
+  </div>
+</section>
 
 <script>
-const PLANS = {
-  antiguo: {
-    title: 'Pensum Antiguo — Ingeniería Electrónica UPC',
-    subtitle: 'Plan curricular anterior (vigente hasta 2026 · 10 semestres). Incluye cálculo de semestre, promedio ponderado y seguimiento interactivo.',
-    storageKey: 'upc_pensum_antiguo_v1',
-    gradesKey: 'upc_pensum_antiguo_grades_v1',
-    semesters: 10,
-    subjects: [
-      // SEM 1
-      {id:'mt302b', name:'Cálculo Diferencial', sub:'MT302B', credits:4, sem:1, cat:'basicas', status:'pendiente', prereq:[], note:'Ciencias básicas · Matemática fundamental.'},
-      {id:'mt301b', name:'Álgebra Lineal', sub:'MT301B', credits:3, sem:1, cat:'basicas', status:'pendiente', prereq:[], note:'Base para circuitos y análisis matricial.'},
-      {id:'ss407',  name:'Algoritmos y Fund. Prog.', sub:'SS407', credits:3, sem:1, cat:'profesional', status:'pendiente', prereq:[], note:'Equivale a Prog. Sistemas Elec. I en el plan nuevo.'},
-      {id:'el100',  name:'Introducción a la Ingeniería', sub:'EL100', credits:2, sem:1, cat:'profesional', status:'pendiente', prereq:[], note:'Equivale a Intro Ingeniería Elec. en el plan nuevo.'},
-      {id:'pg312',  name:'Técnicas de Autoaprendizaje', sub:'PG312', credits:2, sem:1, cat:'extension', status:'pendiente', prereq:[], note:'Posible equivalencia con Lecto-Escritura.'},
-      {id:'upc01',  name:'Cátedra Upecista', sub:'UPC01', credits:1, sem:1, cat:'extension', status:'pendiente', prereq:[], note:'Asignatura institucional obligatoria.'},
-      {id:'hm301',  name:'Humanidades I', sub:'HM301', credits:2, sem:1, cat:'extension', status:'pendiente', prereq:[], note:'En el plan nuevo pasa al semestre V.'},
+function createPensumController(cfg){
+  const {
+    prefix, subjects, semesters, stateStorageKey, avgStorageKey,
+    catLabel, statusOpts, tagData, useOldNameField, codeField, openModalOnCardClick
+  } = cfg;
 
-      // SEM 2
-      {id:'mt303b', name:'Cálculo Integral', sub:'MT303B', credits:4, sem:2, cat:'basicas', status:'pendiente', prereq:['mt302b'], note:'Requiere Cálculo Diferencial.'},
-      {id:'fs314',  name:'Mecánica', sub:'FS314', credits:4, sem:2, cat:'basicas', status:'pendiente', prereq:['mt302b'], note:'Física I · Requiere Cálculo Diferencial.'},
-      {id:'ss401',  name:'Programación de Computadoras', sub:'SS401', credits:4, sem:2, cat:'profesional', status:'pendiente', prereq:['ss407'], note:'Equivale a Prog. Sistemas Elec. II.'},
-      {id:'el436',  name:'Herramientas de Software', sub:'EL436', credits:2, sem:2, cat:'profesional', status:'pendiente', prereq:['el100'], note:'Equivale a Lab. Software y Prototipado.'},
-      {id:'el437',  name:'Semillero de Investigación', sub:'EL437', credits:2, sem:2, cat:'extension', status:'pendiente', prereq:[], note:'En el plan nuevo se ubica en semestre IV.'},
-      {id:'hm302',  name:'Humanidades II', sub:'HM302', credits:2, sem:2, cat:'extension', status:'pendiente', prereq:[], note:'En el plan nuevo pasa al semestre VI.'},
-      {id:'upc04',  name:'Lengua Extranjera I', sub:'UPC04', credits:2, sem:2, cat:'extension', status:'pendiente', prereq:[], note:'Verificar equivalencia con Tech English I.'},
-
-      // SEM 3
-      {id:'mt304b', name:'Cálculo Multivariable', sub:'MT304B', credits:3, sem:3, cat:'basicas', status:'pendiente', prereq:['mt303b'], note:'Requiere Cálculo Integral.'},
-      {id:'fs311',  name:'Electromagnetismo', sub:'FS311', credits:3, sem:3, cat:'basicas', status:'pendiente', prereq:['fs314'], note:'Física II · Requiere Mecánica.'},
-      {id:'el300',  name:'Circuitos en DC', sub:'EL300', credits:4, sem:3, cat:'profesional', status:'pendiente', prereq:['mt301b'], note:'En el plan nuevo se adelanta al semestre II.'},
-      {id:'el438',  name:'Metodología Investigación', sub:'EL438', credits:2, sem:3, cat:'extension', status:'pendiente', prereq:['el437'], note:'En el plan nuevo se ubica en semestre V.'},
-      {id:'upc05',  name:'Lengua Extranjera II', sub:'UPC05', credits:2, sem:3, cat:'extension', status:'pendiente', prereq:['upc04'], note:'Continuación de idioma institucional.'},
-
-      // SEM 4
-      {id:'mt305b', name:'Ec. Diferenciales Ordinarias', sub:'MT305B', credits:3, sem:4, cat:'basicas', status:'pendiente', prereq:['mt304b'], note:'Requiere Cálculo Multivariable.'},
-      {id:'fs315e', name:'Ondas Electromagnéticas', sub:'FS315E', credits:3, sem:4, cat:'basicas', status:'pendiente', prereq:['fs311'], note:'Física III · Requiere Electromagnetismo.'},
-      {id:'el463',  name:'Circuitos en AC', sub:'EL463', credits:4, sem:4, cat:'profesional', status:'pendiente', prereq:['el300'], note:'En el plan nuevo se adelanta al semestre III.'},
-      {id:'el464',  name:'Fundamentos de Electrónica', sub:'EL464', credits:4, sem:4, cat:'profesional', status:'pendiente', prereq:['el300'], note:'En el plan nuevo se adelanta al semestre III.'},
-      {id:'upc07',  name:'Lengua Extranjera III', sub:'UPC07', credits:2, sem:4, cat:'extension', status:'pendiente', prereq:['upc05'], note:'Verificar equivalencia con Tech English II.'},
-
-      // SEM 5
-      {id:'mt309b', name:'Análisis Numérico', sub:'MT309B', credits:2, sem:5, cat:'basicas', status:'pendiente', prereq:['mt305b'], note:'Requiere Ecuaciones Diferenciales.'},
-      {id:'fs_mod', name:'Física Moderna', sub:'FS316E', credits:3, sem:5, cat:'basicas', status:'pendiente', prereq:['fs315e'], note:'Sus contenidos se integran en Funciones Especiales en el plan nuevo.'},
-      {id:'el502',  name:'Lógica Digital', sub:'EL502', credits:4, sem:5, cat:'profesional', status:'pendiente', prereq:['ss401'], note:'En el plan nuevo pasa al semestre III.'},
-      {id:'el500',  name:'Circ. Dominio Frecuencia', sub:'EL500', credits:4, sem:5, cat:'profesional', status:'pendiente', prereq:['el463'], note:'En el plan nuevo pasa al semestre IV.'},
-      {id:'el601a', name:'Análisis y Diseño Sist. Elec.', sub:'EL601', credits:4, sem:5, cat:'profesional', status:'pendiente', prereq:['el464'], note:'Se integra en Sistemas Electrónicos.'},
-
-      // SEM 6
-      {id:'el602',  name:'Microcontroladores', sub:'EL602', credits:4, sem:6, cat:'profesional', status:'pendiente', prereq:['el502'], note:'En el plan nuevo pasa al semestre IV.'},
-      {id:'el431',  name:'Análisis de Señales', sub:'EL431', credits:4, sem:6, cat:'profesional', status:'pendiente', prereq:['el500'], note:'En el plan nuevo pasa al semestre V.'},
-      {id:'el601b', name:'Diseño Microelectrónico', sub:'EL603', credits:3, sem:6, cat:'profesional', status:'pendiente', prereq:['el601a'], note:'Se fusiona en Sistemas Electrónicos en el plan nuevo.'},
-      {id:'ai420',  name:'Ingeniería Económica', sub:'AI420', credits:2, sem:6, cat:'extension', status:'pendiente', prereq:[], note:'En el plan nuevo pasa al semestre V.'},
-      {id:'est307', name:'Estadística Desc. e Inf.', sub:'EST307B', credits:2, sem:6, cat:'extension', status:'pendiente', prereq:['el438'], note:'Mantiene ubicación en semestre VI.'},
-
-      // SEM 7
-      {id:'el440',  name:'Máquinas Eléctricas', sub:'EL440', credits:3, sem:7, cat:'profesional', status:'pendiente', prereq:['el500'], note:'En el plan nuevo pasa al semestre VI.'},
-      {id:'el600',  name:'Análisis Sist. Dinámicos', sub:'EL600', credits:4, sem:7, cat:'profesional', status:'pendiente', prereq:['mt305b'], note:'Equivale a Sistemas Dinámicos (semestre VI).'},
-      {id:'el442',  name:'Tratamiento Digital Señales', sub:'EL442', credits:4, sem:7, cat:'profesional', status:'pendiente', prereq:['el431'], note:'En el plan nuevo pasa al semestre VI.'},
-      {id:'el441',  name:'Lab. de Diseño Integral', sub:'EL441', credits:4, sem:7, cat:'profesional', status:'pendiente', prereq:['el601b'], note:'En el plan nuevo pasa al semestre V.'},
-      {id:'ae118',  name:'Gerencia', sub:'AE118', credits:2, sem:7, cat:'extension', status:'pendiente', prereq:['ai420'], note:'Equivale a Emprendimiento en el plan nuevo.'},
-
-      // SEM 8
-      {id:'el419',  name:'Electrónica de Potencia', sub:'EL419', credits:3, sem:8, cat:'profesional', status:'pendiente', prereq:['el440'], note:'En el plan nuevo pasa al semestre VII.'},
-      {id:'el802',  name:'Sistemas de Comunicaciones', sub:'EL802', credits:4, sem:8, cat:'profesional', status:'pendiente', prereq:['el431'], note:'En el plan nuevo pasa al semestre VI.'},
-      {id:'el700c', name:'Control Continuo', sub:'EL700', credits:3, sem:8, cat:'profesional', status:'pendiente', prereq:['el600'], note:'Se fusiona con Control Discreto en Control (semestre VII).'},
-      {id:'fc407',  name:'Formulación Proy. Ingeniería', sub:'FC407', credits:2, sem:8, cat:'extension', status:'pendiente', prereq:['ae118'], note:'En el plan nuevo pasa al semestre VII.'},
-      {id:'fc403',  name:'Diseño Experimental', sub:'FC403', credits:2, sem:8, cat:'extension', status:'pendiente', prereq:['est307'], note:'En el plan nuevo pasa al semestre VII.'},
-
-      // SEM 9
-      {id:'el700d', name:'Control Discreto', sub:'EL701', credits:3, sem:9, cat:'profesional', status:'pendiente', prereq:['el700c'], note:'Se integra en Control en el plan nuevo.'},
-      {id:'el805',  name:'Instrumentación Electrónica', sub:'EL805', credits:3, sem:9, cat:'profesional', status:'pendiente', prereq:['el700c'], note:'Equivale a Automatización de Procesos (semestre VIII).'},
-      {id:'el_red', name:'Redes de Acceso y Transm.', sub:'EL803', credits:4, sem:9, cat:'profesional', status:'pendiente', prereq:['el802'], note:'Equivale a Sist. Avanzados Transm. I (semestre VII).'},
-      {id:'el444',  name:'Profundización I', sub:'EL444', credits:3, sem:9, cat:'profundizacion', status:'pendiente', prereq:[], note:'Línea de profundización.'},
-
-      // SEM 10
-      {id:'el445',  name:'Profundización II', sub:'EL445', credits:3, sem:10, cat:'profundizacion', status:'pendiente', prereq:['el444'], note:'Continuación de línea de profundización.'},
-      {id:'el008',  name:'Trabajo de Grado', sub:'EL008', credits:4, sem:10, cat:'extension', status:'pendiente', prereq:[], note:'Modalidad de grado según reglamento UPC.'},
-      {id:'elec_p', name:'Electiva Profesional', sub:'EL900', credits:3, sem:10, cat:'profundizacion', status:'pendiente', prereq:[], note:'Espacio optativo de cierre.'}
-    ]
-  },
-
-  nuevo: {
-    title: 'Pensum Nuevo — Ingeniería Electrónica UPC (Acuerdo 011/2026)',
-    subtitle: 'Plan actualizado según Acuerdo N°011 del 7 de abril de 2026 · 151 créditos · 9 semestres · Incluye cálculo de semestre, promedio ponderado y equivalencias.',
-    storageKey: 'upc_plan_state',
-    gradesKey: 'upc_plan_grades_v1',
-    semesters: 9,
-    subjects: [
-      // SEM 1
-      {id:'calc_dif',    name:'Cálculo Diferencial',         sub:'MT302B',                     credits:4, sem:1, cat:'basicas',       status:'aprobada',  prereq:[], note:'Equivale a MT302B del plan anterior.'},
-      {id:'algebra',     name:'Álgebra Lineal',              sub:'MT301B',                     credits:3, sem:1, cat:'basicas',       status:'aprobada',  prereq:[], note:'Equivale a MT301B del plan anterior.'},
-      {id:'prog_se1',    name:'Prog. Sistemas Elec. I',      sub:'Algoritmos y Fund. Prog. · SS407', credits:3, sem:1, cat:'profesional', status:'aprobada', prereq:[], note:'Nuevo nombre de "Algoritmos y Fundamentos de Programación" (SS407), ya aprobada.'},
-      {id:'intro_ing',   name:'Intro Ingeniería Elec.',      sub:'Introducción a la Ing. · EL100', credits:2, sem:1, cat:'profesional', status:'aprobada', prereq:[], note:'Nuevo nombre de "Introducción a la Ingeniería" (EL100), ya aprobada.'},
-      {id:'lecto',       name:'Lecto-Escritura',             sub:'Posible equiv.: Técnicas de Autoaprendizaje · PG312', credits:4, sem:1, cat:'extension', status:'verificar', prereq:[], note:'Materia nueva. Posible equivalencia con "Técnicas de Autoaprendizaje" (PG312) — confirmar con Secretaría.'},
-      {id:'tech_eng1',   name:'Tech English I',              sub:'Posible equiv.: Lengua Extranjera · UPC04/05', credits:2, sem:1, cat:'extension', status:'verificar', prereq:[], note:'Materia nueva. Posible equivalencia con "Lengua Extranjera" (UPC04/05/07) — confirmar con Secretaría.'},
-      {id:'catedra',     name:'Cátedra Upecista',            sub:'UPC01',                      credits:1, sem:1, cat:'extension',     status:'aprobada',  prereq:[], note:'Misma materia institucional (UPC01), ya aprobada.'},
-
-      // SEM 2
-      {id:'calc_int',    name:'Cálculo Integral',            sub:'MT303B',                     credits:4, sem:2, cat:'basicas',       status:'cursando',  prereq:['calc_dif'], note:'Cursando actualmente (MT303B).'},
-      {id:'mecanica',    name:'Mecánica',                    sub:'FS314',                      credits:4, sem:2, cat:'basicas',       status:'cursando',  prereq:['calc_dif'], note:'Cursando actualmente (FS314).'},
-      {id:'prog_se2',    name:'Prog. Sistemas Elec. II',     sub:'Programación de Computadoras · SS401', credits:4, sem:2, cat:'profesional', status:'aprobada', prereq:['prog_se1'], note:'Nuevo nombre de "Programación de Computadoras" (SS401), ya aprobada.'},
-      {id:'circ_dc',     name:'Circuitos en DC',             sub:'EL300 (reubicado sem II)',   credits:4, sem:2, cat:'profesional',   status:'aprobada',  prereq:['algebra'], note:'Reubicada al semestre II (antes III). Ya aprobada (EL300).'},
-      {id:'lab_sw',      name:'Lab. Software y Protot.',     sub:'Equiv.: Herramientas de Software · EL436', credits:2, sem:2, cat:'profesional', status:'aprobada', prereq:['intro_ing'], note:'Probable equivalencia con "Herramientas de Software" (EL436) — confirmar en Secretaría.'},
-      {id:'tech_eng2',   name:'Tech English II',             sub:'Posible equiv.: Lengua Extranjera · UPC07', credits:2, sem:2, cat:'extension', status:'verificar', prereq:['tech_eng1'], note:'Depende de Tech English I; su equivalencia también debe verificarse.'},
-      {id:'act_dep',     name:'Actividad Deportiva',         sub:'Institucional (nueva)',      credits:1, sem:2, cat:'extension',     status:'verificar', prereq:[], note:'Verificar si ya está registrada en el historial del plan anterior.'},
-
-      // SEM 3
-      {id:'calc_multi',  name:'Cálculo Multivariable',       sub:'MT304B',                     credits:3, sem:3, cat:'basicas',       status:'cursando',  prereq:['calc_int'], note:'Cursando actualmente (MT304B).'},
-      {id:'electromag',  name:'Electromagnetismo',           sub:'FS311',                      credits:3, sem:3, cat:'basicas',       status:'cursando',  prereq:['mecanica'], note:'Cursando actualmente (FS311).'},
-      {id:'logica_dig',  name:'Lógica Digital',              sub:'EL502 (reubicada al sem III)', credits:4, sem:3, cat:'profesional', status:'disponible', prereq:['prog_se2'], note:'Reubicada del semestre V al III. Prerrequisito aprobado: ¡disponible para matricular ya!'},
-      {id:'circ_ac',     name:'Circuitos en AC',             sub:'EL463 (reubicada al sem III)', credits:4, sem:3, cat:'profesional', status:'cursando',  prereq:['circ_dc'], note:'Cursando actualmente (EL463), reubicada al semestre III.'},
-      {id:'fund_elec',   name:'Fundamentos de Electrónica',  sub:'EL464 (reubicada al sem III)', credits:4, sem:3, cat:'profesional', status:'aprobada',  prereq:['circ_dc'], note:'Ya aprobada (EL464), reubicada al semestre III.'},
-      {id:'act_cult',    name:'Actividad Cultural',          sub:'Institucional (nueva)',       credits:1, sem:3, cat:'extension',    status:'verificar', prereq:[], note:'Verificar si ya está registrada en el historial del plan anterior.'},
-
-      // SEM 4
-      {id:'ec_dif',      name:'Ecuaciones Diferenciales',    sub:'Ec. Diferenciales Ordinarias · MT305B', credits:3, sem:4, cat:'basicas', status:'cursando', prereq:['calc_multi'], note:'Cursando actualmente (MT305B).'},
-      {id:'ondas',       name:'Ondas Electromagnéticas',     sub:'FS315E',                     credits:3, sem:4, cat:'basicas',       status:'cursando',  prereq:['electromag'], note:'Cursando actualmente (FS315E).'},
-      {id:'microctrl',   name:'Microcontroladores',          sub:'EL602 (reubicado sem IV)',   credits:4, sem:4, cat:'profesional',   status:'pendiente', prereq:['logica_dig'], note:'Disponible al aprobar Lógica Digital.'},
-      {id:'circ_frec',   name:'Circ. Dominio Frecuencia',    sub:'EL500 (reubicada sem IV)',   credits:4, sem:4, cat:'profesional',   status:'pendiente', prereq:['circ_ac'], note:'Disponible al aprobar Circuitos en AC.'},
-      {id:'sist_elec',   name:'Sistemas Electrónicos',       sub:'Análisis+Diseño Sist. Elec. + Diseño Microelectrónico', credits:4, sem:4, cat:'profesional', status:'disponible', prereq:['fund_elec'], note:'Prerrequisito (Fundamentos de Electrónica) aprobado: ¡disponible para matricular ya!'},
-      {id:'semillero',   name:'Semillero Investigación',     sub:'EL437 (reubicado sem IV)',   credits:2, sem:4, cat:'extension',     status:'aprobada',  prereq:[], note:'Reubicada del semestre II al IV. Ya aprobada.'},
-
-      // SEM 5
-      {id:'func_esp',    name:'Funciones Especiales',        sub:'Parte de Ec. Dif. Ordinarias + Física Moderna', credits:3, sem:5, cat:'basicas', status:'pendiente', prereq:['ec_dif'], note:'Disponible al aprobar Ecuaciones Diferenciales.'},
-      {id:'anal_num',    name:'Análisis Numérico',           sub:'MT309B',                     credits:2, sem:5, cat:'basicas',       status:'cursando',  prereq:['ec_dif'], note:'Cursando actualmente (MT309B).'},
-      {id:'anal_sen',    name:'Análisis de Señales',         sub:'Análisis de Señales · EL431 (reubicada sem V)', credits:4, sem:5, cat:'profesional', status:'pendiente', prereq:['circ_frec'], note:'Disponible al aprobar Circuitos en Dominio de la Frecuencia.'},
-      {id:'lab_diseno',  name:'Lab. Diseño Integral',        sub:'Lab. de Diseño Integral · EL441', credits:4, sem:5, cat:'profesional', status:'pendiente', prereq:['sist_elec'], note:'Disponible al aprobar Sistemas Electrónicos.'},
-      {id:'met_inv',     name:'Metodología Investigación',   sub:'EL438 (reubicada sem V)',    credits:2, sem:5, cat:'extension',     status:'aprobada',  prereq:['semillero'], note:'Reubicada del semestre III al V. Ya aprobada (EL438).'},
-      {id:'hum1',        name:'Humanidades I',               sub:'HM301 (reubicada sem V)',    credits:2, sem:5, cat:'extension',     status:'aprobada',  prereq:[], note:'Reubicada del semestre I al V. Ya aprobada (HM301).'},
-      {id:'ing_eco',     name:'Ingeniería Económica',        sub:'AI420 (reubicada sem V)',    credits:2, sem:5, cat:'extension',     status:'cursando',  prereq:[], note:'Cursando actualmente (AI420), reubicada del semestre VI al V.'},
-
-      // SEM 6
-      {id:'maquinas',    name:'Máquinas Eléctricas',         sub:'EL440',                      credits:2, sem:6, cat:'profesional',   status:'pendiente', prereq:['circ_frec'], note:'Disponible al aprobar Circuitos en Dominio de la Frecuencia.'},
-      {id:'sist_com',    name:'Sistemas de Comunicaciones',  sub:'EL802',                      credits:4, sem:6, cat:'profesional',   status:'pendiente', prereq:['anal_sen'], note:'Disponible al aprobar Análisis de Señales.'},
-      {id:'sist_din',    name:'Sistemas Dinámicos',          sub:'Análisis Sist. Dinámicos · EL600', credits:4, sem:6, cat:'profesional', status:'pendiente', prereq:['func_esp'], note:'Disponible al aprobar Funciones Especiales.'},
-      {id:'trat_dig',    name:'Tratamiento Digital Señales', sub:'EL442',                      credits:4, sem:6, cat:'profesional',   status:'pendiente', prereq:['anal_sen'], note:'Disponible al aprobar Análisis de Señales.'},
-      {id:'emprend',     name:'Emprendimiento',              sub:'Gerencia · AE118 (nombre nuevo)', credits:2, sem:6, cat:'extension', status:'pendiente', prereq:['ing_eco'], note:'Disponible al aprobar Ingeniería Económica.'},
-      {id:'estadistica', name:'Estadística Desc. e Inf.',    sub:'EST307B (reubicada sem VI)', credits:2, sem:6, cat:'extension',     status:'pendiente', prereq:['met_inv'], note:'Prerrequisito aprobado; ubicada en semestre VI.'},
-      {id:'hum2',        name:'Humanidades II',              sub:'HM302 (reubicada sem VI)',   credits:2, sem:6, cat:'extension',     status:'aprobada',  prereq:[], note:'Reubicada del semestre II al VI. Ya aprobada (HM302).'},
-
-      // SEM 7
-      {id:'elec_pot',    name:'Electrónica de Potencia',     sub:'EL419',                      credits:3, sem:7, cat:'profesional',   status:'pendiente', prereq:['maquinas'], note:'Disponible al aprobar Máquinas Eléctricas.'},
-      {id:'sist_trans',  name:'Sist. Avanzados Transm. I',   sub:'Redes Acceso+Medios Transm. fusionados', credits:4, sem:7, cat:'profesional', status:'pendiente', prereq:['sist_com'], note:'Disponible al aprobar Sistemas de Comunicaciones.'},
-      {id:'control',     name:'Control',                     sub:'Control Continuo+Control Discreto fusionados · EL700', credits:4, sem:7, cat:'profesional', status:'pendiente', prereq:['sist_din'], note:'Disponible al aprobar Sistemas Dinámicos.'},
-      {id:'optativa1',   name:'Optativa 1',                  sub:'Pre-profundización (nueva)',  credits:3, sem:7, cat:'profundizacion',status:'pendiente', prereq:[], note:'Espacio de pre-profundización, sin prerrequisito formal.'},
-      {id:'form_proy',   name:'Formulación Proyectos',       sub:'Formulación Proy. Ingeniería · FC407 (reubicada sem VII)', credits:2, sem:7, cat:'extension', status:'pendiente', prereq:['emprend'], note:'Disponible al aprobar Emprendimiento.'},
-      {id:'dis_exp',     name:'Diseño Experimental',         sub:'FC403 (reubicada sem VII)',  credits:2, sem:7, cat:'extension',     status:'pendiente', prereq:['estadistica'], note:'Disponible al aprobar Estadística Descriptiva e Inferencial.'},
-
-      // SEM 8
-      {id:'prof1',       name:'Profundización I',            sub:'EL444',                      credits:3, sem:8, cat:'profundizacion',status:'pendiente', prereq:[], note:'Sin prerrequisito formal según Tabla 10.'},
-      {id:'automatiz',   name:'Automatización de Procesos',  sub:'Instrumentación Electrónica · EL805 (nombre nuevo)', credits:3, sem:8, cat:'profesional', status:'pendiente', prereq:['control'], note:'Disponible al aprobar Control.'},
-      {id:'optativa2',   name:'Optativa 2',                  sub:'Comunicaciones y Telecomunicaciones', credits:2, sem:8, cat:'profundizacion',status:'pendiente', prereq:[], note:'Línea Comunicaciones y Telecomunicaciones.'},
-      {id:'optativa3',   name:'Optativa 3',                  sub:'Administración y Dirección de Empresas', credits:2, sem:8, cat:'profundizacion',status:'pendiente', prereq:[], note:'Línea Administración y Dirección de Empresas / Emprendimiento.'},
-
-      // SEM 9
-      {id:'prof2',       name:'Profundización II',           sub:'EL445',                      credits:2, sem:9, cat:'profundizacion',status:'pendiente', prereq:['prof1'], note:'Disponible al aprobar Profundización I.'},
-      {id:'optativa4',   name:'Optativa 4',                  sub:'Ciencias de la Electrónica / Micro', credits:3, sem:9, cat:'profundizacion',status:'pendiente', prereq:[], note:'Línea Ciencias de la Electrónica / Microelectrónica.'},
-      {id:'optativa5',   name:'Optativa 5',                  sub:'Complementarias',            credits:2, sem:9, cat:'profundizacion',status:'pendiente', prereq:[], note:'Línea Complementarias.'},
-      {id:'trabajo_grado',name:'Trabajo de Grado',          sub:'EL008',                      credits:2, sem:9, cat:'extension',     status:'pendiente', prereq:[], note:'Depende de la modalidad de grado elegida (Acuerdo 015 de 2021).'}
-    ]
-  }
-};
-
-const CAT_LABEL = {
-  basicas:'Ciencias básicas',
-  profesional:'Formación profesional',
-  extension:'Extensión / electivas / investigación',
-  profundizacion:'Profundización / optativas'
-};
-
-const STATUS_OPTIONS = [
-  {val:'aprobada',  label:'Aprobada (ya la pasé)',              dot:'dot-aprobada'},
-  {val:'cursando',  label:'Cursando actualmente',               dot:'dot-cursando'},
-  {val:'disponible',label:'Disponible para matricular ya',      dot:'dot-disponible'},
-  {val:'verificar', label:'Verificar con Secretaría',           dot:'dot-verificar'},
-  {val:'pendiente', label:'Pendiente (no cumple prerrequisito)',dot:'dot-pendiente'}
-];
-
-const TAG_DATA = {
-  aprobada:  {text:'✓ Aprobada',       cls:'tag-aprobada'},
-  cursando:  {text:'◉ En curso',       cls:'tag-cursando'},
-  disponible:{text:'★ ¡Disponible ya!',cls:'tag-disponible'},
-  verificar: {text:'? Verificar',      cls:'tag-verificar'},
-  pendiente: {text:'',                 cls:''}
-};
-
-let currentPlanKey = null;
-let activeCalcMode = null; // 'semestre' | 'promedio' | null
-let stateMap = { antiguo: {}, nuevo: {} };
-let gradesMap = { antiguo: {}, nuevo: {} };
-let selectedId = null;
-let modalId = null;
-let pendingStatus = null;
-
-function initStates(){
-  Object.keys(PLANS).forEach(key => {
-    const plan = PLANS[key];
-    stateMap[key] = {};
-    gradesMap[key] = {};
-    plan.subjects.forEach(s => {
-      stateMap[key][s.id] = s.status;
-      gradesMap[key][s.id] = '';
-    });
-    try {
-      const savedState = localStorage.getItem(plan.storageKey);
-      if (savedState) Object.assign(stateMap[key], JSON.parse(savedState));
-      const savedGrades = localStorage.getItem(plan.gradesKey);
-      if (savedGrades) Object.assign(gradesMap[key], JSON.parse(savedGrades));
-    } catch(e) {}
-  });
-}
-
-function saveCurrentState(){
-  if (!currentPlanKey) return;
+  let state = {};
+  subjects.forEach(s => { state[s.id] = s.status; });
   try {
-    localStorage.setItem(PLANS[currentPlanKey].storageKey, JSON.stringify(stateMap[currentPlanKey]));
-    localStorage.setItem(PLANS[currentPlanKey].gradesKey, JSON.stringify(gradesMap[currentPlanKey]));
+    const saved = localStorage.getItem(stateStorageKey);
+    if (saved) Object.assign(state, JSON.parse(saved));
   } catch(e) {}
-}
 
-function getStatus(id){
-  return (stateMap[currentPlanKey] && stateMap[currentPlanKey][id]) || 'pendiente';
-}
-
-function getGrade(id){
-  const val = gradesMap[currentPlanKey] && gradesMap[currentPlanKey][id];
-  return val === undefined || val === null ? '' : val;
-}
-
-function setGrade(id, rawVal){
-  if (!currentPlanKey) return;
-  const cleaned = String(rawVal).replace(',', '.').trim();
-  if (cleaned === '') {
-    gradesMap[currentPlanKey][id] = '';
-  } else {
-    const num = parseFloat(cleaned);
-    gradesMap[currentPlanKey][id] = Number.isNaN(num) ? '' : Math.max(0, Math.min(5, Number(num.toFixed(2))));
+  function saveState(){
+    try { localStorage.setItem(stateStorageKey, JSON.stringify(state)); } catch(e) {}
   }
-  saveCurrentState();
-  renderStats();
-  if (activeCalcMode === 'promedio') renderCalcPanel();
-}
+  function getStatus(id){ return state[id] || 'pendiente'; }
 
-function computeAcademicMetrics(key){
-  const plan = PLANS[key];
-  let aprCount = 0, curCount = 0, dispCount = 0;
-  let aprCredits = 0, curCredits = 0, totalCredits = 0;
-  let weightedSum = 0, gradedCredits = 0, gradedCount = 0;
-
-  const semStats = {};
-  for (let s = 1; s <= plan.semesters; s++) {
-    semStats[s] = { sem: s, totalCr: 0, aprCr: 0, curCr: 0, totalSub: 0, aprSub: 0, curSub: 0 };
+  function renderStats(){
+    const el = document.getElementById(prefix + '-stats');
+    el.innerHTML = '';
+    let apr = 0, cur = 0, disp = 0, aprCr = 0, totalCr = 0;
+    subjects.forEach(s => {
+      totalCr += s.credits;
+      const st = getStatus(s.id);
+      if (st === 'aprobada') { apr++; aprCr += s.credits; }
+      else if (st === 'cursando') cur++;
+      else if (st === 'disponible') disp++;
+    });
+    [
+      {cls:'a', num:apr, lbl:'Materias aprobadas'},
+      {cls:'c', num:cur, lbl:'Cursando actualmente'},
+      {cls:'d', num:disp, lbl:'Disponibles ya'},
+      {cls:'',  num:aprCr + ' / ' + totalCr, lbl:'Créditos aprobados / total'}
+    ].forEach(it => {
+      el.innerHTML += `<div class="stat ${it.cls}"><div class="num">${it.num}</div><div class="lbl">${it.lbl}</div></div>`;
+    });
   }
 
-  plan.subjects.forEach(subj => {
-    const st = (stateMap[key] && stateMap[key][subj.id]) || 'pendiente';
-    const gRaw = gradesMap[key] && gradesMap[key][subj.id];
-    const gNum = (gRaw !== '' && gRaw !== undefined && gRaw !== null && !Number.isNaN(parseFloat(gRaw)))
-      ? parseFloat(gRaw) : null;
+  let selectedId = null;
 
-    totalCredits += subj.credits;
-    const bucket = semStats[subj.sem];
-    bucket.totalCr += subj.credits;
-    bucket.totalSub += 1;
+  function renderDiagram(){
+    const diag = document.getElementById(prefix + '-diagram');
+    const svg = document.getElementById(prefix + '-svglines');
+    diag.innerHTML = '';
+    svg.innerHTML = '';
 
-    if (st === 'aprobada') {
-      aprCount++;
-      aprCredits += subj.credits;
-      bucket.aprCr += subj.credits;
-      bucket.aprSub += 1;
-    } else if (st === 'cursando') {
-      curCount++;
-      curCredits += subj.credits;
-      bucket.curCr += subj.credits;
-      bucket.curSub += 1;
-    } else if (st === 'disponible') {
-      dispCount++;
+    for (let sem = 1; sem <= semesters; sem++) {
+      const col = document.createElement('div');
+      col.className = 'column';
+      col.innerHTML = `<div class="col-title">Semestre ${sem}</div>`;
+      subjects.filter(s => s.sem === sem).forEach(s => {
+        const st = getStatus(s.id);
+        const tag = tagData[st] || {text:'', cls:''};
+        const card = document.createElement('div');
+        card.className = `card ${s.cat} ${st}`;
+        card.id = `${prefix}-card-${s.id}`;
+        card.dataset.id = s.id;
+        if (useOldNameField) {
+          card.innerHTML = `
+            <div class="card-new-name">${s.name}</div>
+            <div class="card-old-name">${s.oldName || ''}</div>
+            <div class="card-credits">${s.credits} crédito${s.credits !== 1 ? 's' : ''}</div>
+            ${tag.text ? `<span class="card-tag ${tag.cls}">${tag.text}</span>` : ''}
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="card-name">${s.name}</div>
+            <div class="card-code">${s.code || ''}</div>
+            <div class="card-credits">${s.credits} crédito${s.credits !== 1 ? 's' : ''}</div>
+            ${tag.text ? `<span class="card-tag ${tag.cls}">${tag.text}</span>` : ''}
+          `;
+        }
+        card.addEventListener('click', () => onCardClick(s.id));
+        col.appendChild(card);
+      });
+      diag.appendChild(col);
     }
+    if (selectedId) highlightCard(selectedId);
+  }
 
-    if (gNum !== null && (st === 'aprobada' || st === 'cursando' || gNum > 0)) {
-      weightedSum += gNum * subj.credits;
-      gradedCredits += subj.credits;
-      gradedCount++;
+  function getDeps(id){ return subjects.filter(s => s.prereq.includes(id)).map(s => s.id); }
+
+  function onCardClick(id){
+    if (selectedId === id) { clearSel(); return; }
+    selectedId = id;
+    highlightCard(id);
+    renderInfo(id);
+    if (openModalOnCardClick) openModal(id);
+  }
+
+  function clearSel(){
+    selectedId = null;
+    document.querySelectorAll(`#${prefix}-diagram .card`).forEach(c => c.classList.remove('selected','hl-pre','hl-dep'));
+    document.getElementById(prefix + '-svglines').innerHTML = '';
+    document.getElementById(prefix + '-info').innerHTML = '<p class="placeholder">👆 Haz clic en una materia para ver sus conexiones y cambiar su estado.</p>';
+  }
+
+  function highlightCard(id){
+    document.querySelectorAll(`#${prefix}-diagram .card`).forEach(c => c.classList.remove('selected','hl-pre','hl-dep'));
+    const subj = subjects.find(s => s.id === id);
+    if (!subj) return;
+    document.getElementById(`${prefix}-card-${id}`)?.classList.add('selected');
+    subj.prereq.forEach(pid => document.getElementById(`${prefix}-card-${pid}`)?.classList.add('hl-pre'));
+    getDeps(id).forEach(did => document.getElementById(`${prefix}-card-${did}`)?.classList.add('hl-dep'));
+    drawLines(subj);
+  }
+
+  function drawLines(subj){
+    const svg = document.getElementById(prefix + '-svglines');
+    const diag = document.getElementById(prefix + '-diagram');
+    svg.innerHTML = '';
+    const dR = diag.getBoundingClientRect();
+    svg.setAttribute('width', diag.scrollWidth);
+    svg.setAttribute('height', diag.scrollHeight);
+
+    function mid(id){
+      const el = document.getElementById(`${prefix}-card-${id}`);
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return { rx: r.right - dR.left, lx: r.left - dR.left, cy: (r.top + r.bottom) / 2 - dR.top };
     }
+    function path(x1, y1, x2, y2, color){
+      const mx = (x1 + x2) / 2;
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', `M${x1} ${y1} C${mx} ${y1},${mx} ${y2},${x2} ${y2}`);
+      p.setAttribute('stroke', color);
+      p.setAttribute('stroke-width', '2');
+      p.setAttribute('fill', 'none');
+      p.setAttribute('opacity', '.75');
+      svg.appendChild(p);
+    }
+    const t = mid(subj.id);
+    if (!t) return;
+    subj.prereq.forEach(pid => { const f = mid(pid); if (f) path(f.rx, f.cy, t.lx, t.cy, '#4ade80'); });
+    getDeps(subj.id).forEach(did => { const f = mid(did); if (f) path(t.rx, t.cy, f.lx, f.cy, '#f87171'); });
+  }
+
+  function renderInfo(id){
+    const subj = subjects.find(s => s.id === id);
+    const st = getStatus(id);
+    const prereqH = subj.prereq.map(pid => {
+      const p = subjects.find(x => x.id === pid);
+      return p ? `<span class="info-link" onclick="${prefix}App.onCardClick('${pid}')">${p.name}</span>` : '';
+    }).join('') || '<span style="color:var(--muted)">Ninguno</span>';
+    const depH = getDeps(id).map(did => {
+      const d = subjects.find(x => x.id === did);
+      return d ? `<span class="info-link" onclick="${prefix}App.onCardClick('${did}')">${d.name}</span>` : '';
+    }).join('') || '<span style="color:var(--muted)">Ninguna</span>';
+
+    const subText = useOldNameField ? (subj.oldName || '') : (subj.code || '');
+    const areaLbl = useOldNameField ? 'Área' : 'Ciclo';
+    document.getElementById(prefix + '-info').innerHTML = `
+      <h3>${subj.name} &nbsp;<span style="font-size:.8rem;color:var(--muted);font-weight:400">${subText}</span></h3>
+      <div class="info-row">Semestre: <span>${subj.sem}</span> &nbsp;|&nbsp; Créditos: <span>${subj.credits}</span> &nbsp;|&nbsp; ${areaLbl}: <span>${catLabel[subj.cat]}</span> &nbsp;|&nbsp; Estado: <span style="color:var(--${st})">${statusOpts.find(o => o.val === st)?.label}</span></div>
+      <div class="info-links" style="margin-top:8px"><span style="color:var(--muted);font-size:.75rem">Prerrequisito(s):</span> ${prereqH}</div>
+      <div class="info-links"><span style="color:var(--muted);font-size:.75rem">Habilita:</span> ${depH}</div>
+    `;
+  }
+
+  // Modal
+  let modalId = null, pendingStatus = null;
+  function openModal(id){
+    const subj = subjects.find(s => s.id === id);
+    modalId = id;
+    pendingStatus = getStatus(id);
+    document.getElementById(prefix + '-modal-title').textContent = subj.name;
+    document.getElementById(prefix + '-modal-sub').textContent = useOldNameField
+      ? (subj.oldName || '')
+      : `${subj.code} · ${catLabel[subj.cat]} · ${subj.credits} crédito${subj.credits !== 1 ? 's' : ''}`;
+    renderModalOpts();
+    document.getElementById(prefix + '-modal-bg').classList.add('open');
+  }
+  function renderModalOpts(){
+    const c = document.getElementById(prefix + '-modal-options');
+    c.innerHTML = '';
+    statusOpts.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mbtn' + (opt.val === pendingStatus ? ' active' : '');
+      btn.innerHTML = `<span class="mdot ${opt.dot}"></span>${opt.label}`;
+      btn.onclick = () => { pendingStatus = opt.val; renderModalOpts(); };
+      c.appendChild(btn);
+    });
+  }
+  function closeModal(){
+    document.getElementById(prefix + '-modal-bg').classList.remove('open');
+    pendingStatus = null;
+  }
+  function saveModal(){
+    if (modalId && pendingStatus) { state[modalId] = pendingStatus; saveState(); }
+    closeModal();
+    renderDiagram();
+    renderStats();
+    if (selectedId) { highlightCard(selectedId); renderInfo(selectedId); }
+  }
+  document.getElementById(prefix + '-modal-bg').addEventListener('click', e => {
+    if (e.target.id === prefix + '-modal-bg') closeModal();
   });
 
-  // Semestre estimado según avance acumulado de créditos (aprobados + en curso)
-  const effectiveCredits = aprCredits + curCredits;
-  let estimatedSem = 1;
-  let accumulatedCr = 0;
-  for (let s = 1; s <= plan.semesters; s++) {
-    accumulatedCr += semStats[s].totalCr;
-    if (effectiveCredits >= accumulatedCr && s < plan.semesters) {
-      estimatedSem = s + 1;
+  // Calculadora nota final
+  function calcNum(v){ const n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; }
+
+  function openCalc(preId){
+    const sel = document.getElementById(prefix + '-calc-subject');
+    const cur = subjects.filter(s => getStatus(s.id) === 'cursando');
+    const rest = subjects.filter(s => getStatus(s.id) !== 'cursando');
+    const opt = s => `<option value="${s.id}">${s.name}</option>`;
+    sel.innerHTML = (cur.length ? `<optgroup label="Cursando ahora">${cur.map(opt).join('')}</optgroup>` : '')
+                  + `<optgroup label="Otras materias">${rest.map(opt).join('')}</optgroup>`;
+    if (preId) sel.value = preId;
+    const rowsBox = document.getElementById(prefix + '-calc-rows');
+    if (!rowsBox.children.length) {
+      addCalcRow('Primer corte', '', '30');
+      addCalcRow('Segundo corte', '', '30');
+    }
+    document.getElementById(prefix + '-calc-bg').classList.add('open');
+    runCalc();
+  }
+  function closeCalc(){ document.getElementById(prefix + '-calc-bg').classList.remove('open'); }
+
+  function addCalcRow(name='', grade='', weight=''){
+    const row = document.createElement('div');
+    row.className = 'calc-row';
+    row.innerHTML = `
+      <input type="text" class="c-name" placeholder="Ej: Parcial 1" value="${name}">
+      <input type="text" inputmode="decimal" class="c-grade" placeholder="0.0" value="${grade}">
+      <input type="text" inputmode="decimal" class="c-weight" placeholder="30" value="${weight}">
+      <button type="button" class="calc-del" title="Quitar">✕</button>`;
+    row.querySelectorAll('input').forEach(i => i.addEventListener('input', runCalc));
+    row.querySelector('.calc-del').onclick = () => { row.remove(); runCalc(); };
+    document.getElementById(prefix + '-calc-rows').appendChild(row);
+  }
+
+  function runCalc(){
+    const res = document.getElementById(prefix + '-calc-result');
+    const min = calcNum(document.getElementById(prefix + '-calc-min').value);
+    const max = calcNum(document.getElementById(prefix + '-calc-max').value);
+    if (min === null || max === null || max <= 0) {
+      res.className = 'calc-result';
+      res.innerHTML = 'Revisa la nota mínima y la máxima.';
+      return;
+    }
+
+    let acum = 0, evaluado = 0, problema = null;
+    document.querySelectorAll(`#${prefix}-calc-rows .calc-row`).forEach(r => {
+      const g = calcNum(r.querySelector('.c-grade').value);
+      const w = calcNum(r.querySelector('.c-weight').value);
+      if (g === null || w === null) return;
+      if (g < 0 || g > max) { problema = `La nota ${g} está fuera de la escala (0 a ${max}).`; return; }
+      if (w <= 0) return;
+      acum += g * w / 100;
+      evaluado += w;
+    });
+
+    if (problema) { res.className = 'calc-result bad'; res.innerHTML = problema; return; }
+    if (evaluado > 100) { res.className = 'calc-result bad'; res.innerHTML = `Los porcentajes suman ${evaluado}%. No pueden pasar de 100%.`; return; }
+    if (evaluado === 0) { res.className = 'calc-result'; res.innerHTML = 'Agrega al menos una nota con su porcentaje para calcular.'; return; }
+
+    const resto = 100 - evaluado;
+    const f = x => x.toFixed(2);
+
+    if (resto === 0) {
+      const aprobo = acum >= min;
+      res.className = 'calc-result ' + (aprobo ? 'ok' : 'bad');
+      res.innerHTML = `<div>Ya no queda nada por evaluar</div><div class="big">${f(acum)}</div>
+        <div>${aprobo ? '✅ Aprobaste la materia.' : '❌ No alcanzaste la nota mínima (' + min + ').'}</div>`;
+      return;
+    }
+
+    const necesaria = (min - acum) / (resto / 100);
+    const conMax = acum + max * resto / 100;
+    const conCero = acum;
+    let cls, titulo, big, msg;
+
+    if (necesaria <= 0) {
+      cls = 'ok'; titulo = '¡Ya aprobaste!'; big = '0.00';
+      msg = `Aunque saques 0 en el final te quedas con ${f(conCero)}, que supera el mínimo de ${min}.`;
+    } else if (necesaria > max) {
+      cls = 'bad'; titulo = 'Con el final solo no alcanzas'; big = f(necesaria);
+      msg = `Necesitarías más de la nota máxima (${max}). Aun con ${max} en el final terminarías con ${f(conMax)}.`;
     } else {
-      estimatedSem = s;
-      break;
+      cls = 'need'; titulo = `Necesitas sacar en el ${resto}% que falta`; big = f(necesaria);
+      msg = necesaria >= max * 0.9 ? '⚠️ Está difícil, pero se puede. ¡A estudiar duro!'
+          : necesaria >= max * 0.7 ? 'Es alcanzable con buena preparación.'
+          : '👍 Es una nota bastante cómoda.';
     }
-  }
-  if (aprCredits === totalCredits) {
-    estimatedSem = plan.semesters;
+
+    res.className = 'calc-result ' + cls;
+    res.innerHTML = `<div>${titulo}</div><div class="big">${big}</div><div>${msg}</div>
+      <div class="detail">Llevas ${f(acum)} acumulado de ${evaluado}% evaluado. Falta ${resto}%.<br>
+      Fórmula: (${min} − ${f(acum)}) ÷ ${resto / 100} = ${f(necesaria)}</div>`;
   }
 
-  // Semestre más alto con materias en curso
-  let highestActiveSem = 0;
-  for (let s = 1; s <= plan.semesters; s++) {
-    if (semStats[s].curSub > 0 || semStats[s].aprSub === semStats[s].totalSub) {
-      highestActiveSem = Math.max(highestActiveSem, s);
-    }
+  [prefix + '-calc-min', prefix + '-calc-max'].forEach(id => {
+    document.getElementById(id).addEventListener('input', runCalc);
+  });
+  document.getElementById(prefix + '-calc-bg').addEventListener('click', e => {
+    if (e.target.id === prefix + '-calc-bg') closeCalc();
+  });
+
+  // Promedio de semestre
+  let avgData = { grades: {}, extra: [] };
+  try {
+    const sv = localStorage.getItem(avgStorageKey);
+    if (sv) avgData = Object.assign(avgData, JSON.parse(sv));
+  } catch(e) {}
+  function saveAvg(){
+    try { localStorage.setItem(avgStorageKey, JSON.stringify(avgData)); } catch(e) {}
   }
 
-  const promedio = gradedCredits > 0 ? (weightedSum / gradedCredits) : null;
-  const avancePct = totalCredits > 0 ? ((aprCredits / totalCredits) * 100) : 0;
+  function avgList(){
+    const mode = document.getElementById(prefix + '-avg-mode').value;
+    return subjects.filter(s => {
+      const st = getStatus(s.id);
+      if (avgData.extra.includes(s.id)) return true;
+      return mode === 'acum' ? (st === 'aprobada' || st === 'cursando') : st === 'cursando';
+    });
+  }
+
+  function openAvg(){
+    document.getElementById(prefix + '-avg-bg').classList.add('open');
+    renderAvgRows();
+  }
+  function closeAvg(){ document.getElementById(prefix + '-avg-bg').classList.remove('open'); }
+
+  function renderAvgRows(){
+    const list = avgList();
+    const box = document.getElementById(prefix + '-avg-rows');
+    box.innerHTML = '';
+    if (!list.length) {
+      box.innerHTML = '<div style="color:var(--muted);font-size:.82rem;padding:6px 0">No tienes materias en este grupo. Marca materias como "Cursando" o agrégalas abajo.</div>';
+    }
+    list.forEach(s => {
+      const row = document.createElement('div');
+      row.className = 'avg-row';
+      const g = avgData.grades[s.id];
+      row.innerHTML = `<span>${s.name}</span><span class="avg-cr">${s.credits}</span>
+        <input type="text" inputmode="decimal" placeholder="0.0" value="${g !== undefined ? g : ''}">
+        <button type="button" class="calc-del" title="Quitar de la lista">✕</button>`;
+      row.querySelector('input').addEventListener('input', e => {
+        const v = e.target.value.trim();
+        if (v === '') delete avgData.grades[s.id]; else avgData.grades[s.id] = v;
+        saveAvg(); runAvg();
+      });
+      row.querySelector('.calc-del').onclick = () => {
+        delete avgData.grades[s.id];
+        avgData.extra = avgData.extra.filter(x => x !== s.id);
+        saveAvg(); renderAvgRows();
+      };
+      box.appendChild(row);
+    });
+    const inList = new Set(list.map(s => s.id));
+    const sel = document.getElementById(prefix + '-avg-add');
+    sel.innerHTML = '<option value="">— Elegir materia —</option>' +
+      subjects.filter(s => !inList.has(s.id)).map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+    runAvg();
+  }
+
+  function addAvgExtra(id){
+    if (!id) return;
+    if (!avgData.extra.includes(id)) avgData.extra.push(id);
+    saveAvg(); renderAvgRows();
+  }
+
+  function runAvg(){
+    const res = document.getElementById(prefix + '-avg-result');
+    const list = avgList();
+    let sumPond = 0, sumCr = 0, sumSimple = 0, n = 0, perdidas = 0, sinNota = 0, totalCr = 0, bad = null;
+    list.forEach(s => {
+      totalCr += s.credits;
+      const raw = avgData.grades[s.id];
+      const g = raw === undefined ? null : calcNum(raw);
+      if (g === null) { sinNota++; return; }
+      if (g < 0 || g > 5) { bad = `La nota ${g} de "${s.name}" está fuera de la escala (0 a 5).`; return; }
+      sumPond += g * s.credits; sumCr += s.credits; sumSimple += g; n++;
+      if (g < 3) perdidas++;
+    });
+    if (bad) { res.className = 'avg-result bad'; res.innerHTML = bad; return; }
+    if (n === 0) { res.className = 'avg-result'; res.innerHTML = 'Escribe al menos una nota para ver el promedio.'; return; }
+    const prom = sumPond / sumCr;
+    const cls = prom >= 4 ? 'ok' : prom >= 3 ? 'mid' : 'bad';
+    const msg = prom >= 4 ? '🌟 Muy buen promedio.' : prom >= 3 ? 'Vas aprobando.' : '⚠️ Está por debajo de 3.0.';
+    res.className = 'avg-result ' + cls;
+    res.innerHTML = `<div>Promedio ponderado</div><div class="big">${prom.toFixed(2)}</div><div>${msg}</div>
+      <div class="detail">Materias con nota: ${n} de ${list.length} · Créditos contados: ${sumCr} de ${totalCr}<br>
+      Promedio simple (sin créditos): ${(sumSimple / n).toFixed(2)}${perdidas ? ` · Materias bajo 3.0: ${perdidas}` : ''}${sinNota ? `<br>Faltan ${sinNota} materia(s) sin nota; no cuentan todavía.` : ''}<br>
+      Fórmula: suma(nota × créditos) ÷ suma(créditos)</div>`;
+  }
+  document.getElementById(prefix + '-avg-bg').addEventListener('click', e => {
+    if (e.target.id === prefix + '-avg-bg') closeAvg();
+  });
+
+  function init(){
+    renderStats();
+    renderDiagram();
+  }
 
   return {
-    aprCount, curCount, dispCount,
-    aprCredits, curCredits, totalCredits, effectiveCredits,
-    estimatedSem, highestActiveSem,
-    promedio, gradedCredits, gradedCount, avancePct,
-    semStats
+    init, onCardClick, openModal, closeModal, saveModal,
+    openCalc, closeCalc, addCalcRow,
+    openAvg, closeAvg, renderAvgRows, addAvgExtra,
+    refreshLines: () => { if (selectedId) highlightCard(selectedId); }
   };
 }
 
-function openPlan(key){
-  currentPlanKey = key;
-  selectedId = null;
-  const plan = PLANS[key];
+const oldSubjects = [
+  // SEMESTRE 1
+  {id:'calc_dif',   name:'Cálculo Diferencial',                code:'MT302B', credits:4, sem:1, cat:'fb', status:'aprobada',  prereq:[]},
+  {id:'alg_lin',    name:'Álgebra Lineal',                     code:'MT301B', credits:3, sem:1, cat:'fb', status:'aprobada',  prereq:[]},
+  {id:'alg_prog',   name:'Algoritmos y Fund. de Programación', code:'SS407',  credits:3, sem:1, cat:'fb', status:'aprobada',  prereq:[]},
+  {id:'intro_ing',  name:'Introducción a la Ingeniería',        code:'EL100',  credits:2, sem:1, cat:'fp', status:'aprobada',  prereq:[]},
+  {id:'hum1',       name:'Humanidades I',                      code:'HM301',  credits:3, sem:1, cat:'fh', status:'aprobada',  prereq:[]},
+  {id:'tec_auto',   name:'Técnicas de Autoaprendizaje',        code:'PG312',  credits:2, sem:1, cat:'fi', status:'aprobada',  prereq:[]},
+  // SEMESTRE 2
+  {id:'calc_int',   name:'Cálculo Integral',                   code:'MT303B', credits:4, sem:2, cat:'fb', status:'cursando',  prereq:['calc_dif']},
+  {id:'mecanica',   name:'Mecánica',                           code:'FS314',  credits:4, sem:2, cat:'fb', status:'cursando',  prereq:['calc_dif']},
+  {id:'prog_comp',  name:'Programación de Computadoras',       code:'SS401',  credits:4, sem:2, cat:'fb', status:'aprobada',  prereq:['alg_prog']},
+  {id:'herr_sw',    name:'Herramientas de Software',           code:'EL436',  credits:2, sem:2, cat:'fp', status:'aprobada',  prereq:['intro_ing']},
+  {id:'hum2',       name:'Humanidades II',                     code:'HM302',  credits:3, sem:2, cat:'fh', status:'aprobada',  prereq:['hum1']},
+  {id:'semillero',  name:'Semillero de Investigación',         code:'EL437',  credits:2, sem:2, cat:'fi', status:'aprobada',  prereq:['tec_auto']},
+  // SEMESTRE 3
+  {id:'calc_multi', name:'Cálculo Multivariable',              code:'MT304B', credits:4, sem:3, cat:'fb', status:'cursando',  prereq:['calc_int']},
+  {id:'electromag', name:'Electromagnetismo',                  code:'FS311',  credits:4, sem:3, cat:'fb', status:'cursando',  prereq:['mecanica']},
+  {id:'circ_dc',    name:'Circuitos en DC',                    code:'EL300',  credits:4, sem:3, cat:'fp', status:'aprobada',  prereq:['alg_lin']},
+  {id:'est_desc',   name:'Est. Descriptiva e Inferencial',     code:'MT307B', credits:2, sem:3, cat:'fb', status:'pendiente', prereq:['calc_int']},
+  {id:'met_inv',    name:'Metodología de la Investigación',    code:'EL438',  credits:2, sem:3, cat:'fi', status:'aprobada',  prereq:['semillero']},
+  // SEMESTRE 4
+  {id:'ec_dif_ord', name:'Ecuaciones Diferenciales Ordinarias',code:'MT305B', credits:3, sem:4, cat:'fb', status:'cursando',  prereq:['calc_multi']},
+  {id:'ondas',      name:'Ondas Electromagnéticas',            code:'FS315E', credits:4, sem:4, cat:'fb', status:'cursando',  prereq:['calc_multi','electromag']},
+  {id:'anal_num',   name:'Análisis Numérico',                  code:'MT309B', credits:3, sem:4, cat:'fb', status:'cursando',  prereq:['prog_comp']},
+  {id:'circ_ac',    name:'Circuitos en AC',                    code:'EL463',  credits:4, sem:4, cat:'fp', status:'cursando',  prereq:['circ_dc']},
+  {id:'fund_elec',  name:'Fundamentos de Electrónica',         code:'EL464',  credits:4, sem:4, cat:'fp', status:'aprobada',  prereq:['circ_dc']},
+  // SEMESTRE 5
+  {id:'fis_mod',    name:'Física Moderna y Óptica',            code:'FS328',  credits:4, sem:5, cat:'fb', status:'pendiente', prereq:['ondas']},
+  {id:'circ_frec',  name:'Circuitos en Dom. de la Frecuencia', code:'EL500',  credits:4, sem:5, cat:'fp', status:'pendiente', prereq:['circ_ac']},
+  {id:'anal_dis',   name:'Análisis y Dis. de Sist. Electrónicos',code:'EL501',credits:4, sem:5, cat:'fp', status:'pendiente', prereq:['fund_elec']},
+  {id:'logica_dig', name:'Lógica Digital',                     code:'EL502',  credits:3, sem:5, cat:'fp', status:'pendiente', prereq:['fund_elec']},
+  {id:'sem_inv',    name:'Seminario de Investigación',         code:'EL439',  credits:2, sem:5, cat:'fi', status:'pendiente', prereq:['met_inv']},
+  // SEMESTRE 6
+  {id:'maquinas',   name:'Máquinas Eléctricas',                code:'EL440',  credits:2, sem:6, cat:'fp', status:'pendiente', prereq:['circ_frec']},
+  {id:'anal_sen',   name:'Análisis de Señales',                code:'EL431',  credits:4, sem:6, cat:'fp', status:'pendiente', prereq:['circ_frec','ec_dif_ord','fis_mod']},
+  {id:'dis_micro',  name:'Diseño de Sist. Microelectrónicos',  code:'EL601',  credits:4, sem:6, cat:'fp', status:'pendiente', prereq:['anal_dis']},
+  {id:'microctrl',  name:'Microcontroladores',                 code:'EL602',  credits:4, sem:6, cat:'fp', status:'pendiente', prereq:['logica_dig']},
+  {id:'ing_eco',    name:'Ingeniería Económica',               code:'AI420',  credits:2, sem:6, cat:'fp', status:'cursando',  prereq:['sem_inv']},
+  // SEMESTRE 7
+  {id:'elec_pot',   name:'Electrónica de Potencia',            code:'EL419',  credits:3, sem:7, cat:'fp', status:'pendiente', prereq:['maquinas']},
+  {id:'ctrl_cont',  name:'Control Continuo',                   code:'EL700',  credits:4, sem:7, cat:'fp', status:'pendiente', prereq:['anal_sen','dis_micro']},
+  {id:'trat_dig',   name:'Tratamiento Digital de Señales',     code:'EL442',  credits:4, sem:7, cat:'fp', status:'pendiente', prereq:['anal_sen']},
+  {id:'lab_dis',    name:'Laboratorio de Diseño Integral',     code:'EL441',  credits:4, sem:7, cat:'fp', status:'pendiente', prereq:['dis_micro']},
+  {id:'sist_emb',   name:'Sistemas Embebidos',                 code:'EL701',  credits:3, sem:7, cat:'fp', status:'pendiente', prereq:['microctrl']},
+  {id:'gerencia',   name:'Gerencia',                           code:'AE118',  credits:2, sem:7, cat:'fp', status:'pendiente', prereq:['ing_eco']},
+  // SEMESTRE 8
+  {id:'prof1',      name:'Profundización I',                   code:'EL444',  credits:3, sem:8, cat:'pr', status:'pendiente', prereq:[]},
+  {id:'sist_com',   name:'Sistema de Comunicación',            code:'EL802',  credits:4, sem:8, cat:'fp', status:'pendiente', prereq:['trat_dig']},
+  {id:'ctrl_disc',  name:'Control Discreto',                   code:'EL803',  credits:4, sem:8, cat:'fp', status:'pendiente', prereq:['trat_dig','ctrl_cont']},
+  {id:'intr_redes', name:'Intr. a las Redes de Teleco.',       code:'EL804',  credits:3, sem:8, cat:'fp', status:'pendiente', prereq:['lab_dis']},
+  {id:'instr_elec', name:'Instrumentación Electrónica',        code:'EL805',  credits:3, sem:8, cat:'fp', status:'pendiente', prereq:['lab_dis','sist_emb']},
+  {id:'form_proy',  name:'Form. de Proyectos de Ingeniería',   code:'FC407',  credits:3, sem:8, cat:'fi', status:'pendiente', prereq:['gerencia']},
+  // SEMESTRE 9
+  {id:'prof2',      name:'Profundización II',                  code:'EL445',  credits:3, sem:9, cat:'pr', status:'pendiente', prereq:['prof1']},
+  {id:'red_trans',  name:'Red, Acceso y Transporte',           code:'EL900',  credits:4, sem:9, cat:'fp', status:'pendiente', prereq:['sist_com']},
+  {id:'med_trans',  name:'Medios de Transmisión',              code:'EL445b', credits:4, sem:9, cat:'fp', status:'pendiente', prereq:['sist_com']},
+  {id:'dis_redes',  name:'Dis. de Redes de Teleco.',           code:'EL901',  credits:3, sem:9, cat:'fp', status:'pendiente', prereq:['intr_redes']},
+  {id:'dis_exp',    name:'Diseño Experimental',                code:'FC403',  credits:2, sem:9, cat:'fi', status:'pendiente', prereq:['form_proy']},
+  {id:'anteproy',   name:'Anteproyecto de Grado',              code:'EL902',  credits:2, sem:9, cat:'fi', status:'pendiente', prereq:['prof1']},
+  // SEMESTRE 10
+  {id:'prof3',      name:'Profundización III',                 code:'EL903',  credits:3, sem:10,cat:'pr', status:'pendiente', prereq:['prof2']},
+  {id:'optativa1',  name:'Optativa 1',                         code:'FO407',  credits:2, sem:10,cat:'pr', status:'pendiente', prereq:[]},
+  {id:'trabajo_g',  name:'Trabajo de Grado',                   code:'EL008',  credits:2, sem:10,cat:'fi', status:'pendiente', prereq:['anteproy']},
+  {id:'optativa2',  name:'Optativa 2',                         code:'—',      credits:2, sem:10,cat:'pr', status:'pendiente', prereq:[]}
+];
 
+const newSubjects = [
+  // SEM 1
+  {id:'calc_dif',    name:'Cálculo Diferencial',         oldName:'MT302B',                     credits:4, sem:1, cat:'basicas',       status:'aprobada',  prereq:[]},
+  {id:'algebra',     name:'Álgebra Lineal',              oldName:'MT301B',                     credits:3, sem:1, cat:'basicas',       status:'aprobada',  prereq:[]},
+  {id:'prog_se1',    name:'Prog. Sistemas Elec. I',      oldName:'Algoritmos y Fund. Prog. · SS407', credits:3, sem:1, cat:'profesional',   status:'aprobada',  prereq:[]},
+  {id:'intro_ing',   name:'Intro Ingeniería Elec.',      oldName:'Introducción a la Ing. · EL100', credits:2, sem:1, cat:'profesional',   status:'aprobada',  prereq:[]},
+  {id:'lecto',       name:'Lecto-Escritura',             oldName:'Posible equiv.: Técnicas de Autoaprendizaje · PG312', credits:4, sem:1, cat:'extension',    status:'verificar', prereq:[]},
+  {id:'tech_eng1',   name:'Tech English I',              oldName:'Posible equiv.: Lengua Extranjera · UPC04/05', credits:2, sem:1, cat:'extension',    status:'verificar', prereq:[]},
+  {id:'catedra',     name:'Cátedra Upecista',            oldName:'UPC01',                      credits:1, sem:1, cat:'extension',    status:'aprobada',  prereq:[]},
+  // SEM 2
+  {id:'calc_int',    name:'Cálculo Integral',            oldName:'MT303B',                     credits:4, sem:2, cat:'basicas',       status:'cursando',  prereq:['calc_dif']},
+  {id:'mecanica',    name:'Mecánica',                    oldName:'FS314',                      credits:4, sem:2, cat:'basicas',       status:'cursando',  prereq:['calc_dif']},
+  {id:'prog_se2',    name:'Prog. Sistemas Elec. II',     oldName:'Programación de Computadoras · SS401', credits:4, sem:2, cat:'profesional',   status:'aprobada',  prereq:['prog_se1']},
+  {id:'circ_dc',     name:'Circuitos en DC',             oldName:'EL300 (reubicado sem II)',   credits:4, sem:2, cat:'profesional',   status:'aprobada',  prereq:['algebra']},
+  {id:'lab_sw',      name:'Lab. Software y Protot.',     oldName:'Equiv.: Herramientas de Software · EL436', credits:2, sem:2, cat:'profesional',   status:'aprobada',  prereq:['intro_ing']},
+  {id:'tech_eng2',   name:'Tech English II',             oldName:'Posible equiv.: Lengua Extranjera · UPC07', credits:2, sem:2, cat:'extension',    status:'verificar', prereq:['tech_eng1']},
+  {id:'act_dep',     name:'Actividad Deportiva',         oldName:'Institucional (nueva)',      credits:1, sem:2, cat:'extension',    status:'verificar', prereq:[]},
+  // SEM 3
+  {id:'calc_multi',  name:'Cálculo Multivariable',       oldName:'MT304B',                     credits:3, sem:3, cat:'basicas',       status:'cursando',  prereq:['calc_int']},
+  {id:'electromag',  name:'Electromagnetismo',           oldName:'FS311',                      credits:3, sem:3, cat:'basicas',       status:'cursando',  prereq:['mecanica']},
+  {id:'logica_dig',  name:'Lógica Digital',              oldName:'EL502 (reubicada al sem III)', credits:4, sem:3, cat:'profesional',   status:'disponible',prereq:['prog_se2']},
+  {id:'circ_ac',     name:'Circuitos en AC',             oldName:'EL463 (reubicada al sem III)', credits:4, sem:3, cat:'profesional',   status:'cursando',  prereq:['circ_dc']},
+  {id:'fund_elec',   name:'Fundamentos de Electrónica',  oldName:'EL464 (reubicada al sem III)', credits:4, sem:3, cat:'profesional',   status:'aprobada',  prereq:['circ_dc']},
+  {id:'act_cult',    name:'Actividad Cultural',          oldName:'Institucional (nueva)',       credits:1, sem:3, cat:'extension',    status:'verificar', prereq:[]},
+  // SEM 4
+  {id:'ec_dif',      name:'Ecuaciones Diferenciales',    oldName:'Ec. Diferenciales Ordinarias · MT305B', credits:3, sem:4, cat:'basicas',       status:'cursando',  prereq:['calc_multi']},
+  {id:'ondas',       name:'Ondas Electromagnéticas',     oldName:'FS315E',                     credits:3, sem:4, cat:'basicas',       status:'cursando',  prereq:['electromag']},
+  {id:'microctrl',   name:'Microcontroladores',          oldName:'EL602 (reubicado sem IV)',   credits:4, sem:4, cat:'profesional',   status:'pendiente', prereq:['logica_dig']},
+  {id:'circ_frec',   name:'Circ. Dominio Frecuencia',    oldName:'EL500 (reubicada sem IV)',   credits:4, sem:4, cat:'profesional',   status:'pendiente', prereq:['circ_ac']},
+  {id:'sist_elec',   name:'Sistemas Electrónicos',       oldName:'Análisis+Diseño Sist. Elec. + Diseño Microelectrónico · EL601+EL601', credits:4, sem:4, cat:'profesional',   status:'disponible',prereq:['fund_elec']},
+  {id:'semillero',   name:'Semillero Investigación',     oldName:'EL439 (reubicado sem IV)',   credits:2, sem:4, cat:'extension',    status:'aprobada',  prereq:[]},
+  // SEM 5
+  {id:'func_esp',    name:'Funciones Especiales',        oldName:'Parte de Ec. Dif. Ordinarias + Física Moderna', credits:3, sem:5, cat:'basicas',       status:'pendiente', prereq:['ec_dif']},
+  {id:'anal_num',    name:'Análisis Numérico',           oldName:'MT309B',                     credits:2, sem:5, cat:'basicas',       status:'cursando',  prereq:['ec_dif']},
+  {id:'anal_sen',    name:'Análisis de Señales',         oldName:'Análisis de Señales · EL431 (reubicada sem V)', credits:4, sem:5, cat:'profesional',   status:'pendiente', prereq:['circ_frec']},
+  {id:'lab_diseno',  name:'Lab. Diseño Integral',        oldName:'Lab. de Diseño Integral · EL441', credits:4, sem:5, cat:'profesional',   status:'pendiente', prereq:['sist_elec']},
+  {id:'met_inv',     name:'Metodología Investigación',   oldName:'EL438 (reubicada sem V)',    credits:2, sem:5, cat:'extension',    status:'aprobada',  prereq:['semillero']},
+  {id:'hum1',        name:'Humanidades I',               oldName:'HM301 (reubicada sem V)',    credits:2, sem:5, cat:'extension',    status:'aprobada',  prereq:[]},
+  {id:'ing_eco',     name:'Ingeniería Económica',        oldName:'AI420 (reubicada sem V)',    credits:2, sem:5, cat:'extension',    status:'cursando',  prereq:[]},
+  // SEM 6
+  {id:'maquinas',    name:'Máquinas Eléctricas',         oldName:'EL440',                      credits:2, sem:6, cat:'profesional',   status:'pendiente', prereq:['circ_frec']},
+  {id:'sist_com',    name:'Sistemas de Comunicaciones',  oldName:'EL802',                      credits:4, sem:6, cat:'profesional',   status:'pendiente', prereq:['anal_sen']},
+  {id:'sist_din',    name:'Sistemas Dinámicos',          oldName:'Análisis Sist. Dinámicos · EL600', credits:4, sem:6, cat:'profesional',   status:'pendiente', prereq:['func_esp']},
+  {id:'trat_dig',    name:'Tratamiento Digital Señales', oldName:'EL442',                      credits:4, sem:6, cat:'profesional',   status:'pendiente', prereq:['anal_sen']},
+  {id:'emprend',     name:'Emprendimiento',              oldName:'Gerencia · AE118 (nombre nuevo)', credits:2, sem:6, cat:'extension',    status:'pendiente', prereq:['ing_eco']},
+  {id:'estadistica', name:'Estadística Desc. e Inf.',    oldName:'EST307B (reubicada sem VI)', credits:2, sem:6, cat:'extension',    status:'pendiente', prereq:['met_inv']},
+  {id:'hum2',        name:'Humanidades II',              oldName:'HM302 (reubicada sem VI)',   credits:2, sem:6, cat:'extension',    status:'aprobada',  prereq:[]},
+  // SEM 7
+  {id:'elec_pot',    name:'Electrónica de Potencia',     oldName:'EL419',                      credits:3, sem:7, cat:'profesional',   status:'pendiente', prereq:['maquinas']},
+  {id:'sist_trans',  name:'Sist. Avanzados Transm. I',   oldName:'Redes Acceso+Medios Transm. fusionados', credits:4, sem:7, cat:'profesional',   status:'pendiente', prereq:['sist_com']},
+  {id:'control',     name:'Control',                     oldName:'Control Continuo+Control Discreto fusionados · EL700', credits:4, sem:7, cat:'profesional',   status:'pendiente', prereq:['sist_din']},
+  {id:'optativa1',   name:'Optativa 1',                  oldName:'Pre-profundización (nueva)',  credits:3, sem:7, cat:'profundizacion',status:'pendiente', prereq:[]},
+  {id:'form_proy',   name:'Formulación Proyectos',       oldName:'Formulación Proy. Ingeniería · FC407 (reubicada sem VII)', credits:2, sem:7, cat:'extension',    status:'pendiente', prereq:['emprend']},
+  {id:'dis_exp',     name:'Diseño Experimental',         oldName:'FC403 (reubicada sem VII)',  credits:2, sem:7, cat:'extension',    status:'pendiente', prereq:['estadistica']},
+  // SEM 8
+  {id:'prof1',       name:'Profundización I',            oldName:'EL444',                      credits:3, sem:8, cat:'profundizacion',status:'pendiente', prereq:[]},
+  {id:'automatiz',   name:'Automatización de Procesos',  oldName:'Instrumentación Electrónica · EL805 (nombre nuevo)', credits:3, sem:8, cat:'profesional',   status:'pendiente', prereq:['control']},
+  {id:'optativa2',   name:'Optativa 2',                  oldName:'Comunicaciones y Telecomunicaciones', credits:2, sem:8, cat:'profundizacion',status:'pendiente', prereq:[]},
+  {id:'optativa3',   name:'Optativa 3',                  oldName:'Administración y Dirección de Empresas', credits:2, sem:8, cat:'profundizacion',status:'pendiente', prereq:[]},
+  // SEM 9
+  {id:'prof2',       name:'Profundización II',           oldName:'EL445',                      credits:2, sem:9, cat:'profundizacion',status:'pendiente', prereq:['prof1']},
+  {id:'optativa4',   name:'Optativa 4',                  oldName:'Ciencias de la Electrónica / Micro', credits:3, sem:9, cat:'profundizacion',status:'pendiente', prereq:[]},
+  {id:'optativa5',   name:'Optativa 5',                  oldName:'Complementarias',            credits:2, sem:9, cat:'profundizacion',status:'pendiente', prereq:[]},
+  {id:'trabajo_grado',name:'Trabajo de Grado',          oldName:'EL008',                      credits:2, sem:9, cat:'extension',    status:'pendiente', prereq:[]}
+];
+
+const oldApp = createPensumController({
+  prefix: 'old',
+  subjects: oldSubjects,
+  semesters: 10,
+  stateStorageKey: 'upc_old_plan_state',
+  avgStorageKey: 'upc_grades_old',
+  catLabel: {
+    fb:'Ciclo Básico de Ingeniería', fp:'Ciclo de Profesionalización',
+    pr:'Ciclo de Profundización', ex:'Extraplan',
+    fh:'Formación Humanística', fi:'Formación Investigativa'
+  },
+  statusOpts: [
+    {val:'aprobada',  label:'Aprobada (ya la pasé)',         dot:'d-a'},
+    {val:'cursando',  label:'Cursando actualmente',          dot:'d-c'},
+    {val:'disponible',label:'Disponible para matricular ya', dot:'d-d'},
+    {val:'verificar', label:'Verificar con Secretaría',      dot:'d-v'},
+    {val:'pendiente', label:'Pendiente',                     dot:'d-p'}
+  ],
+  tagData: {
+    aprobada:  {text:'✓ Aprobada',       cls:'tag-a'},
+    cursando:  {text:'◉ En curso',       cls:'tag-c'},
+    disponible:{text:'★ ¡Disponible ya!',cls:'tag-d'},
+    verificar: {text:'? Verificar',      cls:'tag-v'},
+    pendiente: {text:'',                 cls:''}
+  },
+  useOldNameField: false,
+  openModalOnCardClick: true
+});
+
+const newApp = createPensumController({
+  prefix: 'new',
+  subjects: newSubjects,
+  semesters: 9,
+  stateStorageKey: 'upc_plan_state',
+  avgStorageKey: 'upc_grades_new',
+  catLabel: {
+    basicas:'Ciencias básicas', profesional:'Formación profesional',
+    extension:'Extensión / electivas / investigación', profundizacion:'Profundización / optativas'
+  },
+  statusOpts: [
+    {val:'aprobada',  label:'Aprobada (ya la pasé)',              dot:'dot-aprobada'},
+    {val:'cursando',  label:'Cursando actualmente',               dot:'dot-cursando'},
+    {val:'disponible',label:'Disponible para matricular ya',      dot:'dot-disponible'},
+    {val:'verificar', label:'Verificar con Secretaría',           dot:'dot-verificar'},
+    {val:'pendiente', label:'Pendiente (no cumple prerrequisito)',dot:'dot-pendiente'}
+  ],
+  tagData: {
+    aprobada:  {text:'✓ Aprobada',       cls:'tag-aprobada'},
+    cursando:  {text:'◉ En curso',       cls:'tag-cursando'},
+    disponible:{text:'★ ¡Disponible ya!',cls:'tag-disponible'},
+    verificar: {text:'? Verificar',      cls:'tag-verificar'},
+    pendiente: {text:'',                 cls:''}
+  },
+  useOldNameField: true,
+  openModalOnCardClick: true
+});
+
+let activePlan = null;
+
+function switchPlan(plan){
+  activePlan = plan;
   document.getElementById('home-view').style.display = 'none';
-  document.getElementById('app-view').style.display = 'block';
-
-  document.getElementById('sw-antiguo').className = 'switch-btn' + (key === 'antiguo' ? ' active-old' : '');
-  document.getElementById('sw-nuevo').className   = 'switch-btn' + (key === 'nuevo'   ? ' active-new' : '');
-
-  document.getElementById('plan-title').textContent = plan.title;
-  document.getElementById('plan-subtitle').textContent = plan.subtitle;
-  document.getElementById('info-panel').innerHTML = '<p class="placeholder">Haz clic en una materia para ver sus prerrequisitos (verde), materias que habilita (rojo), registrar su nota o cambiar su estado.</p>';
-
-  renderStats();
-  renderDiagram();
-  if (activeCalcMode) renderCalcPanel();
+  document.getElementById('top-bar').style.display = 'flex';
+  document.getElementById('view-old').classList.toggle('active', plan === 'old');
+  document.getElementById('view-new').classList.toggle('active', plan === 'new');
+  document.getElementById('tab-old').className = 'nav-tab' + (plan === 'old' ? ' active-old' : '');
+  document.getElementById('tab-new').className = 'nav-tab' + (plan === 'new' ? ' active-new' : '');
   window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
 function goHome(){
-  currentPlanKey = null;
-  selectedId = null;
-  document.getElementById('app-view').style.display = 'none';
+  activePlan = null;
+  document.getElementById('top-bar').style.display = 'none';
+  document.getElementById('view-old').classList.remove('active');
+  document.getElementById('view-new').classList.remove('active');
   document.getElementById('home-view').style.display = 'flex';
 }
 
-function resetCurrentPlan(){
-  if (!currentPlanKey) return;
-  const plan = PLANS[currentPlanKey];
-  plan.subjects.forEach(s => {
-    stateMap[currentPlanKey][s.id] = s.status;
-    gradesMap[currentPlanKey][s.id] = '';
-  });
-  try {
-    localStorage.removeItem(plan.storageKey);
-    localStorage.removeItem(plan.gradesKey);
-  } catch(e) {}
-  selectedId = null;
-  renderStats();
-  renderDiagram();
-  if (activeCalcMode) renderCalcPanel();
-  document.getElementById('info-panel').innerHTML = '<p class="placeholder">Estados y notas restablecidos. Haz clic en una materia para inspeccionarla.</p>';
-}
-
-function toggleCalc(mode){
-  if (activeCalcMode === mode) {
-    closeCalc();
-    return;
-  }
-  activeCalcMode = mode;
-  document.getElementById('calc-panel').classList.add('open');
-  renderCalcPanel();
-}
-
-function closeCalc(){
-  activeCalcMode = null;
-  document.getElementById('calc-panel').classList.remove('open');
-}
-
-function renderCalcPanel(){
-  if (!currentPlanKey || !activeCalcMode) return;
-  const m = computeAcademicMetrics(currentPlanKey);
-  const plan = PLANS[currentPlanKey];
-  const titleEl = document.getElementById('calc-title');
-  const bodyEl = document.getElementById('calc-body');
-
-  if (activeCalcMode === 'semestre') {
-    titleEl.textContent = 'Cálculo de Semestre Estimado y Avance por Créditos';
-    let rows = '';
-    for (let s = 1; s <= plan.semesters; s++) {
-      const b = m.semStats[s];
-      const pct = b.totalCr > 0 ? Math.round((b.aprCr / b.totalCr) * 100) : 0;
-      rows += `
-        <tr>
-          <td><strong>Semestre ${s}</strong></td>
-          <td>${b.aprCr} / ${b.totalCr} cr</td>
-          <td>${b.curCr} cr</td>
-          <td>${pct}% aprobado</td>
-        </tr>
-      `;
-    }
-    bodyEl.innerHTML = `
-      <div class="calc-summary-grid">
-        <div class="calc-box">
-          <div class="k">Semestre estimado por créditos</div>
-          <div class="v" style="color:var(--disponible)">Semestre ${m.estimatedSem} de ${plan.semesters}</div>
-        </div>
-        <div class="calc-box">
-          <div class="k">Créditos aprobados / cursando</div>
-          <div class="v" style="color:var(--aprobada)">${m.aprCredits} apr. · ${m.curCredits} en curso</div>
-        </div>
-        <div class="calc-box">
-          <div class="k">Porcentaje de avance global</div>
-          <div class="v">${m.avancePct.toFixed(1)}% (${m.aprCredits}/${m.totalCredits} cr)</div>
-        </div>
-      </div>
-      <div class="grade-table-wrap">
-        <table class="grade-table">
-          <thead>
-            <tr><th>Semestre</th><th>Créditos aprobados</th><th>En curso</th><th>Avance</th></tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </div>
-      <p class="calc-note">El semestre estimado se calcula acumulando los créditos aprobados y en curso frente a la carga de créditos de cada semestre del plan.</p>
-    `;
-  } else if (activeCalcMode === 'promedio') {
-    titleEl.textContent = 'Cálculo de Promedio Ponderado (Escala 0.00 – 5.00)';
-    const relevant = plan.subjects.filter(s => {
-      const st = getStatus(s.id);
-      return st === 'aprobada' || st === 'cursando' || getGrade(s.id) !== '';
-    });
-
-    const listToShow = relevant.length > 0 ? relevant : plan.subjects.slice(0, 10);
-    const tableRows = listToShow.map(s => {
-      const st = getStatus(s.id);
-      const g = getGrade(s.id);
-      const stLabel = TAG_DATA[st]?.text || 'Pendiente';
-      return `
-        <tr>
-          <td><strong>${s.name}</strong><br><span style="font-size:.72rem;color:var(--muted)">Semestre ${s.sem}</span></td>
-          <td>${s.credits}</td>
-          <td><span class="badge-st ${st}">${stLabel}</span></td>
-          <td>
-            <input type="number" step="0.01" min="0" max="5" class="grade-input"
-              value="${g}" placeholder="0.0 - 5.0"
-              onchange="setGrade('${s.id}', this.value)">
-          </td>
-        </tr>
-      `;
-    }).join('');
-
-    bodyEl.innerHTML = `
-      <div class="calc-summary-grid">
-        <div class="calc-box">
-          <div class="k">Promedio ponderado actual</div>
-          <div class="v" style="color:var(--aprobada)">${m.promedio !== null ? m.promedio.toFixed(2) : 'Sin notas'}</div>
-        </div>
-        <div class="calc-box">
-          <div class="k">Créditos con nota registrada</div>
-          <div class="v">${m.gradedCredits} cr (${m.gradedCount} materias)</div>
-        </div>
-        <div class="calc-box">
-          <div class="k">Créditos aprobados del plan</div>
-          <div class="v" style="color:var(--disponible)">${m.aprCredits} / ${m.totalCredits} cr</div>
-        </div>
-      </div>
-      <div class="grade-table-wrap">
-        <table class="grade-table">
-          <thead>
-            <tr><th>Asignatura</th><th>Créditos</th><th>Estado</th><th>Nota (0–5)</th></tr>
-          </thead>
-          <tbody>${tableRows}</tbody>
-        </table>
-      </div>
-      <p class="calc-note">Promedio ponderado = Σ(Nota × Créditos) / Σ(Créditos con nota). También puedes ingresar la nota desde el panel inferior al seleccionar una materia.</p>
-    `;
-  }
-}
-
-function renderStats(){
-  if (!currentPlanKey) return;
-  const m = computeAcademicMetrics(currentPlanKey);
-  const plan = PLANS[currentPlanKey];
-  const el = document.getElementById('stats');
-  el.innerHTML = '';
-
-  const items = [
-    {cls:'a', num:m.aprCount, lbl:'Materias aprobadas'},
-    {cls:'c', num:m.curCount, lbl:'Cursando actualmente'},
-    {cls:'d', num:m.aprCredits + ' / ' + m.totalCredits, lbl:'Créditos aprobados / total'},
-    {cls:'',  num:'Sem. ' + m.estimatedSem + ' / ' + plan.semesters, lbl:'Semestre estimado'},
-    {cls:'p', num:m.promedio !== null ? m.promedio.toFixed(2) : '—', lbl:'Promedio ponderado'}
-  ];
-
-  items.forEach(it => {
-    el.innerHTML += `<div class="stat ${it.cls}"><div class="num">${it.num}</div><div class="lbl">${it.lbl}</div></div>`;
-  });
-}
-
-function renderDiagram(){
-  const plan = PLANS[currentPlanKey];
-  const diag = document.getElementById('diagram');
-  diag.innerHTML = '';
-  document.getElementById('svglines').innerHTML = '';
-
-  for (let sem = 1; sem <= plan.semesters; sem++) {
-    const col = document.createElement('div');
-    col.className = 'column';
-    col.innerHTML = `<div class="col-title">Semestre ${sem}</div>`;
-
-    plan.subjects.filter(s => s.sem === sem).forEach(s => {
-      const st = getStatus(s.id);
-      const tag = TAG_DATA[st];
-      const g = getGrade(s.id);
-      const gradeBadge = g !== '' ? ` · Nota: ${Number(g).toFixed(2)}` : '';
-      const card = document.createElement('div');
-      card.className = `card ${s.cat} ${st}`;
-      card.id = 'card-' + s.id;
-      card.dataset.id = s.id;
-      card.innerHTML = `
-        <div class="card-new-name">${s.name}</div>
-        <div class="card-old-name">${s.sub || ''}</div>
-        <div class="card-credits">${s.credits} crédito${s.credits !== 1 ? 's' : ''}${gradeBadge}</div>
-        ${tag.text ? `<span class="card-tag ${tag.cls}">${tag.text}</span>` : ''}
-      `;
-      card.addEventListener('click', () => onCardClick(s.id));
-      col.appendChild(card);
-    });
-    diag.appendChild(col);
-  }
-  if (selectedId) highlightCard(selectedId);
-}
-
-function getDependents(id){
-  const plan = PLANS[currentPlanKey];
-  return plan.subjects.filter(s => s.prereq.includes(id)).map(s => s.id);
-}
-
-function onCardClick(id){
-  if (selectedId === id) {
-    clearSel();
-    return;
-  }
-  selectedId = id;
-  highlightCard(id);
-  renderInfo(id);
-}
-
-function clearSel(){
-  selectedId = null;
-  document.querySelectorAll('.card').forEach(c => c.classList.remove('selected', 'hl-pre', 'hl-dep'));
-  document.getElementById('svglines').innerHTML = '';
-  document.getElementById('info-panel').innerHTML = '<p class="placeholder">Haz clic en una materia para ver sus prerrequisitos (verde), materias que habilita (rojo), registrar su nota o cambiar su estado.</p>';
-}
-
-function highlightCard(id){
-  const plan = PLANS[currentPlanKey];
-  document.querySelectorAll('.card').forEach(c => c.classList.remove('selected', 'hl-pre', 'hl-dep'));
-  const subj = plan.subjects.find(s => s.id === id);
-  if (!subj) return;
-  document.getElementById('card-' + id)?.classList.add('selected');
-  subj.prereq.forEach(pid => document.getElementById('card-' + pid)?.classList.add('hl-pre'));
-  getDependents(id).forEach(did => document.getElementById('card-' + did)?.classList.add('hl-dep'));
-  drawLines(subj);
-}
-
-function drawLines(subj){
-  const svg = document.getElementById('svglines');
-  const diag = document.getElementById('diagram');
-  svg.innerHTML = '';
-  const dRect = diag.getBoundingClientRect();
-  svg.setAttribute('width', diag.scrollWidth);
-  svg.setAttribute('height', diag.scrollHeight);
-
-  function midOf(id){
-    const el = document.getElementById('card-' + id);
-    if (!el) return null;
-    const r = el.getBoundingClientRect();
-    return {
-      rx: r.right - dRect.left,
-      lx: r.left - dRect.left,
-      cy: (r.top + r.bottom) / 2 - dRect.top
-    };
-  }
-
-  function drawPath(x1, y1, x2, y2, color){
-    const mx = (x1 + x2) / 2;
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', `M${x1} ${y1} C${mx} ${y1},${mx} ${y2},${x2} ${y2}`);
-    path.setAttribute('stroke', color);
-    path.setAttribute('stroke-width', '2');
-    path.setAttribute('fill', 'none');
-    path.setAttribute('opacity', '.8');
-    svg.appendChild(path);
-  }
-
-  const t = midOf(subj.id);
-  if (!t) return;
-  subj.prereq.forEach(pid => {
-    const f = midOf(pid);
-    if (f) drawPath(f.rx, f.cy, t.lx, t.cy, '#4ade80');
-  });
-  getDependents(subj.id).forEach(did => {
-    const f = midOf(did);
-    if (f) drawPath(t.rx, t.cy, f.lx, f.cy, '#f87171');
-  });
-}
-
-function renderInfo(id){
-  const plan = PLANS[currentPlanKey];
-  const subj = plan.subjects.find(s => s.id === id);
-  const st = getStatus(id);
-  const g = getGrade(id);
-
-  const prereqHTML = subj.prereq.map(pid => {
-    const p = plan.subjects.find(x => x.id === pid);
-    return p ? `<span class="info-link" onclick="onCardClick('${pid}')">${p.name}</span>` : '';
-  }).join('') || '<span style="color:var(--muted)">Ninguno</span>';
-
-  const depHTML = getDependents(id).map(did => {
-    const d = plan.subjects.find(x => x.id === did);
-    return d ? `<span class="info-link" onclick="onCardClick('${did}')">${d.name}</span>` : '';
-  }).join('') || '<span style="color:var(--muted)">Ninguna</span>';
-
-  document.getElementById('info-panel').innerHTML = `
-    <h3>${subj.name} &nbsp;<span style="font-size:.82rem;color:var(--muted);font-weight:400">${subj.sub || ''}</span></h3>
-    <div class="info-row">Semestre: <span>${subj.sem}</span> &nbsp;|&nbsp; Créditos: <span>${subj.credits}</span> &nbsp;|&nbsp; Área: <span>${CAT_LABEL[subj.cat]}</span> &nbsp;|&nbsp; Estado: <span style="color:var(--${st})">${STATUS_OPTIONS.find(o => o.val === st)?.label}</span></div>
-    ${subj.note ? `<div class="info-note">${subj.note}</div>` : ''}
-    <div class="info-links">
-      <span style="color:var(--muted);font-size:.76rem">Prerrequisito(s):</span> ${prereqHTML}
-    </div>
-    <div class="info-links">
-      <span style="color:var(--muted);font-size:.76rem">Habilita:</span> ${depHTML}
-    </div>
-    <div class="info-actions">
-      <button type="button" class="btn-edit-status" onclick="openModal('${subj.id}')">Cambiar estado de esta materia</button>
-      <label style="font-size:.78rem;color:var(--muted)">Nota (0–5):
-        <input type="number" step="0.01" min="0" max="5" class="inline-grade" value="${g}" placeholder="0.0 - 5.0" onchange="setGrade('${subj.id}', this.value); renderDiagram();">
-      </label>
-    </div>
-  `;
-}
-
-function openModal(id){
-  const plan = PLANS[currentPlanKey];
-  const subj = plan.subjects.find(s => s.id === id);
-  modalId = id;
-  pendingStatus = getStatus(id);
-  document.getElementById('modal-title').textContent = subj.name;
-  document.getElementById('modal-sub').textContent = subj.sub || '';
-  renderModalOptions();
-  document.getElementById('modal-bg').classList.add('open');
-}
-
-function renderModalOptions(){
-  const container = document.getElementById('modal-options');
-  container.innerHTML = '';
-  STATUS_OPTIONS.forEach(opt => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'modal-btn' + (opt.val === pendingStatus ? ' active' : '');
-    btn.innerHTML = `<span class="dot ${opt.dot}"></span>${opt.label}`;
-    btn.onclick = () => {
-      pendingStatus = opt.val;
-      renderModalOptions();
-    };
-    container.appendChild(btn);
-  });
-}
-
-function closeModal(){
-  document.getElementById('modal-bg').classList.remove('open');
-  pendingStatus = null;
-}
-
-function saveModal(){
-  if (modalId && pendingStatus && currentPlanKey) {
-    stateMap[currentPlanKey][modalId] = pendingStatus;
-    saveCurrentState();
-  }
-  closeModal();
-  renderDiagram();
-  renderStats();
-  if (activeCalcMode) renderCalcPanel();
-  if (selectedId) {
-    highlightCard(selectedId);
-    renderInfo(selectedId);
-  }
-}
-
-document.getElementById('modal-bg').addEventListener('click', e => {
-  if (e.target === document.getElementById('modal-bg')) closeModal();
-});
-
 window.addEventListener('resize', () => {
-  if (currentPlanKey && selectedId) highlightCard(selectedId);
+  if (activePlan === 'old') oldApp.refreshLines();
+  if (activePlan === 'new') newApp.refreshLines();
 });
 
-initStates();
+oldApp.init();
+newApp.init();
 </script>
 </body>
 </html>
