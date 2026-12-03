@@ -35,6 +35,9 @@ Boton para calculo promedio de semestre.
 ----------------------------------------------------------------
 
 Para el calculo de promedio de semestre se debe elegir las materias como cursando automaticamanete las agregara en el calculo como se ve a continuacion. 
+
+----------------------------------------------------------------
+
 <img width="650" height="847" alt="image" src="https://github.com/user-attachments/assets/dd03ba81-7a2b-4894-a830-3e810886dae4" />
 
 
