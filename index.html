@@ -70,150 +70,331 @@
   .plan-view{display:none;}
   .plan-view.active{display:block;}
 
-  /* ── ESTILOS COMPARTIDOS DEL PENSUM Y CALCULADORAS ── */
-  .plan-view header{padding:18px 24px 10px;border-bottom:1px solid var(--border);}
-  .plan-view header h1{font-size:1.3rem;font-weight:700;margin-bottom:2px;}
-  .plan-view header p{color:var(--muted);font-size:.8rem;}
-
-  .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 24px;border-bottom:1px solid var(--border);background:var(--panel);}
-  .legend{display:flex;flex-wrap:wrap;gap:12px;flex:1;}
-  .li{display:flex;align-items:center;gap:5px;font-size:.74rem;color:var(--muted);}
-  .sw{width:12px;height:12px;border-radius:3px;flex-shrink:0;}
-  .sw.fb{background:var(--fb);} .sw.fp{background:var(--fp);} .sw.pr{background:var(--pr);}
-  .sw.ex{background:var(--ex);} .sw.fh{background:var(--fh);} .sw.fi{background:var(--fi);}
-  .sw.basicas{background:var(--basicas);} .sw.profesional{background:var(--profesional);}
-  .sw.extension{background:var(--extension);} .sw.profundizacion{background:var(--profundizacion);}
-  .ps{width:14px;height:14px;border-radius:3px;background:#21262d;flex-shrink:0;}
-  .ps.aprobada{border-left:4px solid var(--aprobada);}
-  .ps.cursando{border-left:4px solid var(--cursando);}
-  .ps.disponible{box-shadow:0 0 0 2px var(--disponible);}
-  .ps.verificar{border:2px dashed var(--verificar);}
-  .ps.pendiente{opacity:.4;}
-
-  .calc-bar{padding:10px 24px 0;display:flex;flex-wrap:wrap;gap:8px;}
-  .calc-open{background:#1c2b3a;border:1px solid var(--disponible);color:var(--disponible);
-    border-radius:8px;padding:8px 16px;cursor:pointer;font-size:.85rem;font-weight:700;}
-  .calc-open:hover{background:#24394d;}
-  .avg-open{background:#1c3a24;border:1px solid var(--aprobada);color:var(--aprobada);
-    border-radius:8px;padding:8px 16px;cursor:pointer;font-size:.85rem;font-weight:700;}
-  .avg-open:hover{background:#25492f;}
-
-  .stats{display:flex;flex-wrap:wrap;gap:10px;padding:12px 24px;}
-  .stat{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:8px 14px;min-width:110px;}
-  .stat .num{font-size:1.3rem;font-weight:700;}
-  .stat .lbl{font-size:.7rem;color:var(--muted);}
-  .stat.a .num{color:var(--aprobada);} .stat.c .num{color:var(--cursando);} .stat.d .num{color:var(--disponible);}
-
-  .outer{overflow-x:auto;padding:16px 24px;position:relative;}
-  .diagram{display:flex;gap:14px;min-width:max-content;position:relative;}
-  .svglines{position:absolute;top:0;left:0;pointer-events:none;overflow:visible;z-index:0;}
-  .column{display:flex;flex-direction:column;gap:8px;width:190px;flex-shrink:0;}
-  .col-title{text-align:center;font-weight:700;color:var(--muted);font-size:.75rem;
-    padding-bottom:6px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px;}
-
-  .card{border-radius:6px;padding:9px 10px;cursor:pointer;border:2px solid transparent;
-    position:relative;transition:transform .12s,box-shadow .12s;z-index:1;user-select:none;}
-  .card:hover{transform:translateY(-2px);}
-  .card.fb{background:var(--fb);} .card.fp{background:var(--fp);} .card.pr{background:var(--pr);}
-  .card.ex{background:var(--ex);} .card.fh{background:var(--fh);} .card.fi{background:var(--fi);}
-  .card.basicas{background:var(--basicas);} .card.profesional{background:var(--profesional);}
-  .card.extension{background:var(--extension);} .card.profundizacion{background:var(--profundizacion);}
-
-  .card-name,.card-new-name{font-weight:700;font-size:.82rem;line-height:1.25;margin-bottom:3px;}
-  .card-code{font-size:.68rem;color:rgba(255,255,255,.45);margin-bottom:3px;}
-  .card-old-name{font-size:.68rem;color:rgba(255,255,255,.45);font-style:italic;margin-bottom:4px;min-height:12px;}
-  .card-credits{font-size:.7rem;color:rgba(255,255,255,.5);}
-
-  .card.aprobada{border-left:5px solid var(--aprobada);}
-  .card.cursando{border-left:5px solid var(--cursando);}
-  .card.disponible{border-left:5px solid var(--disponible);
-    box-shadow:0 0 0 2px var(--disponible),0 0 14px rgba(34,211,238,.5);animation:pulse 2.4s infinite;}
-  .card.verificar{border:2px dashed var(--verificar);}
-  .card.pendiente{opacity:.45;}
-  .card.selected{outline:3px solid #fff;}
-  .card.hl-pre{outline:2px solid var(--aprobada);}
-  .card.hl-dep{outline:2px solid #f87171;}
-
-  @keyframes pulse{
-    0%,100%{box-shadow:0 0 0 2px var(--disponible),0 0 8px rgba(34,211,238,.35);}
-    50%{box-shadow:0 0 0 2px var(--disponible),0 0 22px rgba(34,211,238,.9);}
-  }
-  .card-tag{display:inline-block;margin-top:5px;font-size:.6rem;padding:2px 6px;
-    border-radius:4px;font-weight:700;letter-spacing:.02em;}
-  .tag-a,.tag-aprobada{background:rgba(74,222,128,.15);color:var(--aprobada);border:1px solid var(--aprobada);}
-  .tag-c,.tag-cursando{background:rgba(251,191,36,.15);color:var(--cursando);border:1px solid var(--cursando);}
-  .tag-d,.tag-disponible{background:rgba(34,211,238,.15);color:var(--disponible);border:1px solid var(--disponible);}
-  .tag-v,.tag-verificar{background:rgba(245,158,11,.15);color:var(--verificar);border:1px dashed var(--verificar);}
-
-  .info-panel{background:var(--panel);border-top:1px solid var(--border);
-    padding:14px 24px;font-size:.85rem;min-height:85px;}
-  .info-panel h3{margin-bottom:8px;font-size:1rem;}
-  .irow,.info-row{margin:4px 0;color:var(--muted);}
-  .irow span,.info-row span{color:var(--text);}
-  .ilinks,.info-links{margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;}
-  .ilink,.info-link{background:#21262d;border:1px solid var(--border);border-radius:5px;
-    padding:3px 10px;font-size:.75rem;cursor:pointer;transition:background .1s;}
-  .ilink:hover,.info-link:hover{background:#30363d;}
-  .placeholder{color:var(--muted);}
-
-  .modal-bg,.calc-bg,.avg-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:200;align-items:center;justify-content:center;padding:12px;}
-  .modal-bg.open,.calc-bg.open,.avg-bg.open{display:flex;}
-  .modal-box{background:var(--panel);border:1px solid var(--border);border-radius:12px;
-    padding:24px;min-width:300px;max-width:420px;width:92%;}
-  .modal-box h2{font-size:1rem;margin-bottom:3px;}
-  .modal-sub{font-size:.78rem;color:var(--muted);margin-bottom:14px;font-style:italic;}
-  .mlabel{font-size:.78rem;color:var(--muted);margin-bottom:5px;display:block;}
-  .moptions{display:flex;flex-direction:column;gap:7px;}
-  .mbtn{background:#21262d;border:2px solid var(--border);border-radius:7px;
-    padding:8px 12px;cursor:pointer;text-align:left;font-size:.83rem;color:var(--text);
-    transition:border-color .12s,background .12s;display:flex;align-items:center;gap:10px;}
-  .mbtn:hover{background:#30363d;}
-  .mbtn.active{background:#1c2b1c;border-color:var(--aprobada);}
-  .mdot{width:12px;height:12px;border-radius:50%;flex-shrink:0;}
-  .d-a,.dot-aprobada{background:var(--aprobada);}
-  .d-c,.dot-cursando{background:var(--cursando);}
-  .d-d,.dot-disponible{background:var(--disponible);}
-  .d-v,.dot-verificar{background:var(--verificar);}
-  .d-p,.dot-pendiente{background:var(--pendiente);}
-  .mactions{display:flex;gap:8px;margin-top:14px;}
-  .mbtn-cancel{flex:1;background:#21262d;border:1px solid var(--border);border-radius:6px;
-    padding:7px 0;cursor:pointer;color:var(--muted);font-size:.82rem;}
-  .mbtn-cancel:hover{background:#30363d;}
-  .mbtn-save{flex:2;background:#1f3d23;border:1px solid var(--aprobada);border-radius:6px;
-    padding:7px 0;cursor:pointer;color:var(--aprobada);font-weight:700;font-size:.82rem;}
-  .mbtn-save:hover{background:#2a5230;}
-
-  .calc-box,.avg-box{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:22px;
-    width:100%;max-width:520px;max-height:92vh;overflow-y:auto;}
-  .calc-box h2,.avg-box h2{font-size:1.05rem;margin-bottom:4px;}
-  .calc-sub{font-size:.78rem;color:var(--muted);margin-bottom:14px;}
-  .calc-label{font-size:.75rem;color:var(--muted);display:block;margin:10px 0 4px;}
-  .calc-box select,.calc-box input,.avg-box select,.avg-box input{background:#0d1117;border:1px solid var(--border);color:var(--text);
-    border-radius:6px;padding:7px 9px;font-size:.85rem;width:100%;}
-  .calc-box input:focus,.calc-box select:focus{outline:2px solid var(--disponible);border-color:transparent;}
-  .avg-box input:focus,.avg-box select:focus{outline:2px solid var(--aprobada);border-color:transparent;}
-  .calc-row{display:grid;grid-template-columns:1.6fr 1fr 1fr 30px;gap:6px;margin-bottom:6px;align-items:center;}
-  .calc-head{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:12px;}
-  .calc-del{background:#21262d;border:1px solid var(--border);color:var(--muted);border-radius:6px;cursor:pointer;height:32px;}
-  .calc-del:hover{color:#f87171;border-color:#f87171;}
-  .calc-small-btn{background:#21262d;border:1px solid var(--border);color:var(--text);border-radius:6px;
-    padding:6px 12px;cursor:pointer;font-size:.78rem;margin-top:4px;}
-  .calc-small-btn:hover{background:#30363d;}
-  .calc-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-  .calc-result,.avg-result{margin-top:16px;border-radius:8px;padding:14px;font-size:.88rem;line-height:1.5;background:#0d1117;border:1px solid var(--border);}
-  .calc-result .big,.avg-result .big{font-size:1.95rem;font-weight:800;margin:2px 0 4px;}
-  .calc-result.ok,.avg-result.ok{border-color:var(--aprobada);} .calc-result.ok .big,.avg-result.ok .big{color:var(--aprobada);}
-  .calc-result.need,.avg-result.mid{border-color:var(--cursando);} .calc-result.need .big,.avg-result.mid .big{color:var(--cursando);}
-  .calc-result.bad,.avg-result.bad{border-color:#f87171;} .calc-result.bad .big,.avg-result.bad .big{color:#f87171;}
-  .calc-result .detail,.avg-result .detail{color:var(--muted);font-size:.78rem;margin-top:6px;}
-  .calc-close,.avg-close{width:100%;margin-top:14px;background:#21262d;border:1px solid var(--border);color:var(--muted);
-    border-radius:6px;padding:8px;cursor:pointer;font-size:.82rem;}
-  .calc-close:hover,.avg-close:hover{background:#30363d;}
-  .avg-row{display:grid;grid-template-columns:1fr 60px 80px 30px;gap:6px;margin-bottom:6px;align-items:center;font-size:.83rem;}
-  .avg-row .avg-cr{color:var(--muted);text-align:center;font-size:.78rem;}
-  .avg-head{display:grid;grid-template-columns:1fr 60px 80px 30px;gap:6px;font-size:.68rem;color:var(--muted);
-    text-transform:uppercase;letter-spacing:.05em;margin:12px 0 6px;}
-  .avg-head span:nth-child(2){text-align:center;}
+#view-old header{padding:18px 24px 10px;border-bottom:1px solid var(--border);}
+#view-old header h1{font-size:1.3rem;font-weight:700;margin-bottom:2px;}
+#view-old header p{color:var(--muted);font-size:.8rem;}
+#view-old #old-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 24px;border-bottom:1px solid var(--border);background:var(--panel);}
+#view-old .legend{display:flex;flex-wrap:wrap;gap:12px;flex:1;}
+#view-old .li{display:flex;align-items:center;gap:5px;font-size:.74rem;color:var(--muted);}
+#view-old .sw{width:12px;height:12px;border-radius:3px;flex-shrink:0;}
+#view-old .sw.fb{background:var(--fb);}
+#view-old .sw.fp{background:var(--fp);}
+#view-old .sw.pr{background:var(--pr);}
+#view-old .sw.ex{background:var(--ex);}
+#view-old .sw.fh{background:var(--fh);}
+#view-old .sw.fi{background:var(--fi);}
+#view-old .ps{width:14px;height:14px;border-radius:3px;background:#21262d;flex-shrink:0;}
+#view-old .ps.aprobada{border-left:4px solid var(--aprobada);}
+#view-old .ps.cursando{border-left:4px solid var(--cursando);}
+#view-old .ps.disponible{box-shadow:0 0 0 2px var(--disponible);}
+#view-old .ps.verificar{border:2px dashed var(--verificar);}
+#view-old .ps.pendiente{opacity:.4;}
+#view-old #old-stats{display:flex;flex-wrap:wrap;gap:10px;padding:12px 24px;}
+#view-old .stat{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:8px 14px;min-width:110px;}
+#view-old .stat .num{font-size:1.3rem;font-weight:700;}
+#view-old .stat .lbl{font-size:.7rem;color:var(--muted);}
+#view-old .stat.a .num{color:var(--aprobada);}
+#view-old .stat.c .num{color:var(--cursando);}
+#view-old .stat.d .num{color:var(--disponible);}
+#view-old #old-outer{overflow-x:auto;padding:16px 24px;position:relative;}
+#view-old #old-diagram{display:flex;gap:14px;min-width:max-content;position:relative;}
+#view-old svg#old-svglines{position:absolute;top:0;left:0;pointer-events:none;overflow:visible;z-index:0;}
+#view-old .column{display:flex;flex-direction:column;gap:8px;width:185px;flex-shrink:0;}
+#view-old .col-title{text-align:center;font-weight:700;color:var(--muted);font-size:.75rem;
+  padding-bottom:6px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px;}
+#view-old .card{border-radius:6px;padding:9px 10px;cursor:pointer;border:2px solid transparent;
+  position:relative;transition:transform .12s,box-shadow .12s;z-index:1;user-select:none;}
+#view-old .card:hover{transform:translateY(-2px);}
+#view-old .card.fb{background:var(--fb);}
+#view-old .card.fp{background:var(--fp);}
+#view-old .card.pr{background:var(--pr);}
+#view-old .card.ex{background:var(--ex);}
+#view-old .card.fh{background:var(--fh);}
+#view-old .card.fi{background:var(--fi);}
+#view-old .card-name{font-weight:700;font-size:.82rem;line-height:1.25;margin-bottom:3px;}
+#view-old .card-code{font-size:.68rem;color:rgba(255,255,255,.45);margin-bottom:3px;}
+#view-old .card-credits{font-size:.7rem;color:rgba(255,255,255,.5);}
+#view-old .card.aprobada{border-left:5px solid var(--aprobada);}
+#view-old .card.cursando{border-left:5px solid var(--cursando);}
+#view-old .card.disponible{border-left:5px solid var(--disponible);
+  box-shadow:0 0 0 2px var(--disponible),0 0 14px rgba(34,211,238,.5);animation:pulse 2.4s infinite;}
+#view-old .card.verificar{border:2px dashed var(--verificar);}
+#view-old .card.pendiente{opacity:.45;}
+#view-old .card.selected{outline:3px solid #fff;}
+#view-old .card.hl-pre{outline:2px solid var(--aprobada);}
+#view-old .card.hl-dep{outline:2px solid #f87171;}
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 0 2px var(--disponible),0 0 8px rgba(34,211,238,.35);}
+  50%{box-shadow:0 0 0 2px var(--disponible),0 0 22px rgba(34,211,238,.9);}
+}
+#view-old .card-tag{display:inline-block;margin-top:5px;font-size:.6rem;padding:2px 6px;
+  border-radius:4px;font-weight:700;letter-spacing:.02em;}
+#view-old .tag-a{background:rgba(74,222,128,.15);color:var(--aprobada);border:1px solid var(--aprobada);}
+#view-old .tag-c{background:rgba(251,191,36,.15);color:var(--cursando);border:1px solid var(--cursando);}
+#view-old .tag-d{background:rgba(34,211,238,.15);color:var(--disponible);border:1px solid var(--disponible);}
+#view-old .tag-v{background:rgba(245,158,11,.15);color:var(--verificar);border:1px dashed var(--verificar);}
+#view-old #old-info{background:var(--panel);border-top:1px solid var(--border);
+  padding:14px 24px;font-size:.85rem;min-height:80px;}
+#view-old #old-info h3{margin-bottom:8px;font-size:1rem;}
+#view-old .irow{margin:4px 0;color:var(--muted);}
+#view-old .irow span{color:var(--text);}
+#view-old .ilinks{margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;}
+#view-old .ilink{background:#21262d;border:1px solid var(--border);border-radius:5px;
+  padding:3px 10px;font-size:.75rem;cursor:pointer;transition:background .1s;}
+#view-old .ilink:hover{background:#30363d;}
+#view-old .placeholder{color:var(--muted);}
+#view-old #old-modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;align-items:center;justify-content:center;}
+#view-old #old-modal-bg.open{display:flex;}
+#view-old #old-modal-box{background:var(--panel);border:1px solid var(--border);border-radius:12px;
+  padding:24px;min-width:300px;max-width:400px;width:90%;}
+#view-old #old-modal-box h2{font-size:1rem;margin-bottom:3px;}
+#view-old #old-modal-box .msub{font-size:.78rem;color:var(--muted);margin-bottom:14px;}
+#view-old .mlabel{font-size:.78rem;color:var(--muted);margin-bottom:5px;display:block;}
+#view-old .moptions{display:flex;flex-direction:column;gap:7px;}
+#view-old .mbtn{background:#21262d;border:2px solid var(--border);border-radius:7px;
+  padding:8px 12px;cursor:pointer;text-align:left;font-size:.83rem;color:var(--text);
+  transition:border-color .12s,background .12s;display:flex;align-items:center;gap:10px;}
+#view-old .mbtn:hover{background:#30363d;}
+#view-old .mbtn.active{background:#1c2b1c;border-color:var(--aprobada);}
+#view-old .mdot{width:12px;height:12px;border-radius:50%;flex-shrink:0;}
+#view-old .d-a{background:var(--aprobada);}
+#view-old .d-c{background:var(--cursando);}
+#view-old .d-d{background:var(--disponible);}
+#view-old .d-v{background:var(--verificar);}
+#view-old .d-p{background:var(--pendiente);}
+#view-old .mactions{display:flex;gap:8px;margin-top:14px;}
+#view-old .mbtn-cancel{flex:1;background:#21262d;border:1px solid var(--border);border-radius:6px;
+  padding:7px 0;cursor:pointer;color:var(--muted);font-size:.82rem;}
+#view-old .mbtn-cancel:hover{background:#30363d;}
+#view-old .mbtn-save{flex:2;background:#1f3d23;border:1px solid var(--aprobada);border-radius:6px;
+  padding:7px 0;cursor:pointer;color:var(--aprobada);font-weight:700;font-size:.82rem;}
+#view-old .mbtn-save:hover{background:#2a5230;}
+#view-old #old-calc-bar{padding:10px 24px 0;}
+#view-old #old-calc-open{background:#1c2b3a;border:1px solid var(--disponible);color:var(--disponible);
+  border-radius:8px;padding:8px 16px;cursor:pointer;font-size:.85rem;font-weight:700;}
+#view-old #old-calc-open:hover{background:#24394d;}
+#view-old #old-calc-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:200;align-items:center;justify-content:center;padding:12px;}
+#view-old #old-calc-bg.open{display:flex;}
+#view-old #old-calc-box{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:22px;
+  width:100%;max-width:520px;max-height:92vh;overflow-y:auto;}
+#view-old #old-calc-box h2{font-size:1.05rem;margin-bottom:4px;}
+#view-old #old-calc-box .calc-sub{font-size:.78rem;color:var(--muted);margin-bottom:14px;}
+#view-old .calc-label{font-size:.75rem;color:var(--muted);display:block;margin:10px 0 4px;}
+#view-old #old-calc-box select, #view-old #old-calc-box input{background:#0d1117;border:1px solid var(--border);color:var(--text);
+  border-radius:6px;padding:7px 9px;font-size:.85rem;width:100%;}
+#view-old #old-calc-box input:focus, #view-old #old-calc-box select:focus{outline:2px solid var(--disponible);border-color:transparent;}
+#view-old .calc-row{display:grid;grid-template-columns:1.6fr 1fr 1fr 30px;gap:6px;margin-bottom:6px;align-items:center;}
+#view-old .calc-head{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:12px;}
+#view-old .calc-del{background:#21262d;border:1px solid var(--border);color:var(--muted);border-radius:6px;cursor:pointer;height:32px;}
+#view-old .calc-del:hover{color:#f87171;border-color:#f87171;}
+#view-old .calc-small-btn{background:#21262d;border:1px solid var(--border);color:var(--text);border-radius:6px;
+  padding:6px 12px;cursor:pointer;font-size:.78rem;margin-top:4px;}
+#view-old .calc-small-btn:hover{background:#30363d;}
+#view-old .calc-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+#view-old #old-calc-result{margin-top:16px;border-radius:8px;padding:14px;font-size:.88rem;line-height:1.5;background:#0d1117;border:1px solid var(--border);}
+#view-old #old-calc-result .big{font-size:1.9rem;font-weight:800;margin:2px 0 4px;}
+#view-old #old-calc-result.ok{border-color:var(--aprobada);}
+#view-old #old-calc-result.ok .big{color:var(--aprobada);}
+#view-old #old-calc-result.need{border-color:var(--cursando);}
+#view-old #old-calc-result.need .big{color:var(--cursando);}
+#view-old #old-calc-result.bad{border-color:#f87171;}
+#view-old #old-calc-result.bad .big{color:#f87171;}
+#view-old #old-calc-result .detail{color:var(--muted);font-size:.78rem;margin-top:6px;}
+#view-old #old-calc-close{width:100%;margin-top:14px;background:#21262d;border:1px solid var(--border);color:var(--muted);
+  border-radius:6px;padding:8px;cursor:pointer;font-size:.82rem;}
+#view-old #old-calc-close:hover{background:#30363d;}
+#view-old #old-avg-open{background:#1c3a24;border:1px solid var(--aprobada);color:var(--aprobada);margin-left:8px;
+  border-radius:8px;padding:8px 16px;cursor:pointer;font-size:.85rem;font-weight:700;}
+#view-old #old-avg-open:hover{background:#25492f;}
+#view-old #old-avg-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:200;align-items:center;justify-content:center;padding:12px;}
+#view-old #old-avg-bg.open{display:flex;}
+#view-old #old-avg-box{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:22px;
+  width:100%;max-width:520px;max-height:92vh;overflow-y:auto;}
+#view-old #old-avg-box h2{font-size:1.05rem;margin-bottom:4px;}
+#view-old #old-avg-box .calc-sub{font-size:.78rem;color:var(--muted);margin-bottom:14px;}
+#view-old #old-avg-box select, #view-old #old-avg-box input{background:#0d1117;border:1px solid var(--border);color:var(--text);
+  border-radius:6px;padding:7px 9px;font-size:.85rem;width:100%;}
+#view-old #old-avg-box input:focus, #view-old #old-avg-box select:focus{outline:2px solid var(--aprobada);border-color:transparent;}
+#view-old .avg-row{display:grid;grid-template-columns:1fr 60px 80px 30px;gap:6px;margin-bottom:6px;align-items:center;font-size:.83rem;}
+#view-old .avg-row .avg-cr{color:var(--muted);text-align:center;font-size:.78rem;}
+#view-old .avg-head{display:grid;grid-template-columns:1fr 60px 80px 30px;gap:6px;font-size:.68rem;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.05em;margin:12px 0 6px;}
+#view-old .avg-head span:nth-child(2){text-align:center;}
+#view-old #old-avg-result{margin-top:16px;border-radius:8px;padding:14px;font-size:.88rem;line-height:1.5;background:#0d1117;border:1px solid var(--border);}
+#view-old #old-avg-result .big{font-size:2.1rem;font-weight:800;margin:2px 0 4px;}
+#view-old #old-avg-result.ok{border-color:var(--aprobada);}
+#view-old #old-avg-result.ok .big{color:var(--aprobada);}
+#view-old #old-avg-result.mid{border-color:var(--cursando);}
+#view-old #old-avg-result.mid .big{color:var(--cursando);}
+#view-old #old-avg-result.bad{border-color:#f87171;}
+#view-old #old-avg-result.bad .big{color:#f87171;}
+#view-old #old-avg-result .detail{color:var(--muted);font-size:.78rem;margin-top:6px;}
+#view-old #old-avg-close{width:100%;margin-top:14px;background:#21262d;border:1px solid var(--border);color:var(--muted);
+  border-radius:6px;padding:8px;cursor:pointer;font-size:.82rem;}
+#view-old #old-avg-close:hover{background:#30363d;}
+#view-new header{padding:18px 24px 10px; border-bottom:1px solid var(--border);}
+#view-new header h1{font-size:1.3rem; font-weight:700; margin-bottom:2px;}
+#view-new header p{color:var(--muted); font-size:.8rem;}
+#view-new #new-toolbar{display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+  padding:10px 24px; border-bottom:1px solid var(--border); background:var(--panel);}
+#view-new #new-toolbar .legend{display:flex; flex-wrap:wrap; gap:12px; flex:1;}
+#view-new .legend-item{display:flex; align-items:center; gap:5px; font-size:.75rem; color:var(--muted);}
+#view-new .swatch{width:12px; height:12px; border-radius:3px; flex-shrink:0;}
+#view-new .swatch.basicas{background:var(--basicas);}
+#view-new .swatch.profesional{background:var(--profesional);}
+#view-new .swatch.extension{background:var(--extension);}
+#view-new .swatch.profundizacion{background:var(--profundizacion);}
+#view-new .pill-sw{width:14px; height:14px; border-radius:3px; background:#21262d; flex-shrink:0;}
+#view-new .pill-sw.aprobada{border-left:4px solid var(--aprobada);}
+#view-new .pill-sw.cursando{border-left:4px solid var(--cursando);}
+#view-new .pill-sw.disponible{box-shadow:0 0 0 2px var(--disponible);}
+#view-new .pill-sw.verificar{border:2px dashed var(--verificar);}
+#view-new .pill-sw.pendiente{opacity:.4;}
+#view-new #new-stats{display:flex; flex-wrap:wrap; gap:10px; padding:12px 24px;}
+#view-new .stat{background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:8px 14px; min-width:110px;}
+#view-new .stat .num{font-size:1.3rem; font-weight:700;}
+#view-new .stat .lbl{font-size:.7rem; color:var(--muted);}
+#view-new .stat.a .num{color:var(--aprobada);}
+#view-new .stat.c .num{color:var(--cursando);}
+#view-new .stat.d .num{color:var(--disponible);}
+#view-new #new-outer{overflow-x:auto; padding:16px 24px; position:relative;}
+#view-new #new-diagram{display:flex; gap:14px; min-width:max-content; position:relative;}
+#view-new .column{display:flex; flex-direction:column; gap:8px; width:190px; flex-shrink:0;}
+#view-new .col-title{text-align:center; font-weight:700; color:var(--muted); font-size:.75rem;
+  padding-bottom:6px; border-bottom:1px solid var(--border); text-transform:uppercase; letter-spacing:.06em; margin-bottom:2px;}
+#view-new svg#new-svglines{position:absolute; top:0; left:0; pointer-events:none; overflow:visible; z-index:0;}
+#view-new .card{border-radius:6px; padding:9px 10px; cursor:pointer; border:2px solid transparent;
+  position:relative; transition:transform .12s, box-shadow .12s; z-index:1;
+  user-select:none;}
+#view-new .card:hover{transform:translateY(-2px);}
+#view-new .card.basicas{background:var(--basicas);}
+#view-new .card.profesional{background:var(--profesional);}
+#view-new .card.extension{background:var(--extension);}
+#view-new .card.profundizacion{background:var(--profundizacion);}
+#view-new .card-new-name{font-weight:700; font-size:.82rem; line-height:1.25; margin-bottom:2px;}
+#view-new .card-old-name{font-size:.68rem; color:rgba(255,255,255,.45); font-style:italic; margin-bottom:4px; min-height:12px;}
+#view-new .card-credits{font-size:.7rem; color:rgba(255,255,255,.5);}
+#view-new .card.aprobada{border-left:5px solid var(--aprobada);}
+#view-new .card.cursando{border-left:5px solid var(--cursando);}
+#view-new .card.disponible{border-left:5px solid var(--disponible);
+  box-shadow:0 0 0 2px var(--disponible),0 0 14px rgba(34,211,238,.5);
+  animation:pulse 2.4s infinite;}
+#view-new .card.verificar{border:2px dashed var(--verificar);}
+#view-new .card.pendiente{opacity:.45;}
+#view-new .card.selected{outline:3px solid #fff;}
+#view-new .card.hl-pre{outline:2px solid var(--aprobada);}
+#view-new .card.hl-dep{outline:2px solid #f87171;}
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 0 2px var(--disponible),0 0 8px rgba(34,211,238,.35);}
+  50%{box-shadow:0 0 0 2px var(--disponible),0 0 22px rgba(34,211,238,.9);}
+}
+#view-new .card-tag{display:inline-block; margin-top:5px; font-size:.6rem; padding:2px 6px;
+  border-radius:4px; font-weight:700; letter-spacing:.02em;}
+#view-new .tag-aprobada{background:rgba(74,222,128,.15); color:var(--aprobada); border:1px solid var(--aprobada);}
+#view-new .tag-cursando{background:rgba(251,191,36,.15); color:var(--cursando); border:1px solid var(--cursando);}
+#view-new .tag-disponible{background:rgba(34,211,238,.15); color:var(--disponible); border:1px solid var(--disponible);}
+#view-new .tag-verificar{background:rgba(245,158,11,.15); color:var(--verificar); border:1px dashed var(--verificar);}
+#view-new #new-info{background:var(--panel); border-top:1px solid var(--border);
+  padding:14px 24px; font-size:.85rem; min-height:90px;}
+#view-new #new-info h3{margin-bottom:8px; font-size:1rem;}
+#view-new .info-row{margin:4px 0; color:var(--muted);}
+#view-new .info-row span{color:var(--text);}
+#view-new .info-links{margin-top:6px; display:flex; flex-wrap:wrap; gap:8px;}
+#view-new .info-link{background:#21262d; border:1px solid var(--border); border-radius:5px;
+  padding:3px 10px; font-size:.75rem; cursor:pointer;
+  transition:background .1s;}
+#view-new .info-link:hover{background:#30363d;}
+#view-new .placeholder{color:var(--muted);}
+#view-new #new-modal-bg{display:none; position:fixed; inset:0; background:rgba(0,0,0,.7);
+  z-index:100; align-items:center; justify-content:center;}
+#view-new #new-modal-bg.open{display:flex;}
+#view-new #new-modal-box{background:var(--panel); border:1px solid var(--border); border-radius:12px;
+  padding:24px; min-width:320px; max-width:420px; width:90%;}
+#view-new #new-modal-box h2{font-size:1rem; margin-bottom:4px;}
+#view-new #new-modal-box .modal-sub{font-size:.8rem; color:var(--muted); margin-bottom:16px; font-style:italic;}
+#view-new .modal-label{font-size:.8rem; color:var(--muted); margin-bottom:5px; display:block;}
+#view-new .modal-options{display:flex; flex-direction:column; gap:8px;}
+#view-new .modal-btn{background:#21262d; border:2px solid var(--border); border-radius:7px;
+  padding:9px 14px; cursor:pointer; text-align:left; font-size:.85rem; color:var(--text);
+  transition:border-color .12s, background .12s; display:flex; align-items:center; gap:10px;}
+#view-new .modal-btn:hover{background:#30363d;}
+#view-new .modal-btn.active{background:#1c2b1c; border-color:var(--aprobada);}
+#view-new .modal-btn .dot{width:12px; height:12px; border-radius:50%; flex-shrink:0;}
+#view-new .dot-aprobada{background:var(--aprobada);}
+#view-new .dot-cursando{background:var(--cursando);}
+#view-new .dot-disponible{background:var(--disponible);}
+#view-new .dot-verificar{background:var(--verificar);}
+#view-new .dot-pendiente{background:var(--pendiente);}
+#view-new .modal-actions{display:flex; gap:8px; margin-top:16px;}
+#view-new .btn-cancel{flex:1; background:#21262d; border:1px solid var(--border); border-radius:6px;
+  padding:7px 0; cursor:pointer; color:var(--muted); font-size:.82rem;}
+#view-new .btn-cancel:hover{background:#30363d;}
+#view-new .btn-save{flex:2; background:#1f3d23; border:1px solid var(--aprobada); border-radius:6px;
+  padding:7px 0; cursor:pointer; color:var(--aprobada); font-weight:700; font-size:.82rem;}
+#view-new .btn-save:hover{background:#2a5230;}
+#view-new #new-calc-bar{padding:10px 24px 0;}
+#view-new #new-calc-open{background:#1c2b3a;border:1px solid var(--disponible);color:var(--disponible);
+  border-radius:8px;padding:8px 16px;cursor:pointer;font-size:.85rem;font-weight:700;}
+#view-new #new-calc-open:hover{background:#24394d;}
+#view-new #new-calc-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:200;align-items:center;justify-content:center;padding:12px;}
+#view-new #new-calc-bg.open{display:flex;}
+#view-new #new-calc-box{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:22px;
+  width:100%;max-width:520px;max-height:92vh;overflow-y:auto;}
+#view-new #new-calc-box h2{font-size:1.05rem;margin-bottom:4px;}
+#view-new #new-calc-box .calc-sub{font-size:.78rem;color:var(--muted);margin-bottom:14px;}
+#view-new .calc-label{font-size:.75rem;color:var(--muted);display:block;margin:10px 0 4px;}
+#view-new #new-calc-box select, #view-new #new-calc-box input{background:#0d1117;border:1px solid var(--border);color:var(--text);
+  border-radius:6px;padding:7px 9px;font-size:.85rem;width:100%;}
+#view-new #new-calc-box input:focus, #view-new #new-calc-box select:focus{outline:2px solid var(--disponible);border-color:transparent;}
+#view-new .calc-row{display:grid;grid-template-columns:1.6fr 1fr 1fr 30px;gap:6px;margin-bottom:6px;align-items:center;}
+#view-new .calc-head{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:12px;}
+#view-new .calc-del{background:#21262d;border:1px solid var(--border);color:var(--muted);border-radius:6px;cursor:pointer;height:32px;}
+#view-new .calc-del:hover{color:#f87171;border-color:#f87171;}
+#view-new .calc-small-btn{background:#21262d;border:1px solid var(--border);color:var(--text);border-radius:6px;
+  padding:6px 12px;cursor:pointer;font-size:.78rem;margin-top:4px;}
+#view-new .calc-small-btn:hover{background:#30363d;}
+#view-new .calc-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+#view-new #new-calc-result{margin-top:16px;border-radius:8px;padding:14px;font-size:.88rem;line-height:1.5;background:#0d1117;border:1px solid var(--border);}
+#view-new #new-calc-result .big{font-size:1.9rem;font-weight:800;margin:2px 0 4px;}
+#view-new #new-calc-result.ok{border-color:var(--aprobada);}
+#view-new #new-calc-result.ok .big{color:var(--aprobada);}
+#view-new #new-calc-result.need{border-color:var(--cursando);}
+#view-new #new-calc-result.need .big{color:var(--cursando);}
+#view-new #new-calc-result.bad{border-color:#f87171;}
+#view-new #new-calc-result.bad .big{color:#f87171;}
+#view-new #new-calc-result .detail{color:var(--muted);font-size:.78rem;margin-top:6px;}
+#view-new #new-calc-close{width:100%;margin-top:14px;background:#21262d;border:1px solid var(--border);color:var(--muted);
+  border-radius:6px;padding:8px;cursor:pointer;font-size:.82rem;}
+#view-new #new-calc-close:hover{background:#30363d;}
+#view-new #new-avg-open{background:#1c3a24;border:1px solid var(--aprobada);color:var(--aprobada);margin-left:8px;
+  border-radius:8px;padding:8px 16px;cursor:pointer;font-size:.85rem;font-weight:700;}
+#view-new #new-avg-open:hover{background:#25492f;}
+#view-new #new-avg-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:200;align-items:center;justify-content:center;padding:12px;}
+#view-new #new-avg-bg.open{display:flex;}
+#view-new #new-avg-box{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:22px;
+  width:100%;max-width:520px;max-height:92vh;overflow-y:auto;}
+#view-new #new-avg-box h2{font-size:1.05rem;margin-bottom:4px;}
+#view-new #new-avg-box .calc-sub{font-size:.78rem;color:var(--muted);margin-bottom:14px;}
+#view-new #new-avg-box select, #view-new #new-avg-box input{background:#0d1117;border:1px solid var(--border);color:var(--text);
+  border-radius:6px;padding:7px 9px;font-size:.85rem;width:100%;}
+#view-new #new-avg-box input:focus, #view-new #new-avg-box select:focus{outline:2px solid var(--aprobada);border-color:transparent;}
+#view-new .avg-row{display:grid;grid-template-columns:1fr 60px 80px 30px;gap:6px;margin-bottom:6px;align-items:center;font-size:.83rem;}
+#view-new .avg-row .avg-cr{color:var(--muted);text-align:center;font-size:.78rem;}
+#view-new .avg-head{display:grid;grid-template-columns:1fr 60px 80px 30px;gap:6px;font-size:.68rem;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.05em;margin:12px 0 6px;}
+#view-new .avg-head span:nth-child(2){text-align:center;}
+#view-new #new-avg-result{margin-top:16px;border-radius:8px;padding:14px;font-size:.88rem;line-height:1.5;background:#0d1117;border:1px solid var(--border);}
+#view-new #new-avg-result .big{font-size:2.1rem;font-weight:800;margin:2px 0 4px;}
+#view-new #new-avg-result.ok{border-color:var(--aprobada);}
+#view-new #new-avg-result.ok .big{color:var(--aprobada);}
+#view-new #new-avg-result.mid{border-color:var(--cursando);}
+#view-new #new-avg-result.mid .big{color:var(--cursando);}
+#view-new #new-avg-result.bad{border-color:#f87171;}
+#view-new #new-avg-result.bad .big{color:#f87171;}
+#view-new #new-avg-result .detail{color:var(--muted);font-size:.78rem;margin-top:6px;}
+#view-new #new-avg-close{width:100%;margin-top:14px;background:#21262d;border:1px solid var(--border);color:var(--muted);
+  border-radius:6px;padding:8px;cursor:pointer;font-size:.82rem;}
+#view-new #new-avg-close:hover{background:#30363d;}
 </style>
 </head>
 <body>
@@ -263,7 +444,7 @@
     <p>Universidad Popular del Cesar · Plan anterior al Acuerdo N°011 · 186 créditos · 10 semestres · Haz clic en cualquier materia para cambiar su estado</p>
   </header>
 
-  <div class="toolbar">
+  <div id="old-toolbar">
     <div class="legend">
       <span style="font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-right:4px">Ciclo:</span>
       <div class="li"><span class="sw fb"></span>Ciclo Básico (FB)</div>
@@ -281,23 +462,23 @@
     </div>
   </div>
 
-  <div class="calc-bar">
-    <button type="button" class="calc-open" onclick="oldApp.openCalc()">🧮 Calculadora: ¿cuánto necesito en el final?</button>
-    <button type="button" class="avg-open" onclick="oldApp.openAvg()">📊 Promedio de semestre</button>
+  <div id="old-calc-bar">
+    <button type="button" id="old-calc-open" onclick="oldApp.openCalc()">🧮 Calculadora: ¿cuánto necesito en el final?</button>
+    <button type="button" id="old-avg-open" onclick="oldApp.openAvg()">📊 Promedio de semestre</button>
   </div>
-  <div id="old-stats" class="stats"></div>
+  <div id="old-stats"></div>
 
-  <div class="outer">
-    <svg id="old-svglines" class="svglines"></svg>
-    <div id="old-diagram" class="diagram"></div>
+  <div id="old-outer">
+    <svg id="old-svglines"></svg>
+    <div id="old-diagram"></div>
   </div>
 
-  <div id="old-info" class="info-panel"><p class="placeholder">👆 Haz clic en una materia para ver sus conexiones y cambiar su estado.</p></div>
+  <div id="old-info"><p class="placeholder">👆 Haz clic en una materia para ver sus conexiones y cambiar su estado.</p></div>
 
-  <div id="old-modal-bg" class="modal-bg">
-    <div class="modal-box">
+  <div id="old-modal-bg">
+    <div id="old-modal-box">
       <h2 id="old-modal-title"></h2>
-      <div id="old-modal-sub" class="modal-sub"></div>
+      <div id="old-modal-sub" class="msub"></div>
       <span class="mlabel">Cambiar estado a:</span>
       <div id="old-modal-options" class="moptions"></div>
       <div class="mactions">
@@ -307,8 +488,8 @@
     </div>
   </div>
 
-  <div id="old-calc-bg" class="calc-bg">
-    <div class="calc-box">
+  <div id="old-calc-bg">
+    <div id="old-calc-box">
       <h2>🧮 ¿Cuánto necesito en el final?</h2>
       <div class="calc-sub">Escribe las notas que ya tienes y su porcentaje. Lo que falta por evaluar es el final.</div>
       <label class="calc-label">Materia</label>
@@ -325,13 +506,13 @@
         <div><label class="calc-label">Nota mínima para aprobar</label><input id="old-calc-min" type="text" inputmode="decimal" value="3.0"></div>
         <div><label class="calc-label">Nota máxima posible</label><input id="old-calc-max" type="text" inputmode="decimal" value="5.0"></div>
       </div>
-      <div id="old-calc-result" class="calc-result"></div>
-      <button type="button" class="calc-close" onclick="oldApp.closeCalc()">Cerrar</button>
+      <div id="old-calc-result"></div>
+      <button type="button" id="old-calc-close" onclick="oldApp.closeCalc()">Cerrar</button>
     </div>
   </div>
 
-  <div id="old-avg-bg" class="avg-bg">
-    <div class="avg-box">
+  <div id="old-avg-bg">
+    <div id="old-avg-box">
       <h2>📊 Promedio de semestre</h2>
       <div class="calc-sub">Escribe la nota definitiva de cada materia. El promedio se pondera por créditos.</div>
       <label class="calc-label">¿Qué quieres calcular?</label>
@@ -343,8 +524,8 @@
       <div id="old-avg-rows"></div>
       <label class="calc-label">Agregar otra materia</label>
       <select id="old-avg-add" onchange="oldApp.addAvgExtra(this.value);this.value=''"></select>
-      <div id="old-avg-result" class="avg-result"></div>
-      <button type="button" class="avg-close" onclick="oldApp.closeAvg()">Cerrar</button>
+      <div id="old-avg-result"></div>
+      <button type="button" id="old-avg-close" onclick="oldApp.closeAvg()">Cerrar</button>
     </div>
   </div>
 </section>
@@ -356,50 +537,50 @@
     <p>Universidad Popular del Cesar · Acuerdo N°011 del 7 de abril de 2026 · 151 créditos · 9 semestres · Haz clic en cualquier materia para ver detalles o cambiar su estado</p>
   </header>
 
-  <div class="toolbar">
+  <div id="new-toolbar">
     <div class="legend">
       <span style="font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-right:4px">Área:</span>
-      <div class="li"><span class="sw basicas"></span>Ciencias básicas</div>
-      <div class="li"><span class="sw profesional"></span>Formación profesional</div>
-      <div class="li"><span class="sw extension"></span>Extensión / electivas / inv.</div>
-      <div class="li"><span class="sw profundizacion"></span>Profundización / optativas</div>
+      <div class="legend-item"><span class="swatch basicas"></span>Ciencias básicas</div>
+      <div class="legend-item"><span class="swatch profesional"></span>Formación profesional</div>
+      <div class="legend-item"><span class="swatch extension"></span>Extensión / electivas / inv.</div>
+      <div class="legend-item"><span class="swatch profundizacion"></span>Profundización / optativas</div>
       <span style="font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin:0 4px">Estado:</span>
-      <div class="li"><span class="ps aprobada"></span>Aprobada</div>
-      <div class="li"><span class="ps cursando"></span>En curso</div>
-      <div class="li"><span class="ps disponible"></span>¡Disponible ya!</div>
-      <div class="li"><span class="ps verificar"></span>Verificar</div>
-      <div class="li"><span class="ps pendiente"></span>Pendiente</div>
+      <div class="legend-item"><span class="pill-sw aprobada"></span>Aprobada</div>
+      <div class="legend-item"><span class="pill-sw cursando"></span>En curso</div>
+      <div class="legend-item"><span class="pill-sw disponible"></span>¡Disponible ya!</div>
+      <div class="legend-item"><span class="pill-sw verificar"></span>Verificar</div>
+      <div class="legend-item"><span class="pill-sw pendiente"></span>Pendiente</div>
     </div>
   </div>
 
-  <div class="calc-bar">
-    <button type="button" class="calc-open" onclick="newApp.openCalc()">🧮 Calculadora: ¿cuánto necesito en el final?</button>
-    <button type="button" class="avg-open" onclick="newApp.openAvg()">📊 Promedio de semestre</button>
+  <div id="new-calc-bar">
+    <button type="button" id="new-calc-open" onclick="newApp.openCalc()">🧮 Calculadora: ¿cuánto necesito en el final?</button>
+    <button type="button" id="new-avg-open" onclick="newApp.openAvg()">📊 Promedio de semestre</button>
   </div>
-  <div id="new-stats" class="stats"></div>
+  <div id="new-stats"></div>
 
-  <div class="outer">
-    <svg id="new-svglines" class="svglines"></svg>
-    <div id="new-diagram" class="diagram"></div>
+  <div id="new-outer">
+    <svg id="new-svglines"></svg>
+    <div id="new-diagram"></div>
   </div>
 
-  <div id="new-info" class="info-panel"><p class="placeholder">👆 Haz clic en una materia para ver sus conexiones y cambiar su estado.</p></div>
+  <div id="new-info"><p class="placeholder">👆 Haz clic en una materia para ver sus conexiones y cambiar su estado.</p></div>
 
-  <div id="new-modal-bg" class="modal-bg">
-    <div class="modal-box">
+  <div id="new-modal-bg">
+    <div id="new-modal-box">
       <h2 id="new-modal-title"></h2>
       <div id="new-modal-sub" class="modal-sub"></div>
-      <span class="mlabel">Cambiar estado a:</span>
-      <div id="new-modal-options" class="moptions"></div>
-      <div class="mactions">
-        <button type="button" class="mbtn-cancel" onclick="newApp.closeModal()">Cancelar</button>
-        <button type="button" class="mbtn-save" onclick="newApp.saveModal()">Guardar</button>
+      <span class="modal-label">Cambiar estado a:</span>
+      <div id="new-modal-options" class="modal-options"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" onclick="newApp.closeModal()">Cancelar</button>
+        <button type="button" class="btn-save" onclick="newApp.saveModal()">Guardar</button>
       </div>
     </div>
   </div>
 
-  <div id="new-calc-bg" class="calc-bg">
-    <div class="calc-box">
+  <div id="new-calc-bg">
+    <div id="new-calc-box">
       <h2>🧮 ¿Cuánto necesito en el final?</h2>
       <div class="calc-sub">Escribe las notas que ya tienes y su porcentaje. Lo que falta por evaluar es el final.</div>
       <label class="calc-label">Materia</label>
@@ -416,13 +597,13 @@
         <div><label class="calc-label">Nota mínima para aprobar</label><input id="new-calc-min" type="text" inputmode="decimal" value="3.0"></div>
         <div><label class="calc-label">Nota máxima posible</label><input id="new-calc-max" type="text" inputmode="decimal" value="5.0"></div>
       </div>
-      <div id="new-calc-result" class="calc-result"></div>
-      <button type="button" class="calc-close" onclick="newApp.closeCalc()">Cerrar</button>
+      <div id="new-calc-result"></div>
+      <button type="button" id="new-calc-close" onclick="newApp.closeCalc()">Cerrar</button>
     </div>
   </div>
 
-  <div id="new-avg-bg" class="avg-bg">
-    <div class="avg-box">
+  <div id="new-avg-bg">
+    <div id="new-avg-box">
       <h2>📊 Promedio de semestre</h2>
       <div class="calc-sub">Escribe la nota definitiva de cada materia. El promedio se pondera por créditos.</div>
       <label class="calc-label">¿Qué quieres calcular?</label>
@@ -434,8 +615,8 @@
       <div id="new-avg-rows"></div>
       <label class="calc-label">Agregar otra materia</label>
       <select id="new-avg-add" onchange="newApp.addAvgExtra(this.value);this.value=''"></select>
-      <div id="new-avg-result" class="avg-result"></div>
-      <button type="button" class="avg-close" onclick="newApp.closeAvg()">Cerrar</button>
+      <div id="new-avg-result"></div>
+      <button type="button" id="new-avg-close" onclick="newApp.closeAvg()">Cerrar</button>
     </div>
   </div>
 </section>
@@ -444,7 +625,8 @@
 function createPensumController(cfg){
   const {
     prefix, subjects, semesters, stateStorageKey, avgStorageKey,
-    catLabel, statusOpts, tagData, useOldNameField, codeField, openModalOnCardClick
+    catLabel, statusOpts, tagData, useOldNameField, openModalOnCardClick,
+    infoRowClass, infoLinkClass, modalBtnClass, modalActiveClass
   } = cfg;
 
   let state = {};
@@ -584,18 +766,18 @@ function createPensumController(cfg){
     const st = getStatus(id);
     const prereqH = subj.prereq.map(pid => {
       const p = subjects.find(x => x.id === pid);
-      return p ? `<span class="info-link" onclick="${prefix}App.onCardClick('${pid}')">${p.name}</span>` : '';
+      return p ? `<span class="${infoLinkClass}" onclick="${prefix}App.onCardClick('${pid}')">${p.name}</span>` : '';
     }).join('') || '<span style="color:var(--muted)">Ninguno</span>';
     const depH = getDeps(id).map(did => {
       const d = subjects.find(x => x.id === did);
-      return d ? `<span class="info-link" onclick="${prefix}App.onCardClick('${did}')">${d.name}</span>` : '';
+      return d ? `<span class="${infoLinkClass}" onclick="${prefix}App.onCardClick('${did}')">${d.name}</span>` : '';
     }).join('') || '<span style="color:var(--muted)">Ninguna</span>';
 
     const subText = useOldNameField ? (subj.oldName || '') : (subj.code || '');
     const areaLbl = useOldNameField ? 'Área' : 'Ciclo';
     document.getElementById(prefix + '-info').innerHTML = `
       <h3>${subj.name} &nbsp;<span style="font-size:.8rem;color:var(--muted);font-weight:400">${subText}</span></h3>
-      <div class="info-row">Semestre: <span>${subj.sem}</span> &nbsp;|&nbsp; Créditos: <span>${subj.credits}</span> &nbsp;|&nbsp; ${areaLbl}: <span>${catLabel[subj.cat]}</span> &nbsp;|&nbsp; Estado: <span style="color:var(--${st})">${statusOpts.find(o => o.val === st)?.label}</span></div>
+      <div class="${infoRowClass}">Semestre: <span>${subj.sem}</span> &nbsp;|&nbsp; Créditos: <span>${subj.credits}</span> &nbsp;|&nbsp; ${areaLbl}: <span>${catLabel[subj.cat]}</span> &nbsp;|&nbsp; Estado: <span style="color:var(--${st})">${statusOpts.find(o => o.val === st)?.label}</span></div>
       <div class="info-links" style="margin-top:8px"><span style="color:var(--muted);font-size:.75rem">Prerrequisito(s):</span> ${prereqH}</div>
       <div class="info-links"><span style="color:var(--muted);font-size:.75rem">Habilita:</span> ${depH}</div>
     `;
@@ -620,8 +802,8 @@ function createPensumController(cfg){
     statusOpts.forEach(opt => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'mbtn' + (opt.val === pendingStatus ? ' active' : '');
-      btn.innerHTML = `<span class="mdot ${opt.dot}"></span>${opt.label}`;
+      btn.className = modalBtnClass + (opt.val === pendingStatus ? (' ' + modalActiveClass) : '');
+      btn.innerHTML = `<span class="dot ${opt.dot}"></span>${opt.label}`;
       btn.onclick = () => { pendingStatus = opt.val; renderModalOpts(); };
       c.appendChild(btn);
     });
@@ -680,7 +862,7 @@ function createPensumController(cfg){
     const min = calcNum(document.getElementById(prefix + '-calc-min').value);
     const max = calcNum(document.getElementById(prefix + '-calc-max').value);
     if (min === null || max === null || max <= 0) {
-      res.className = 'calc-result';
+      res.className = '';
       res.innerHTML = 'Revisa la nota mínima y la máxima.';
       return;
     }
@@ -696,16 +878,16 @@ function createPensumController(cfg){
       evaluado += w;
     });
 
-    if (problema) { res.className = 'calc-result bad'; res.innerHTML = problema; return; }
-    if (evaluado > 100) { res.className = 'calc-result bad'; res.innerHTML = `Los porcentajes suman ${evaluado}%. No pueden pasar de 100%.`; return; }
-    if (evaluado === 0) { res.className = 'calc-result'; res.innerHTML = 'Agrega al menos una nota con su porcentaje para calcular.'; return; }
+    if (problema) { res.className = 'bad'; res.innerHTML = problema; return; }
+    if (evaluado > 100) { res.className = 'bad'; res.innerHTML = `Los porcentajes suman ${evaluado}%. No pueden pasar de 100%.`; return; }
+    if (evaluado === 0) { res.className = ''; res.innerHTML = 'Agrega al menos una nota con su porcentaje para calcular.'; return; }
 
     const resto = 100 - evaluado;
     const f = x => x.toFixed(2);
 
     if (resto === 0) {
       const aprobo = acum >= min;
-      res.className = 'calc-result ' + (aprobo ? 'ok' : 'bad');
+      res.className = aprobo ? 'ok' : 'bad';
       res.innerHTML = `<div>Ya no queda nada por evaluar</div><div class="big">${f(acum)}</div>
         <div>${aprobo ? '✅ Aprobaste la materia.' : '❌ No alcanzaste la nota mínima (' + min + ').'}</div>`;
       return;
@@ -729,7 +911,7 @@ function createPensumController(cfg){
           : '👍 Es una nota bastante cómoda.';
     }
 
-    res.className = 'calc-result ' + cls;
+    res.className = cls;
     res.innerHTML = `<div>${titulo}</div><div class="big">${big}</div><div>${msg}</div>
       <div class="detail">Llevas ${f(acum)} acumulado de ${evaluado}% evaluado. Falta ${resto}%.<br>
       Fórmula: (${min} − ${f(acum)}) ÷ ${resto / 100} = ${f(necesaria)}</div>`;
@@ -819,12 +1001,12 @@ function createPensumController(cfg){
       sumPond += g * s.credits; sumCr += s.credits; sumSimple += g; n++;
       if (g < 3) perdidas++;
     });
-    if (bad) { res.className = 'avg-result bad'; res.innerHTML = bad; return; }
-    if (n === 0) { res.className = 'avg-result'; res.innerHTML = 'Escribe al menos una nota para ver el promedio.'; return; }
+    if (bad) { res.className = 'bad'; res.innerHTML = bad; return; }
+    if (n === 0) { res.className = ''; res.innerHTML = 'Escribe al menos una nota para ver el promedio.'; return; }
     const prom = sumPond / sumCr;
     const cls = prom >= 4 ? 'ok' : prom >= 3 ? 'mid' : 'bad';
     const msg = prom >= 4 ? '🌟 Muy buen promedio.' : prom >= 3 ? 'Vas aprobando.' : '⚠️ Está por debajo de 3.0.';
-    res.className = 'avg-result ' + cls;
+    res.className = cls;
     res.innerHTML = `<div>Promedio ponderado</div><div class="big">${prom.toFixed(2)}</div><div>${msg}</div>
       <div class="detail">Materias con nota: ${n} de ${list.length} · Créditos contados: ${sumCr} de ${totalCr}<br>
       Promedio simple (sin créditos): ${(sumSimple / n).toFixed(2)}${perdidas ? ` · Materias bajo 3.0: ${perdidas}` : ''}${sinNota ? `<br>Faltan ${sinNota} materia(s) sin nota; no cuentan todavía.` : ''}<br>
@@ -1006,7 +1188,11 @@ const oldApp = createPensumController({
     pendiente: {text:'',                 cls:''}
   },
   useOldNameField: false,
-  openModalOnCardClick: true
+  openModalOnCardClick: true,
+  infoRowClass: 'irow',
+  infoLinkClass: 'ilink',
+  modalBtnClass: 'mbtn',
+  modalActiveClass: 'active'
 });
 
 const newApp = createPensumController({
@@ -1034,7 +1220,11 @@ const newApp = createPensumController({
     pendiente: {text:'',                 cls:''}
   },
   useOldNameField: true,
-  openModalOnCardClick: true
+  openModalOnCardClick: true,
+  infoRowClass: 'info-row',
+  infoLinkClass: 'info-link',
+  modalBtnClass: 'modal-btn',
+  modalActiveClass: 'active'
 });
 
 let activePlan = null;
