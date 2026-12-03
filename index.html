@@ -155,7 +155,7 @@
   header.app-header p{color:var(--muted); font-size:.84rem;}
 
   #toolbar{
-    display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
     padding:10px 24px; border-bottom:1px solid var(--border); background:var(--panel);
   }
   #toolbar .legend{display:flex; flex-wrap:wrap; gap:12px; flex:1; align-items:center;}
@@ -172,19 +172,76 @@
   .pill-sw.verificar{border:2px dashed var(--verificar);}
   .pill-sw.pendiente{opacity:.45;}
 
-  .btn-reset{
-    background:#21262d; border:1px solid var(--border); color:var(--muted);
-    padding:5px 10px; border-radius:6px; font-size:.75rem; cursor:pointer;
+  .tool-actions{display:flex; flex-wrap:wrap; gap:8px;}
+  .btn-tool{
+    background:#21262d; border:1px solid var(--border); color:var(--text);
+    padding:6px 12px; border-radius:6px; font-size:.76rem; font-weight:600; cursor:pointer;
+    transition:background .12s, border-color .12s;
   }
-  .btn-reset:hover{color:var(--text); border-color:#8b949e;}
+  .btn-tool:hover{background:#30363d; border-color:#8b949e;}
+  .btn-tool.accent{background:rgba(34,211,238,.12); border-color:rgba(34,211,238,.45); color:var(--disponible);}
+  .btn-tool.accent:hover{background:rgba(34,211,238,.22);}
+  .btn-tool.warn{background:rgba(74,222,128,.12); border-color:rgba(74,222,128,.45); color:var(--aprobada);}
+  .btn-tool.warn:hover{background:rgba(74,222,128,.22);}
 
   #stats{display:flex; flex-wrap:wrap; gap:10px; padding:14px 24px;}
-  .stat{background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:8px 14px; min-width:125px;}
+  .stat{background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:8px 14px; min-width:130px;}
   .stat .num{font-size:1.3rem; font-weight:700;}
   .stat .lbl{font-size:.72rem; color:var(--muted);}
   .stat.a .num{color:var(--aprobada);}
   .stat.c .num{color:var(--cursando);}
   .stat.d .num{color:var(--disponible);}
+  .stat.p .num{color:#c084fc;}
+
+  /* ── CALCULADORAS PANEL ── */
+  #calc-panel{
+    display:none;
+    margin:0 24px 16px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px 20px;
+  }
+  #calc-panel.open{display:block;}
+  .calc-header{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--border);
+  }
+  .calc-header h2{font-size:1.05rem;}
+  .btn-close-calc{
+    background:#21262d; border:1px solid var(--border); color:var(--muted);
+    padding:4px 10px; border-radius:6px; font-size:.76rem; cursor:pointer;
+  }
+  .btn-close-calc:hover{color:var(--text);}
+
+  .calc-summary-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));
+    gap:12px; margin-bottom:16px;
+  }
+  .calc-box{
+    background:#0d1117; border:1px solid var(--border); border-radius:8px; padding:12px;
+  }
+  .calc-box .k{font-size:.72rem; color:var(--muted); margin-bottom:4px;}
+  .calc-box .v{font-size:1.25rem; font-weight:700;}
+
+  .grade-table-wrap{overflow-x:auto;}
+  table.grade-table{width:100%; border-collapse:collapse; font-size:.84rem;}
+  table.grade-table th, table.grade-table td{
+    padding:8px 10px; border-bottom:1px solid var(--border); text-align:left;
+  }
+  table.grade-table th{color:var(--muted); font-size:.74rem; text-transform:uppercase; letter-spacing:.04em;}
+  .badge-st{
+    font-size:.7rem; font-weight:700; padding:2px 7px; border-radius:4px; display:inline-block;
+  }
+  .badge-st.aprobada{background:rgba(74,222,128,.15); color:var(--aprobada);}
+  .badge-st.cursando{background:rgba(251,191,36,.15); color:var(--cursando);}
+
+  input.grade-input{
+    width:78px; background:#0d1117; border:1px solid var(--border); border-radius:6px;
+    color:var(--text); padding:5px 8px; font-size:.84rem;
+  }
+  input.grade-input:focus{outline:none; border-color:var(--disponible);}
+  .calc-note{margin-top:10px; font-size:.78rem; color:var(--muted);}
 
   #outer{overflow-x:auto; padding:16px 24px; position:relative;}
   #diagram{display:flex; gap:14px; min-width:max-content; position:relative;}
@@ -251,12 +308,16 @@
     padding:3px 10px; font-size:.75rem; cursor:pointer; transition:background .1s;
   }
   .info-link:hover{background:#30363d; color:var(--disponible);}
-  .info-actions{margin-top:12px;}
+  .info-actions{margin-top:12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;}
   .btn-edit-status{
     background:#1f3d23; border:1px solid var(--aprobada); color:var(--aprobada);
     padding:6px 12px; border-radius:6px; font-size:.78rem; font-weight:700; cursor:pointer;
   }
   .btn-edit-status:hover{background:#2a5230;}
+  .inline-grade{
+    background:#0d1117; border:1px solid var(--border); color:var(--text);
+    padding:5px 8px; border-radius:6px; width:76px; font-size:.78rem;
+  }
   .placeholder{color:var(--muted);}
 
   /* ── MODAL ── */
@@ -307,7 +368,7 @@
     <div class="home-header">
       <span class="home-badge">Universidad Popular del Cesar</span>
       <h1>Pensum Interactivo — Ingeniería Electrónica</h1>
-      <p>Selecciona el plan de estudios que estás cursando para visualizar sus semestres, créditos, cadenas de prerrequisitos y registrar tu avance.</p>
+      <p>Selecciona el plan de estudios que estás cursando para visualizar sus semestres, créditos, cadenas de prerrequisitos, cálculo de semestre y promedio.</p>
     </div>
 
     <div class="home-grid">
@@ -315,7 +376,7 @@
         <div>
           <span class="plan-tag">Vigencia hasta 2026</span>
           <h2>Pensum Antiguo</h2>
-          <p>Malla curricular anterior (10 semestres). Ideal para consultar códigos clásicos, prerrequisitos previos y validar tu historial académico antes de transición.</p>
+          <p>Malla curricular anterior (10 semestres). Incluye cálculo estimado de semestre, promedio ponderado por créditos y seguimiento de materias.</p>
         </div>
         <div class="plan-cta">Seleccionar Pensum Antiguo →</div>
       </button>
@@ -324,14 +385,14 @@
         <div>
           <span class="plan-tag">Acuerdo 011/2026 · 2027+</span>
           <h2>Pensum Nuevo (151 Créditos)</h2>
-          <p>Plan actualizado a 9 semestres con equivalencias frente al plan anterior, notas de homologación y seguimiento interactivo de materias aprobadas y disponibles.</p>
+          <p>Plan actualizado a 9 semestres con equivalencias, cálculo de semestre y promedio ponderado, notas de homologación y red de prerrequisitos.</p>
         </div>
         <div class="plan-cta">Seleccionar Pensum Nuevo →</div>
       </button>
     </div>
 
     <div class="home-footer">
-      Tu progreso se guarda automáticamente en el navegador · Ingeniería Electrónica UPC
+      Tu progreso y notas se guardan automáticamente en el navegador · Ingeniería Electrónica UPC
     </div>
   </div>
 </section>
@@ -365,10 +426,24 @@
       <div class="legend-item"><span class="pill-sw verificar"></span>Verificar</div>
       <div class="legend-item"><span class="pill-sw pendiente"></span>Pendiente</div>
     </div>
-    <button type="button" class="btn-reset" onclick="resetCurrentPlan()">Restablecer estados</button>
+
+    <div class="tool-actions">
+      <button type="button" id="btn-calc-semestre" class="btn-tool accent" onclick="toggleCalc('semestre')">Cálculo de semestre</button>
+      <button type="button" id="btn-calc-promedio" class="btn-tool warn" onclick="toggleCalc('promedio')">Cálculo de promedio</button>
+      <button type="button" class="btn-tool" onclick="resetCurrentPlan()">Restablecer estados</button>
+    </div>
   </div>
 
   <div id="stats"></div>
+
+  <!-- ═══════════════ PANEL DE CÁLCULO (SEMESTRE / PROMEDIO) ═══════════════ -->
+  <section id="calc-panel">
+    <div class="calc-header">
+      <h2 id="calc-title">Cálculo académico</h2>
+      <button type="button" class="btn-close-calc" onclick="closeCalc()">Cerrar ×</button>
+    </div>
+    <div id="calc-body"></div>
+  </section>
 
   <div id="outer">
     <svg id="svglines"></svg>
@@ -376,7 +451,7 @@
   </div>
 
   <div id="info-panel">
-    <p class="placeholder">Haz clic en una materia para ver sus prerrequisitos (verde), materias que habilita (rojo) y cambiar su estado.</p>
+    <p class="placeholder">Haz clic en una materia para ver sus prerrequisitos (verde), materias que habilita (rojo), registrar su nota o cambiar su estado.</p>
   </div>
 </section>
 
@@ -398,8 +473,9 @@
 const PLANS = {
   antiguo: {
     title: 'Pensum Antiguo — Ingeniería Electrónica UPC',
-    subtitle: 'Plan curricular anterior (vigente hasta 2026 · 10 semestres). Haz clic en una materia para ver conexiones o actualizar su estado.',
+    subtitle: 'Plan curricular anterior (vigente hasta 2026 · 10 semestres). Incluye cálculo de semestre, promedio ponderado y seguimiento interactivo.',
     storageKey: 'upc_pensum_antiguo_v1',
+    gradesKey: 'upc_pensum_antiguo_grades_v1',
     semesters: 10,
     subjects: [
       // SEM 1
@@ -477,8 +553,9 @@ const PLANS = {
 
   nuevo: {
     title: 'Pensum Nuevo — Ingeniería Electrónica UPC (Acuerdo 011/2026)',
-    subtitle: 'Plan actualizado según Acuerdo N°011 del 7 de abril de 2026 · 151 créditos · 9 semestres · Incluye códigos y equivalencias del plan anterior.',
+    subtitle: 'Plan actualizado según Acuerdo N°011 del 7 de abril de 2026 · 151 créditos · 9 semestres · Incluye cálculo de semestre, promedio ponderado y equivalencias.',
     storageKey: 'upc_plan_state',
+    gradesKey: 'upc_plan_grades_v1',
     semesters: 9,
     subjects: [
       // SEM 1
@@ -580,7 +657,9 @@ const TAG_DATA = {
 };
 
 let currentPlanKey = null;
+let activeCalcMode = null; // 'semestre' | 'promedio' | null
 let stateMap = { antiguo: {}, nuevo: {} };
+let gradesMap = { antiguo: {}, nuevo: {} };
 let selectedId = null;
 let modalId = null;
 let pendingStatus = null;
@@ -589,10 +668,16 @@ function initStates(){
   Object.keys(PLANS).forEach(key => {
     const plan = PLANS[key];
     stateMap[key] = {};
-    plan.subjects.forEach(s => { stateMap[key][s.id] = s.status; });
+    gradesMap[key] = {};
+    plan.subjects.forEach(s => {
+      stateMap[key][s.id] = s.status;
+      gradesMap[key][s.id] = '';
+    });
     try {
-      const saved = localStorage.getItem(plan.storageKey);
-      if (saved) Object.assign(stateMap[key], JSON.parse(saved));
+      const savedState = localStorage.getItem(plan.storageKey);
+      if (savedState) Object.assign(stateMap[key], JSON.parse(savedState));
+      const savedGrades = localStorage.getItem(plan.gradesKey);
+      if (savedGrades) Object.assign(gradesMap[key], JSON.parse(savedGrades));
     } catch(e) {}
   });
 }
@@ -601,11 +686,111 @@ function saveCurrentState(){
   if (!currentPlanKey) return;
   try {
     localStorage.setItem(PLANS[currentPlanKey].storageKey, JSON.stringify(stateMap[currentPlanKey]));
+    localStorage.setItem(PLANS[currentPlanKey].gradesKey, JSON.stringify(gradesMap[currentPlanKey]));
   } catch(e) {}
 }
 
 function getStatus(id){
   return (stateMap[currentPlanKey] && stateMap[currentPlanKey][id]) || 'pendiente';
+}
+
+function getGrade(id){
+  const val = gradesMap[currentPlanKey] && gradesMap[currentPlanKey][id];
+  return val === undefined || val === null ? '' : val;
+}
+
+function setGrade(id, rawVal){
+  if (!currentPlanKey) return;
+  const cleaned = String(rawVal).replace(',', '.').trim();
+  if (cleaned === '') {
+    gradesMap[currentPlanKey][id] = '';
+  } else {
+    const num = parseFloat(cleaned);
+    gradesMap[currentPlanKey][id] = Number.isNaN(num) ? '' : Math.max(0, Math.min(5, Number(num.toFixed(2))));
+  }
+  saveCurrentState();
+  renderStats();
+  if (activeCalcMode === 'promedio') renderCalcPanel();
+}
+
+function computeAcademicMetrics(key){
+  const plan = PLANS[key];
+  let aprCount = 0, curCount = 0, dispCount = 0;
+  let aprCredits = 0, curCredits = 0, totalCredits = 0;
+  let weightedSum = 0, gradedCredits = 0, gradedCount = 0;
+
+  const semStats = {};
+  for (let s = 1; s <= plan.semesters; s++) {
+    semStats[s] = { sem: s, totalCr: 0, aprCr: 0, curCr: 0, totalSub: 0, aprSub: 0, curSub: 0 };
+  }
+
+  plan.subjects.forEach(subj => {
+    const st = (stateMap[key] && stateMap[key][subj.id]) || 'pendiente';
+    const gRaw = gradesMap[key] && gradesMap[key][subj.id];
+    const gNum = (gRaw !== '' && gRaw !== undefined && gRaw !== null && !Number.isNaN(parseFloat(gRaw)))
+      ? parseFloat(gRaw) : null;
+
+    totalCredits += subj.credits;
+    const bucket = semStats[subj.sem];
+    bucket.totalCr += subj.credits;
+    bucket.totalSub += 1;
+
+    if (st === 'aprobada') {
+      aprCount++;
+      aprCredits += subj.credits;
+      bucket.aprCr += subj.credits;
+      bucket.aprSub += 1;
+    } else if (st === 'cursando') {
+      curCount++;
+      curCredits += subj.credits;
+      bucket.curCr += subj.credits;
+      bucket.curSub += 1;
+    } else if (st === 'disponible') {
+      dispCount++;
+    }
+
+    if (gNum !== null && (st === 'aprobada' || st === 'cursando' || gNum > 0)) {
+      weightedSum += gNum * subj.credits;
+      gradedCredits += subj.credits;
+      gradedCount++;
+    }
+  });
+
+  // Semestre estimado según avance acumulado de créditos (aprobados + en curso)
+  const effectiveCredits = aprCredits + curCredits;
+  let estimatedSem = 1;
+  let accumulatedCr = 0;
+  for (let s = 1; s <= plan.semesters; s++) {
+    accumulatedCr += semStats[s].totalCr;
+    if (effectiveCredits >= accumulatedCr && s < plan.semesters) {
+      estimatedSem = s + 1;
+    } else {
+      estimatedSem = s;
+      break;
+    }
+  }
+  if (aprCredits === totalCredits) {
+    estimatedSem = plan.semesters;
+  }
+
+  // Semestre más alto con materias en curso
+  let highestActiveSem = 0;
+  for (let s = 1; s <= plan.semesters; s++) {
+    if (semStats[s].curSub > 0 || semStats[s].aprSub === semStats[s].totalSub) {
+      highestActiveSem = Math.max(highestActiveSem, s);
+    }
+  }
+
+  const promedio = gradedCredits > 0 ? (weightedSum / gradedCredits) : null;
+  const avancePct = totalCredits > 0 ? ((aprCredits / totalCredits) * 100) : 0;
+
+  return {
+    aprCount, curCount, dispCount,
+    aprCredits, curCredits, totalCredits, effectiveCredits,
+    estimatedSem, highestActiveSem,
+    promedio, gradedCredits, gradedCount, avancePct,
+    semStats
+  };
 }
 
 function openPlan(key){
@@ -621,10 +806,11 @@ function openPlan(key){
 
   document.getElementById('plan-title').textContent = plan.title;
   document.getElementById('plan-subtitle').textContent = plan.subtitle;
-  document.getElementById('info-panel').innerHTML = '<p class="placeholder">Haz clic en una materia para ver sus prerrequisitos (verde), materias que habilita (rojo) y cambiar su estado.</p>';
+  document.getElementById('info-panel').innerHTML = '<p class="placeholder">Haz clic en una materia para ver sus prerrequisitos (verde), materias que habilita (rojo), registrar su nota o cambiar su estado.</p>';
 
   renderStats();
   renderDiagram();
+  if (activeCalcMode) renderCalcPanel();
   window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
@@ -638,33 +824,150 @@ function goHome(){
 function resetCurrentPlan(){
   if (!currentPlanKey) return;
   const plan = PLANS[currentPlanKey];
-  plan.subjects.forEach(s => { stateMap[currentPlanKey][s.id] = s.status; });
-  try { localStorage.removeItem(plan.storageKey); } catch(e) {}
+  plan.subjects.forEach(s => {
+    stateMap[currentPlanKey][s.id] = s.status;
+    gradesMap[currentPlanKey][s.id] = '';
+  });
+  try {
+    localStorage.removeItem(plan.storageKey);
+    localStorage.removeItem(plan.gradesKey);
+  } catch(e) {}
   selectedId = null;
   renderStats();
   renderDiagram();
-  document.getElementById('info-panel').innerHTML = '<p class="placeholder">Estados restablecidos. Haz clic en una materia para inspeccionarla.</p>';
+  if (activeCalcMode) renderCalcPanel();
+  document.getElementById('info-panel').innerHTML = '<p class="placeholder">Estados y notas restablecidos. Haz clic en una materia para inspeccionarla.</p>';
+}
+
+function toggleCalc(mode){
+  if (activeCalcMode === mode) {
+    closeCalc();
+    return;
+  }
+  activeCalcMode = mode;
+  document.getElementById('calc-panel').classList.add('open');
+  renderCalcPanel();
+}
+
+function closeCalc(){
+  activeCalcMode = null;
+  document.getElementById('calc-panel').classList.remove('open');
+}
+
+function renderCalcPanel(){
+  if (!currentPlanKey || !activeCalcMode) return;
+  const m = computeAcademicMetrics(currentPlanKey);
+  const plan = PLANS[currentPlanKey];
+  const titleEl = document.getElementById('calc-title');
+  const bodyEl = document.getElementById('calc-body');
+
+  if (activeCalcMode === 'semestre') {
+    titleEl.textContent = 'Cálculo de Semestre Estimado y Avance por Créditos';
+    let rows = '';
+    for (let s = 1; s <= plan.semesters; s++) {
+      const b = m.semStats[s];
+      const pct = b.totalCr > 0 ? Math.round((b.aprCr / b.totalCr) * 100) : 0;
+      rows += `
+        <tr>
+          <td><strong>Semestre ${s}</strong></td>
+          <td>${b.aprCr} / ${b.totalCr} cr</td>
+          <td>${b.curCr} cr</td>
+          <td>${pct}% aprobado</td>
+        </tr>
+      `;
+    }
+    bodyEl.innerHTML = `
+      <div class="calc-summary-grid">
+        <div class="calc-box">
+          <div class="k">Semestre estimado por créditos</div>
+          <div class="v" style="color:var(--disponible)">Semestre ${m.estimatedSem} de ${plan.semesters}</div>
+        </div>
+        <div class="calc-box">
+          <div class="k">Créditos aprobados / cursando</div>
+          <div class="v" style="color:var(--aprobada)">${m.aprCredits} apr. · ${m.curCredits} en curso</div>
+        </div>
+        <div class="calc-box">
+          <div class="k">Porcentaje de avance global</div>
+          <div class="v">${m.avancePct.toFixed(1)}% (${m.aprCredits}/${m.totalCredits} cr)</div>
+        </div>
+      </div>
+      <div class="grade-table-wrap">
+        <table class="grade-table">
+          <thead>
+            <tr><th>Semestre</th><th>Créditos aprobados</th><th>En curso</th><th>Avance</th></tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+      <p class="calc-note">El semestre estimado se calcula acumulando los créditos aprobados y en curso frente a la carga de créditos de cada semestre del plan.</p>
+    `;
+  } else if (activeCalcMode === 'promedio') {
+    titleEl.textContent = 'Cálculo de Promedio Ponderado (Escala 0.00 – 5.00)';
+    const relevant = plan.subjects.filter(s => {
+      const st = getStatus(s.id);
+      return st === 'aprobada' || st === 'cursando' || getGrade(s.id) !== '';
+    });
+
+    const listToShow = relevant.length > 0 ? relevant : plan.subjects.slice(0, 10);
+    const tableRows = listToShow.map(s => {
+      const st = getStatus(s.id);
+      const g = getGrade(s.id);
+      const stLabel = TAG_DATA[st]?.text || 'Pendiente';
+      return `
+        <tr>
+          <td><strong>${s.name}</strong><br><span style="font-size:.72rem;color:var(--muted)">Semestre ${s.sem}</span></td>
+          <td>${s.credits}</td>
+          <td><span class="badge-st ${st}">${stLabel}</span></td>
+          <td>
+            <input type="number" step="0.01" min="0" max="5" class="grade-input"
+              value="${g}" placeholder="0.0 - 5.0"
+              onchange="setGrade('${s.id}', this.value)">
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    bodyEl.innerHTML = `
+      <div class="calc-summary-grid">
+        <div class="calc-box">
+          <div class="k">Promedio ponderado actual</div>
+          <div class="v" style="color:var(--aprobada)">${m.promedio !== null ? m.promedio.toFixed(2) : 'Sin notas'}</div>
+        </div>
+        <div class="calc-box">
+          <div class="k">Créditos con nota registrada</div>
+          <div class="v">${m.gradedCredits} cr (${m.gradedCount} materias)</div>
+        </div>
+        <div class="calc-box">
+          <div class="k">Créditos aprobados del plan</div>
+          <div class="v" style="color:var(--disponible)">${m.aprCredits} / ${m.totalCredits} cr</div>
+        </div>
+      </div>
+      <div class="grade-table-wrap">
+        <table class="grade-table">
+          <thead>
+            <tr><th>Asignatura</th><th>Créditos</th><th>Estado</th><th>Nota (0–5)</th></tr>
+          </thead>
+          <tbody>${tableRows}</tbody>
+        </table>
+      </div>
+      <p class="calc-note">Promedio ponderado = Σ(Nota × Créditos) / Σ(Créditos con nota). También puedes ingresar la nota desde el panel inferior al seleccionar una materia.</p>
+    `;
+  }
 }
 
 function renderStats(){
+  if (!currentPlanKey) return;
+  const m = computeAcademicMetrics(currentPlanKey);
   const plan = PLANS[currentPlanKey];
   const el = document.getElementById('stats');
   el.innerHTML = '';
-  let apr = 0, cur = 0, disp = 0, totalCr = 0, aprCr = 0;
-
-  plan.subjects.forEach(s => {
-    totalCr += s.credits;
-    const st = getStatus(s.id);
-    if (st === 'aprobada') { apr++; aprCr += s.credits; }
-    else if (st === 'cursando') cur++;
-    else if (st === 'disponible') disp++;
-  });
 
   const items = [
-    {cls:'a', num:apr,  lbl:'Materias aprobadas'},
-    {cls:'c', num:cur,  lbl:'Cursando actualmente'},
-    {cls:'d', num:disp, lbl:'Disponibles ya'},
-    {cls:'',  num:aprCr + ' / ' + totalCr, lbl:'Créditos aprobados / total'}
+    {cls:'a', num:m.aprCount, lbl:'Materias aprobadas'},
+    {cls:'c', num:m.curCount, lbl:'Cursando actualmente'},
+    {cls:'d', num:m.aprCredits + ' / ' + m.totalCredits, lbl:'Créditos aprobados / total'},
+    {cls:'',  num:'Sem. ' + m.estimatedSem + ' / ' + plan.semesters, lbl:'Semestre estimado'},
+    {cls:'p', num:m.promedio !== null ? m.promedio.toFixed(2) : '—', lbl:'Promedio ponderado'}
   ];
 
   items.forEach(it => {
@@ -686,6 +989,8 @@ function renderDiagram(){
     plan.subjects.filter(s => s.sem === sem).forEach(s => {
       const st = getStatus(s.id);
       const tag = TAG_DATA[st];
+      const g = getGrade(s.id);
+      const gradeBadge = g !== '' ? ` · Nota: ${Number(g).toFixed(2)}` : '';
       const card = document.createElement('div');
       card.className = `card ${s.cat} ${st}`;
       card.id = 'card-' + s.id;
@@ -693,7 +998,7 @@ function renderDiagram(){
       card.innerHTML = `
         <div class="card-new-name">${s.name}</div>
         <div class="card-old-name">${s.sub || ''}</div>
-        <div class="card-credits">${s.credits} crédito${s.credits !== 1 ? 's' : ''}</div>
+        <div class="card-credits">${s.credits} crédito${s.credits !== 1 ? 's' : ''}${gradeBadge}</div>
         ${tag.text ? `<span class="card-tag ${tag.cls}">${tag.text}</span>` : ''}
       `;
       card.addEventListener('click', () => onCardClick(s.id));
@@ -723,7 +1028,7 @@ function clearSel(){
   selectedId = null;
   document.querySelectorAll('.card').forEach(c => c.classList.remove('selected', 'hl-pre', 'hl-dep'));
   document.getElementById('svglines').innerHTML = '';
-  document.getElementById('info-panel').innerHTML = '<p class="placeholder">Haz clic en una materia para ver sus prerrequisitos (verde), materias que habilita (rojo) y cambiar su estado.</p>';
+  document.getElementById('info-panel').innerHTML = '<p class="placeholder">Haz clic en una materia para ver sus prerrequisitos (verde), materias que habilita (rojo), registrar su nota o cambiar su estado.</p>';
 }
 
 function highlightCard(id){
@@ -783,6 +1088,7 @@ function renderInfo(id){
   const plan = PLANS[currentPlanKey];
   const subj = plan.subjects.find(s => s.id === id);
   const st = getStatus(id);
+  const g = getGrade(id);
 
   const prereqHTML = subj.prereq.map(pid => {
     const p = plan.subjects.find(x => x.id === pid);
@@ -806,6 +1112,9 @@ function renderInfo(id){
     </div>
     <div class="info-actions">
       <button type="button" class="btn-edit-status" onclick="openModal('${subj.id}')">Cambiar estado de esta materia</button>
+      <label style="font-size:.78rem;color:var(--muted)">Nota (0–5):
+        <input type="number" step="0.01" min="0" max="5" class="inline-grade" value="${g}" placeholder="0.0 - 5.0" onchange="setGrade('${subj.id}', this.value); renderDiagram();">
+      </label>
     </div>
   `;
 }
@@ -850,6 +1159,7 @@ function saveModal(){
   closeModal();
   renderDiagram();
   renderStats();
+  if (activeCalcMode) renderCalcPanel();
   if (selectedId) {
     highlightCard(selectedId);
     renderInfo(selectedId);
