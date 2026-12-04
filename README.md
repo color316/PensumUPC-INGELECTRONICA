@@ -42,3 +42,10 @@ Para el calculo de promedio de semestre se debe elegir las materias como cursand
 
 
 
+----------------------------------------------------------------
+
+
+@Rafa318G
+
+
+
