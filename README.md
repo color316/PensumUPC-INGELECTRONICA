@@ -45,6 +45,9 @@ Para el calculo de promedio de semestre se debe elegir las materias como cursand
 ----------------------------------------------------------------
 
 
+Muchas gracias por usarla y espero que sea de gran ayuda.
+
+
 @Rafa318G
 
 
